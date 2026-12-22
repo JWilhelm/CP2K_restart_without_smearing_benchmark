@@ -95,3 +95,17 @@ pull request: 0 of 16 restarts abort with "Wrong ncol value", 11 of 16 end with 
 current master: 0 of 2 restarts abort with "Wrong ncol value", 1 of 2 end with a total energy.
 
 pull request: 0 of 2 restarts abort with "Wrong ncol value", 1 of 2 end with a total energy.
+
+### Group 5: spin-restricted file written with smearing for a spin-unrestricted restart, a spin without electrons, and the MO projection of real-time propagation
+
+| case | first run | current master, OT | current master, diag | pull request, OT | pull request, diag |
+|---|---|---|---|---|---|
+| H2O_T3000_rks_to_uks | -468.5675 | abort: Wrong ncol value | abort: Wrong ncol value | -468.5675 | -468.5675 |
+| H2O_uks_projection_of_cation_on_neutral | -468.5675 | -457.9593 | (real-time propagation) | -457.9593 | (real-time propagation) |
+| H2_uks_T5000_singlet_to_triplet | -31.6085 | -20.7397 | abort: Wrong ncol value | -20.7397 | -20.7397 |
+| MgO_T3000_rks_to_uks | -8640.7237 | abort: Wrong ncol value | abort: Wrong ncol value | -8640.7233 | -8640.7233 |
+| Si_diamond_T3000_rks_to_uks | -847.7017 | abort: Wrong ncol value | abort: Wrong ncol value | -846.7135 | -846.7135 |
+
+current master: 7 of 9 restarts abort with "Wrong ncol value", 2 of 9 end with a total energy.
+
+pull request: 0 of 9 restarts abort with "Wrong ncol value", 9 of 9 end with a total energy.

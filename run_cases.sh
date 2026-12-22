@@ -15,11 +15,12 @@ one_case() {
     ( source ${SMEAR_TREE}_install/cp2k_env; CP2K_DATA_DIR=$SMEAR_TREE/data nice -n 10 mpirun --bind-to none -n 2 ${SMEAR_TREE}_install/bin/cp2k.psmp -i first.inp -o first.out > first.stdout 2>&1 )
   fi
   mkdir -p $TAG; cd $TAG
-  for m in restart_ot restart_diag; do
+  for m in restart_ot restart_diag projection; do
+    [ -f ../$m.inp ] || continue
     [ -f $m.out ] && continue
     cp ../$m.inp ../first-RESTART.wfn .
     ( source $I/cp2k_env; CP2K_DATA_DIR=$T/data nice -n 10 mpirun --bind-to none -n 2 $I/bin/cp2k.psmp -i $m.inp -o $m.out > $m.stdout 2>&1 )
-    rm -f first-RESTART.wfn *-RESTART.wfn*
+    rm -f first-RESTART.wfn *-RESTART.wfn* *.rtpwfn*
   done
 }
 export -f one_case; export H SMEAR_TREE T TAG GMP I

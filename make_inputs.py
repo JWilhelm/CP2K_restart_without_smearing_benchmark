@@ -175,5 +175,67 @@ for name, (a, atoms, first_state, restart_state) in STATE_CHANGES.items():
         write_case(f"{system}_uks_{states}", a, atoms, first_state, restart_state, None, always_uks=True)
 for name, (a, atoms, first_state, restart_state) in FEWER_MOS_ON_FILE.items():
     write_case(name, a, atoms, first_state, restart_state, None, always_uks=True)
+
+# Group 5: restarts that reach other lines of the restart reader than groups 1 to 4
+
+
+def write_inputs(folder, inputs):
+    os.makedirs(folder, exist_ok=True)
+    for mode, text in inputs.items():
+        with open(os.path.join(folder, mode + ".inp"), "w") as f:
+            f.write(text)
+
+
+# spin-restricted file written with smearing at 3000 K, spin-unrestricted restart without smearing
+for name in ("Si_diamond", "H2O", "MgO"):
+    a, atoms, _ = SYSTEMS[name]
+    write_inputs(f"{name}_T3000_rks_to_uks",
+                 {"first": cp2k_input("first", a, atoms, (1, 0), 3000),
+                  "restart_ot": cp2k_input("restart_ot", a, atoms, (1, 0), None, always_uks=True),
+                  "restart_diag": cp2k_input("restart_diag", a, atoms, (1, 0), None, always_uks=True)})
+# the restart has no electron of one spin, but one MO of that spin (ADDED_MOS 1) and the file has more occupied ones
+H2 = [("H", 0, 0, 0), ("H", 0, 0, 0.741)]
+write_inputs("H2_uks_T5000_singlet_to_triplet",
+             {"first": cp2k_input("first", BOX, H2, (1, 0), 5000, always_uks=True).replace("ADDED_MOS 20", "ADDED_MOS 4"),
+              "restart_ot": cp2k_input("restart_ot", BOX, H2, (3, 0), None),
+              "restart_diag": cp2k_input("restart_diag", BOX, H2, (3, 0), None).replace(
+                  "SCF_GUESS RESTART", "SCF_GUESS RESTART\n      ADDED_MOS 1")})
+# real-time propagation of the H2O cation with projection on the MOs of neutral H2O, read by the same routine:
+# the file has 4 occupied MOs of the second spin, the cation 3
+PROJECTION = """    &REAL_TIME_PROPAGATION
+      EPS_ITER 1.0E-9
+      INITIAL_WFN SCF_WFN
+      MAT_EXP TAYLOR
+      MAX_ITER 20
+      &PRINT
+        &PROJECTION_MO
+          REF_MO_FILE_NAME first-RESTART.wfn
+          REF_MO_INDEX 1 2 3
+          REF_MO_SPIN 2
+          TD_MO_INDEX 1 2 3
+          TD_MO_SPIN 2
+          &PRINT
+            &EACH
+              MD 1
+            &END EACH
+          &END PRINT
+        &END PROJECTION_MO
+      &END PRINT
+    &END REAL_TIME_PROPAGATION
+    &MGRID"""
+MD = """&MOTION
+  &MD
+    ENSEMBLE NVE
+    STEPS 2
+    TIMESTEP [fs] 0.0005
+  &END MD
+&END MOTION
+&FORCE_EVAL"""
+H2O = SYSTEMS["H2O"][1]
+write_inputs("H2O_uks_projection_of_cation_on_neutral",
+             {"first": cp2k_input("first", BOX, H2O, (1, 0), None, always_uks=True),
+              "projection": cp2k_input("first", BOX, H2O, (2, 1), None).replace("PROJECT first", "PROJECT projection").replace(
+                  "RUN_TYPE ENERGY", "RUN_TYPE RT_PROPAGATION").replace("    &MGRID", PROJECTION).replace("&FORCE_EVAL", MD, 1)})
+
 print(len(SYSTEMS) * len(TEMPERATURES), "cases with smearing,", len(STATE_CHANGES), "cases with a change of state,",
-      len(STATE_CHANGES) - 1, "of them repeated spin-unrestricted,", len(FEWER_MOS_ON_FILE), "with fewer MOs on the file")
+      len(STATE_CHANGES) - 1, "of them repeated spin-unrestricted,", len(FEWER_MOS_ON_FILE), "with fewer MOs on the file,", 5, "further cases")
