@@ -1,0 +1,585 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 15:44:35.260
+ ***** ** ***  *** **   PROGRAM STARTED ON                              login_node
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1679927
+  **** **  *******  **  PROGRAM STARTED IN /path/to
+                                           /39_gw_p44/0102_common_runs_speed/res
+                                           tart_matrix/cases_restart_matrix/Al4_
+                                           _fermi_dirac_300K__KERKER_MIXING__add
+                                           ed_mos_5/pull_request_final
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                    28f6aee48
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu elpa parallel scalapack mpi_f
+ CP2K|            08 libxs libxsmm spglib openblas libdftd4 s_dftd3 mctc-lib tbl
+ CP2K|            lite libvori libbqb greenx libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 15:09:02
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_pr_6535/build
+ CP2K| Program executable     /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/restart_matrix/pull_request_f
+ CP2K|                        inal/bin/cp2k.psmp
+ CP2K| Data directory path    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/data
+ CP2K| Input file name                                               diag_ot.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                    diag_ot
+ GLOBAL| Run type                                                         ENERGY
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                            ELPA
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Minimum matrix order for ELPA usage                                  64
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+ GLOBAL| CPUID                                                              1002
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            527465920     527465920     527465920     527465920
+ MEMORY| MemFree             246305996     246305996     246305996     246305996
+ MEMORY| Buffers                382836        382836        382836        382836
+ MEMORY| Cached               21643852      21643852      21643852      21643852
+ MEMORY| Slab                198013028     198013028     198013028     198013028
+ MEMORY| SReclaimable        121357736     121357736     121357736     121357736
+ MEMORY| MemLikelyFree       384051832     384051832     384051832     384051832
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   1
+                             - Atoms:                                          4
+                             - Shell sets:                                     4
+                             - Shells:                                        20
+                             - Primitive Cartesian functions:                 16
+                             - Cartesian basis functions:                     56
+                             - Spherical basis functions:                     52
+
+  Maximum angular momentum of- Orbital basis functions:                        2
+                             - Local part of the GTH pseudopotential:          0
+                             - Non-local part of the GTH pseudopotential:      2
+
+
+ SCF PARAMETERS         Density guess:                                   RESTART
+                        --------------------------------------------------------
+                        max_scf:                                             200
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-08
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        --------------------------------------------------------
+                        Mixing method:                            BROYDEN_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ *** WARNING in qs_mo_io.F:850 :: The number of MOs on the restart unit is ***
+ *** greater than the number of the allocated MOs. The read MO set will be ***
+ *** truncated!                                                            ***
+
+
+ *** WARNING in qs_mo_io.F:870 :: The number of occupied MOs on the      ***
+ *** restart unit is larger than the allocated MOs. The read MO set will ***
+ *** be truncated and the occupation numbers recalculated!               ***
+
+
+ Number of electrons:                                                         12
+ Number of occupied orbitals:                                                  6
+ Number of molecular orbitals:                                                 6
+
+ Number of orbital functions:                                                 52
+ Number of independent orbital functions:                                     52
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+  WARNING OT eigensolver did not converge: current gradient    0.6238777638E-02
+     1 NoMix/OTdiag0.20E+00    0.1     0.29663812        -8.0119325510 -8.01E+00
+  WARNING OT eigensolver did not converge: current gradient    0.5190682222E-02
+     2 Broy./OTdiag0.20E+00    0.2     0.08116838        -8.0076776218  4.25E-03
+  WARNING OT eigensolver did not converge: current gradient    0.3306816333E-02
+     3 Broy./OTdiag0.20E+00    0.2     0.10751262        -8.0069593175  7.18E-04
+  WARNING OT eigensolver did not converge: current gradient    0.4955548525E-02
+     4 Broy./OTdiag0.20E+00    0.2     0.10504319        -8.0183842958 -1.14E-02
+  WARNING OT eigensolver did not converge: current gradient    0.3204650526E-02
+     5 Broy./OTdiag0.20E+00    0.2     0.13341980        -8.0244232516 -6.04E-03
+  WARNING OT eigensolver did not converge: current gradient    0.1091486135E-01
+     6 Broy./OTdiag0.20E+00    0.2     1.57011532        -8.0192615574  5.16E-03
+  WARNING OT eigensolver did not converge: current gradient    0.2819038055E-01
+     7 Broy./OTdiag0.20E+00    0.2     1.92261406        -7.8087432785  2.11E-01
+  WARNING OT eigensolver did not converge: current gradient    0.4662586423E-02
+     8 Broy./OTdiag0.20E+00    0.2     0.30131910        -8.0246746010 -2.16E-01
+  WARNING OT eigensolver did not converge: current gradient    0.1580333873E-01
+     9 Broy./OTdiag0.20E+00    0.2     3.63272057        -8.0144708813  1.02E-02
+  WARNING OT eigensolver did not converge: current gradient    0.1380667807E+00
+    10 Broy./OTdiag0.20E+00    0.2     2.68188225        -7.4299130545  5.85E-01
+  WARNING OT eigensolver did not converge: current gradient    0.1146330949E-01
+    11 Broy./OTdiag0.20E+00    0.2     1.22999568        -7.8937461192 -4.64E-01
+  WARNING OT eigensolver did not converge: current gradient    0.5021790337E-02
+    12 Broy./OTdiag0.20E+00    0.2     0.10656737        -8.0172825552 -1.24E-01
+  WARNING OT eigensolver did not converge: current gradient    0.1022591242E-01
+    13 Broy./OTdiag0.20E+00    0.2     0.36078326        -8.0137032853  3.58E-03
+  WARNING OT eigensolver did not converge: current gradient    0.5091873532E-02
+    14 Broy./OTdiag0.20E+00    0.2     0.48020819        -7.9839872406  2.97E-02
+  WARNING OT eigensolver did not converge: current gradient    0.1362114547E-01
+    15 Broy./OTdiag0.20E+00    0.2     0.77321331        -8.0056728802 -2.17E-02
+  WARNING OT eigensolver did not converge: current gradient    0.1550046517E-01
+    16 Broy./OTdiag0.20E+00    0.2     0.76687312        -7.9385989305  6.71E-02
+  WARNING OT eigensolver did not converge: current gradient    0.5040126160E-02
+    17 Broy./OTdiag0.20E+00    0.2     0.16849735        -8.0096990015 -7.11E-02
+  WARNING OT eigensolver did not converge: current gradient    0.4741974460E-02
+    18 Broy./OTdiag0.20E+00    0.2     0.13379450        -7.9987034133  1.10E-02
+  WARNING OT eigensolver did not converge: current gradient    0.5339300974E-02
+    19 Broy./OTdiag0.20E+00    0.2     0.12398983        -7.9988786826 -1.75E-04
+  WARNING OT eigensolver did not converge: current gradient    0.4556260637E-02
+    20 Broy./OTdiag0.20E+00    0.2     0.11238747        -8.0014186572 -2.54E-03
+  WARNING OT eigensolver did not converge: current gradient    0.4092109925E-02
+    21 Broy./OTdiag0.20E+00    0.2     0.03160700        -8.0054532621 -4.03E-03
+  WARNING OT eigensolver did not converge: current gradient    0.2308054938E-02
+    22 Broy./OTdiag0.20E+00    0.2     0.03635972        -7.9940386434  1.14E-02
+  WARNING OT eigensolver did not converge: current gradient    0.3168469669E-02
+    23 Broy./OTdiag0.20E+00    0.2     0.06632871        -7.9897413045  4.30E-03
+  WARNING OT eigensolver did not converge: current gradient    0.1157444305E-02
+    24 Broy./OTdiag0.20E+00    0.2     0.07776710        -7.9952044901 -5.46E-03
+  WARNING OT eigensolver did not converge: current gradient    0.1615035184E-02
+    25 Broy./OTdiag0.20E+00    0.2     0.03492996        -7.9909405146  4.26E-03
+  WARNING OT eigensolver did not converge: current gradient    0.1229760935E-02
+    26 Broy./OTdiag0.20E+00    0.2     0.01522956        -8.0216031935 -3.07E-02
+  WARNING OT eigensolver did not converge: current gradient    0.7069267821E-03
+    27 Broy./OTdiag0.20E+00    0.2     0.00913350        -8.0276386730 -6.04E-03
+  WARNING OT eigensolver did not converge: current gradient    0.3910020158E-03
+    28 Broy./OTdiag0.20E+00    0.2     0.00553773        -8.0300122790 -2.37E-03
+  WARNING OT eigensolver did not converge: current gradient    0.9466858433E-03
+    29 Broy./OTdiag0.20E+00    0.2     0.03003255        -8.0288493678  1.16E-03
+  WARNING OT eigensolver did not converge: current gradient    0.1601951034E-02
+    30 Broy./OTdiag0.20E+00    0.2     0.04847615        -8.0372093575 -8.36E-03
+  WARNING OT eigensolver did not converge: current gradient    0.1077504046E-02
+    31 Broy./OTdiag0.20E+00    0.2     0.02406068        -8.0269642290  1.02E-02
+  WARNING OT eigensolver did not converge: current gradient    0.2798066089E-02
+    32 Broy./OTdiag0.20E+00    0.2     0.07525679        -8.0342060283 -7.24E-03
+  WARNING OT eigensolver did not converge: current gradient    0.2241298097E-02
+    33 Broy./OTdiag0.20E+00    0.2     0.02763487        -8.0212374199  1.30E-02
+  WARNING OT eigensolver did not converge: current gradient    0.2544277178E-02
+    34 Broy./OTdiag0.20E+00    0.2     0.02184975        -8.0248904689 -3.65E-03
+  WARNING OT eigensolver did not converge: current gradient    0.2189863794E-02
+    35 Broy./OTdiag0.20E+00    0.2     0.01162887        -8.0259743374 -1.08E-03
+  WARNING OT eigensolver did not converge: current gradient    0.1573821081E-02
+    36 Broy./OTdiag0.20E+00    0.2     0.00953294        -8.0242047941  1.77E-03
+  WARNING OT eigensolver did not converge: current gradient    0.2150439619E-02
+    37 Broy./OTdiag0.20E+00    0.2     0.01192870        -8.0252288387 -1.02E-03
+  WARNING OT eigensolver did not converge: current gradient    0.1104026077E-02
+    38 Broy./OTdiag0.20E+00    0.2     0.01720240        -8.0266679765 -1.44E-03
+  WARNING OT eigensolver did not converge: current gradient    0.4209307757E-02
+    39 Broy./OTdiag0.20E+00    0.2     0.26754606        -8.0275023748 -8.34E-04
+  WARNING OT eigensolver did not converge: current gradient    0.3649699507E-02
+    40 Broy./OTdiag0.20E+00    0.2     0.22286421        -8.0078017863  1.97E-02
+  WARNING OT eigensolver did not converge: current gradient    0.1053255048E-02
+    41 Broy./OTdiag0.20E+00    0.2     0.01314314        -8.0273341212 -1.95E-02
+  WARNING OT eigensolver did not converge: current gradient    0.1995851719E-02
+    42 Broy./OTdiag0.20E+00    0.2     0.05946133        -8.0267138091  6.20E-04
+  WARNING OT eigensolver did not converge: current gradient    0.1077499228E-02
+    43 Broy./OTdiag0.20E+00    0.2     0.04075452        -8.0267240867 -1.03E-05
+  WARNING OT eigensolver did not converge: current gradient    0.1108254997E-02
+    44 Broy./OTdiag0.20E+00    0.2     0.02258152        -8.0259793653  7.45E-04
+  WARNING OT eigensolver did not converge: current gradient    0.1034258047E-02
+    45 Broy./OTdiag0.20E+00    0.2     0.01511344        -8.0255979107  3.81E-04
+  WARNING OT eigensolver did not converge: current gradient    0.1242376743E-02
+    46 Broy./OTdiag0.20E+00    0.2     0.02499363        -8.0256688584 -7.09E-05
+  WARNING OT eigensolver did not converge: current gradient    0.9201096815E-03
+    47 Broy./OTdiag0.20E+00    0.2     0.02697116        -8.0255226727  1.46E-04
+  WARNING OT eigensolver did not converge: current gradient    0.5989942445E-03
+    48 Broy./OTdiag0.20E+00    0.2     0.01723726        -8.0254891182  3.36E-05
+  WARNING OT eigensolver did not converge: current gradient    0.8110293252E-03
+    49 Broy./OTdiag0.20E+00    0.2     0.01685041        -8.0269980992 -1.51E-03
+  WARNING OT eigensolver did not converge: current gradient    0.6971111377E-03
+    50 Broy./OTdiag0.20E+00    0.2     0.01079858        -8.0272694790 -2.71E-04
+  WARNING OT eigensolver did not converge: current gradient    0.4429594009E-03
+    51 Broy./OTdiag0.20E+00    0.2     0.00450745        -8.0278807636 -6.11E-04
+  WARNING OT eigensolver did not converge: current gradient    0.7003285507E-03
+    52 Broy./OTdiag0.20E+00    0.2     0.00773553        -8.0278843579 -3.59E-06
+  WARNING OT eigensolver did not converge: current gradient    0.3793828663E-03
+    53 Broy./OTdiag0.20E+00    0.2     0.00498046        -8.0278836331  7.25E-07
+  WARNING OT eigensolver did not converge: current gradient    0.3614135700E-03
+    54 Broy./OTdiag0.20E+00    0.2     0.00285118        -8.0279101926 -2.66E-05
+  WARNING OT eigensolver did not converge: current gradient    0.2108857857E-03
+    55 Broy./OTdiag0.20E+00    0.2     0.00525842        -8.0275138965  3.96E-04
+  WARNING OT eigensolver did not converge: current gradient    0.3171110151E-03
+    56 Broy./OTdiag0.20E+00    0.2     0.00271545        -8.0275283562 -1.45E-05
+  WARNING OT eigensolver did not converge: current gradient    0.1654136664E-03
+    57 Broy./OTdiag0.20E+00    0.2     0.00376115        -8.0276185340 -9.02E-05
+  WARNING OT eigensolver did not converge: current gradient    0.9709531211E-04
+    58 Broy./OTdiag0.20E+00    0.2     0.00300928        -8.0272148351  4.04E-04
+  WARNING OT eigensolver did not converge: current gradient    0.1654041697E-03
+    59 Broy./OTdiag0.20E+00    0.2     0.00315612        -8.0270854102  1.29E-04
+  WARNING OT eigensolver did not converge: current gradient    0.1619154845E-03
+    60 Broy./OTdiag0.20E+00    0.2     0.00243638        -8.0270181284  6.73E-05
+  WARNING OT eigensolver did not converge: current gradient    0.1920905771E-03
+    61 Broy./OTdiag0.20E+00    0.2     0.00372009        -8.0270114389  6.69E-06
+  WARNING OT eigensolver did not converge: current gradient    0.1787629002E-03
+    62 Broy./OTdiag0.20E+00    0.2     0.00201454        -8.0269852315  2.62E-05
+  WARNING OT eigensolver did not converge: current gradient    0.1404016639E-03
+    63 Broy./OTdiag0.20E+00    0.2     0.00105023        -8.0270343047 -4.91E-05
+  WARNING OT eigensolver did not converge: current gradient    0.2279542964E-03
+    64 Broy./OTdiag0.20E+00    0.2     0.00207785        -8.0270307278  3.58E-06
+  WARNING OT eigensolver did not converge: current gradient    0.1159822546E-03
+    65 Broy./OTdiag0.20E+00    0.2     0.00283102        -8.0270371401 -6.41E-06
+  WARNING OT eigensolver did not converge: current gradient    0.5346135496E-03
+    66 Broy./OTdiag0.20E+00    0.2     0.09242498        -8.0269798911  5.72E-05
+  WARNING OT eigensolver did not converge: current gradient    0.1627557592E-02
+    67 Broy./OTdiag0.20E+00    0.2     0.08362282        -8.0251581526  1.82E-03
+  WARNING OT eigensolver did not converge: current gradient    0.2599123737E-03
+    68 Broy./OTdiag0.20E+00    0.2     0.00838546        -8.0272064090 -2.05E-03
+  WARNING OT eigensolver did not converge: current gradient    0.9391642653E-04
+    69 Broy./OTdiag0.20E+00    0.2     0.00076433        -8.0272812026 -7.48E-05
+  WARNING OT eigensolver did not converge: current gradient    0.6728242705E-04
+    70 Broy./OTdiag0.20E+00    0.2     0.00112301        -8.0273294595 -4.83E-05
+  WARNING OT eigensolver did not converge: current gradient    0.4948510848E-04
+    71 Broy./OTdiag0.20E+00    0.2     0.00036668        -8.0272025996  1.27E-04
+  WARNING OT eigensolver did not converge: current gradient    0.3768171243E-04
+    72 Broy./OTdiag0.20E+00    0.2     0.00120636        -8.0271080554  9.45E-05
+  WARNING OT eigensolver did not converge: current gradient    0.3680997282E-04
+    73 Broy./OTdiag0.20E+00    0.2     0.00087741        -8.0270764183  3.16E-05
+  WARNING OT eigensolver did not converge: current gradient    0.3589246614E-04
+    74 Broy./OTdiag0.20E+00    0.2     0.00029450        -8.0271081388 -3.17E-05
+  WARNING OT eigensolver did not converge: current gradient    0.4278642079E-04
+    75 Broy./OTdiag0.20E+00    0.2     0.00039489        -8.0270654181  4.27E-05
+  WARNING OT eigensolver did not converge: current gradient    0.7601451184E-04
+    76 Broy./OTdiag0.20E+00    0.2     0.00066748        -8.0270014540  6.40E-05
+  WARNING OT eigensolver did not converge: current gradient    0.4086063121E-04
+    77 Broy./OTdiag0.20E+00    0.2     0.00099261        -8.0269808018  2.07E-05
+  WARNING OT eigensolver did not converge: current gradient    0.1883504970E-03
+    78 Broy./OTdiag0.20E+00    0.2     0.02027897        -8.0270240074 -4.32E-05
+  WARNING OT eigensolver did not converge: current gradient    0.2421969549E-03
+    79 Broy./OTdiag0.20E+00    0.2     0.01718888        -8.0269987264  2.53E-05
+  WARNING OT eigensolver did not converge: current gradient    0.4008098178E-04
+    80 Broy./OTdiag0.20E+00    0.2     0.00240170        -8.0270303562 -3.16E-05
+  WARNING OT eigensolver did not converge: current gradient    0.3544066487E-04
+    81 Broy./OTdiag0.20E+00    0.2     0.00024338        -8.0270796494 -4.93E-05
+  WARNING OT eigensolver did not converge: current gradient    0.2331222343E-04
+    82 Broy./OTdiag0.20E+00    0.2     0.00089251        -8.0270901608 -1.05E-05
+  WARNING OT eigensolver did not converge: current gradient    0.2894709687E-04
+    83 Broy./OTdiag0.20E+00    0.2     0.00051299        -8.0270864235  3.74E-06
+  WARNING OT eigensolver did not converge: current gradient    0.3267533516E-04
+    84 Broy./OTdiag0.20E+00    0.2     0.00034712        -8.0270856384  7.85E-07
+  WARNING OT eigensolver did not converge: current gradient    0.2593769535E-04
+    85 Broy./OTdiag0.20E+00    0.2     0.00043249        -8.0270833889  2.25E-06
+  WARNING OT eigensolver did not converge: current gradient    0.2470846646E-04
+    86 Broy./OTdiag0.20E+00    0.2     0.00027056        -8.0270881913 -4.80E-06
+  WARNING OT eigensolver did not converge: current gradient    0.2092841863E-04
+    87 Broy./OTdiag0.20E+00    0.2     0.00017312        -8.0270866828  1.51E-06
+  WARNING OT eigensolver did not converge: current gradient    0.1781715344E-04
+    88 Broy./OTdiag0.20E+00    0.2     0.00017394        -8.0270919401 -5.26E-06
+  WARNING OT eigensolver did not converge: current gradient    0.3151774566E-04
+    89 Broy./OTdiag0.20E+00    0.2     0.00027300        -8.0270817406  1.02E-05
+  WARNING OT eigensolver did not converge: current gradient    0.1558921999E-04
+    90 Broy./OTdiag0.20E+00    0.2     0.00017347        -8.0270933976 -1.17E-05
+  WARNING OT eigensolver did not converge: current gradient    0.1821323982E-04
+    91 Broy./OTdiag0.20E+00    0.2     0.00017824        -8.0270939212 -5.24E-07
+  WARNING OT eigensolver did not converge: current gradient    0.1024328766E-04
+    92 Broy./OTdiag0.20E+00    0.2     0.00018784        -8.0270923174  1.60E-06
+  WARNING OT eigensolver did not converge: current gradient    0.6753167993E-05
+    93 Broy./OTdiag0.20E+00    0.2     0.00026491        -8.0271083817 -1.61E-05
+  WARNING OT eigensolver did not converge: current gradient    0.1823654401E-05
+    94 Broy./OTdiag0.20E+00    0.2     0.00002288        -8.0271103542 -1.97E-06
+  WARNING OT eigensolver did not converge: current gradient    0.3744181704E-05
+    95 Broy./OTdiag0.20E+00    0.2     0.00002371        -8.0271103759 -2.18E-08
+  WARNING OT eigensolver did not converge: current gradient    0.1776727069E-05
+    96 Broy./OTdiag0.20E+00    0.2     0.00005729        -8.0271110606 -6.85E-07
+  WARNING OT eigensolver did not converge: current gradient    0.2419327554E-05
+    97 Broy./OTdiag0.20E+00    0.2     0.00006090        -8.0271114452 -3.85E-07
+  WARNING OT eigensolver did not converge: current gradient    0.3047489663E-05
+    98 Broy./OTdiag0.20E+00    0.2     0.00005390        -8.0271127030 -1.26E-06
+  WARNING OT eigensolver did not converge: current gradient    0.1289213212E-05
+    99 Broy./OTdiag0.20E+00    0.2     0.00004293        -8.0271146764 -1.97E-06
+  WARNING OT eigensolver did not converge: current gradient    0.2009670320E-05
+   100 Broy./OTdiag0.20E+00    0.2     0.00002268        -8.0271140342  6.42E-07
+  WARNING OT eigensolver did not converge: current gradient    0.2171907134E-05
+   101 Broy./OTdiag0.20E+00    0.2     0.00002959        -8.0271114969  2.54E-06
+  WARNING OT eigensolver did not converge: current gradient    0.1662514777E-05
+   102 Broy./OTdiag0.20E+00    0.2     0.00006760        -8.0271120686 -5.72E-07
+  WARNING OT eigensolver did not converge: current gradient    0.1216976718E-05
+   103 Broy./OTdiag0.20E+00    0.2     0.00002524        -8.0271089720  3.10E-06
+  WARNING OT eigensolver did not converge: current gradient    0.1743359575E-05
+   104 Broy./OTdiag0.20E+00    0.2     0.00001011        -8.0271075670  1.40E-06
+  WARNING OT eigensolver did not converge: current gradient    0.1191138762E-05
+   105 Broy./OTdiag0.20E+00    0.2     0.00001591        -8.0271076166 -4.96E-08
+  WARNING OT eigensolver did not converge: current gradient    0.1233298169E-05
+   106 Broy./OTdiag0.20E+00    0.2     0.00000749        -8.0271083695 -7.53E-07
+  WARNING OT eigensolver did not converge: current gradient    0.1000676947E-05
+   107 Broy./OTdiag0.20E+00    0.2     0.00000705        -8.0271086896 -3.20E-07
+  WARNING OT eigensolver did not converge: current gradient    0.1845689684E-05
+   108 Broy./OTdiag0.20E+00    0.2     0.00001493        -8.0271083807  3.09E-07
+  WARNING OT eigensolver did not converge: current gradient    0.8929662110E-06
+   109 Broy./OTdiag0.20E+00    0.2     0.00002593        -8.0271078149  5.66E-07
+  WARNING OT eigensolver did not converge: current gradient    0.4545117262E-05
+   110 Broy./OTdiag0.20E+00    0.2     0.00050424        -8.0271083693 -5.54E-07
+  WARNING OT eigensolver did not converge: current gradient    0.5419083051E-05
+   111 Broy./OTdiag0.20E+00    0.2     0.00043316        -8.0271227030 -1.43E-05
+  WARNING OT eigensolver did not converge: current gradient    0.1776741953E-05
+   112 Broy./OTdiag0.20E+00    0.2     0.00006363        -8.0271091706  1.35E-05
+  WARNING OT eigensolver did not converge: current gradient    0.3740584038E-06
+   113 Broy./OTdiag0.20E+00    0.2     0.00000461        -8.0271092974 -1.27E-07
+  WARNING OT eigensolver did not converge: current gradient    0.4305458843E-06
+   114 Broy./OTdiag0.20E+00    0.2     0.00000687        -8.0271090006  2.97E-07
+  WARNING OT eigensolver did not converge: current gradient    0.2942087879E-06
+   115 Broy./OTdiag0.20E+00    0.2     0.00001223        -8.0271083052  6.95E-07
+  WARNING OT eigensolver did not converge: current gradient    0.1706362424E-06
+   116 Broy./OTdiag0.20E+00    0.2     0.00000487        -8.0271080287  2.77E-07
+  WARNING OT eigensolver did not converge: current gradient    0.2057182510E-06
+   117 Broy./OTdiag0.20E+00    0.2     0.00000615        -8.0271081150 -8.64E-08
+  WARNING OT eigensolver did not converge: current gradient    0.2054007677E-06
+   118 Broy./OTdiag0.20E+00    0.2     0.00000128        -8.0271080982  1.68E-08
+  WARNING OT eigensolver did not converge: current gradient    0.8863493262E-07
+   119 Broy./OTdiag0.20E+00    0.2     0.00000208        -8.0271080180  8.02E-08
+  WARNING OT eigensolver did not converge: current gradient    0.2375819304E-06
+   120 Broy./OTdiag0.20E+00    0.2     0.00000699        -8.0271084569 -4.39E-07
+  WARNING OT eigensolver did not converge: current gradient    0.1757480738E-06
+   121 Broy./OTdiag0.20E+00    0.2     0.00000163        -8.0271085091 -5.22E-08
+  WARNING OT eigensolver did not converge: current gradient    0.1759350488E-06
+   122 Broy./OTdiag0.20E+00    0.2     0.00000157        -8.0271083874  1.22E-07
+  WARNING OT eigensolver did not converge: current gradient    0.9305278720E-07
+   123 Broy./OTdiag0.20E+00    0.2     0.00000285        -8.0271079605  4.27E-07
+  WARNING OT eigensolver did not converge: current gradient    0.9530020893E-07
+   124 Broy./OTdiag0.20E+00    0.2     0.00000088        -8.0271078167  1.44E-07
+  WARNING OT eigensolver did not converge: current gradient    0.1111769528E-06
+   125 Broy./OTdiag0.20E+00    0.2     0.00000158        -8.0271077384  7.82E-08
+  WARNING OT eigensolver did not converge: current gradient    0.8728371890E-07
+   126 Broy./OTdiag0.20E+00    0.2     0.00000086        -8.0271076896  4.88E-08
+  WARNING OT eigensolver did not converge: current gradient    0.8557392021E-07
+   127 Broy./OTdiag0.20E+00    0.2     0.00000051        -8.0271076349  5.47E-08
+  WARNING OT eigensolver did not converge: current gradient    0.5626666058E-07
+   128 Broy./OTdiag0.20E+00    0.2     0.00000056        -8.0271076099  2.50E-08
+  WARNING OT eigensolver did not converge: current gradient    0.7812219031E-07
+   129 Broy./OTdiag0.20E+00    0.2     0.00000071        -8.0271077308 -1.21E-07
+  WARNING OT eigensolver did not converge: current gradient    0.5257614857E-07
+   130 Broy./OTdiag0.20E+00    0.2     0.00000034        -8.0271077957 -6.48E-08
+  WARNING OT eigensolver did not converge: current gradient    0.5015116754E-07
+   131 Broy./OTdiag0.20E+00    0.2     0.00000042        -8.0271078447 -4.91E-08
+  WARNING OT eigensolver did not converge: current gradient    0.2592043071E-07
+   132 Broy./OTdiag0.20E+00    0.2     0.00000029        -8.0271078487 -4.03E-09
+  WARNING OT eigensolver did not converge: current gradient    0.8688563986E-07
+   133 Broy./OTdiag0.20E+00    0.2     0.00000572        -8.0271078299  1.88E-08
+  WARNING OT eigensolver did not converge: current gradient    0.1090805756E-06
+   134 Broy./OTdiag0.20E+00    0.2     0.00000522        -8.0271078836 -5.37E-08
+  WARNING OT eigensolver did not converge: current gradient    0.2751025070E-07
+   135 Broy./OTdiag0.20E+00    0.2     0.00000081        -8.0271079033 -1.97E-08
+  WARNING OT eigensolver did not converge: current gradient    0.1876406757E-07
+   136 Broy./OTdiag0.20E+00    0.2     0.00000023        -8.0271078560  4.73E-08
+  WARNING OT eigensolver did not converge: current gradient    0.2111294650E-07
+   137 Broy./OTdiag0.20E+00    0.2     0.00000017        -8.0271078512  4.82E-09
+  WARNING OT eigensolver did not converge: current gradient    0.2254351408E-07
+   138 Broy./OTdiag0.20E+00    0.2     0.00000019        -8.0271078437  7.42E-09
+  WARNING OT eigensolver did not converge: current gradient    0.1409345426E-07
+   139 Broy./OTdiag0.20E+00    0.2     0.00000010        -8.0271078414  2.36E-09
+  WARNING OT eigensolver did not converge: current gradient    0.2578571131E-07
+   140 Broy./OTdiag0.20E+00    0.2     0.00000041        -8.0271078454 -4.03E-09
+  WARNING OT eigensolver did not converge: current gradient    0.1962693342E-07
+   141 Broy./OTdiag0.20E+00    0.2     0.00000022        -8.0271078551 -9.71E-09
+  WARNING OT eigensolver did not converge: current gradient    0.1544239043E-07
+   142 Broy./OTdiag0.20E+00    0.2     0.00000009        -8.0271078555 -3.47E-10
+  WARNING OT eigensolver did not converge: current gradient    0.1630050645E-07
+   143 Broy./OTdiag0.20E+00    0.2     0.00000015        -8.0271078367  1.88E-08
+  WARNING OT eigensolver did not converge: current gradient    0.2250021146E-07
+   144 Broy./OTdiag0.20E+00    0.2     0.00000020        -8.0271078436 -6.91E-09
+  WARNING OT eigensolver did not converge: current gradient    0.1297594168E-07
+   145 Broy./OTdiag0.20E+00    0.2     0.00000012        -8.0271078465 -2.95E-09
+  WARNING OT eigensolver did not converge: current gradient    0.4022768910E-07
+   146 Broy./OTdiag0.20E+00    0.2     0.00000257        -8.0271078417  4.81E-09
+  WARNING OT eigensolver did not converge: current gradient    0.2264612687E-07
+   147 Broy./OTdiag0.20E+00    0.2     0.00000025        -8.0271078411  6.10E-10
+  WARNING OT eigensolver did not converge: current gradient    0.1592497529E-07
+   148 Broy./OTdiag0.20E+00    0.2     0.00000012        -8.0271078336  7.52E-09
+  WARNING OT eigensolver did not converge: current gradient    0.2340066162E-07
+   149 Broy./OTdiag0.20E+00    0.2     0.00000014        -8.0271078535 -1.99E-08
+  WARNING OT eigensolver did not converge: current gradient    0.1154110752E-07
+   150 Broy./OTdiag0.20E+00    0.2     0.00000012        -8.0271078562 -2.71E-09
+  WARNING OT eigensolver did not converge: current gradient    0.1716873201E-07
+   151 Broy./OTdiag0.20E+00    0.2     0.00000035        -8.0271078525  3.78E-09
+  WARNING OT eigensolver did not converge: current gradient    0.1515239931E-07
+   152 Broy./OTdiag0.20E+00    0.2     0.00000016        -8.0271078280  2.44E-08
+  WARNING OT eigensolver did not converge: current gradient    0.1455477140E-07
+   153 Broy./OTdiag0.20E+00    0.2     0.00000017        -8.0271078418 -1.38E-08
+  WARNING OT eigensolver did not converge: current gradient    0.1213333907E-07
+   154 Broy./OTdiag0.20E+00    0.2     0.00000008        -8.0271078474 -5.54E-09
+  WARNING OT eigensolver did not converge: current gradient    0.1622151180E-07
+   155 Broy./OTdiag0.20E+00    0.2     0.00000058        -8.0271078618 -1.45E-08
+  WARNING OT eigensolver did not converge: current gradient    0.1599504484E-07
+   156 Broy./OTdiag0.20E+00    0.2     0.00000017        -8.0271078603  1.59E-09
+  WARNING OT eigensolver did not converge: current gradient    0.2303667719E-07
+   157 Broy./OTdiag0.20E+00    0.2     0.00000038        -8.0271078609 -6.92E-10
+  WARNING OT eigensolver did not converge: current gradient    0.5322411322E-07
+   158 Broy./OTdiag0.20E+00    0.2     0.00000135        -8.0271078914 -3.05E-08
+  WARNING OT eigensolver did not converge: current gradient    0.7313951551E-07
+   159 Broy./OTdiag0.20E+00    0.2     0.00000177        -8.0271078850  6.42E-09
+  WARNING OT eigensolver did not converge: current gradient    0.2678511336E-07
+   160 Broy./OTdiag0.20E+00    0.2     0.00000048        -8.0271078562  2.88E-08
+  WARNING OT eigensolver did not converge: current gradient    0.1542419210E-07
+   161 Broy./OTdiag0.20E+00    0.2     0.00000016        -8.0271078617 -5.55E-09
+  WARNING OT eigensolver did not converge: current gradient    0.1369971490E-07
+   162 Broy./OTdiag0.20E+00    0.2     0.00000023        -8.0271078728 -1.10E-08
+  WARNING OT eigensolver did not converge: current gradient    0.1111501901E-07
+   163 Broy./OTdiag0.20E+00    0.2     0.00000016        -8.0271078719  8.30E-10
+   164 Broy./OTdiag0.20E+00    0.2     0.00000029        -8.0271078706  1.33E-09
+   165 Broy./OTdiag0.20E+00    0.2     0.00000020        -8.0271078714 -7.82E-10
+  WARNING OT eigensolver did not converge: current gradient    0.1188972930E-07
+   166 Broy./OTdiag0.20E+00    0.2     0.00000031        -8.0271078643  7.05E-09
+  WARNING OT eigensolver did not converge: current gradient    0.1210529310E-07
+   167 Broy./OTdiag0.20E+00    0.2     0.00000027        -8.0271078544  9.91E-09
+  WARNING OT eigensolver did not converge: current gradient    0.1223655583E-07
+   168 Broy./OTdiag0.20E+00    0.2     0.00000036        -8.0271078541  3.18E-10
+   169 Broy./OTdiag0.20E+00    0.2     0.00000010        -8.0271078548 -7.23E-10
+   170 Broy./OTdiag0.20E+00    0.2     0.00000017        -8.0271078525  2.33E-09
+   171 Broy./OTdiag0.20E+00    0.2     0.00000007        -8.0271078525  1.36E-12
+   172 Broy./OTdiag0.20E+00    0.2     0.00000006        -8.0271078507  1.80E-09
+   173 Broy./OTdiag0.20E+00    0.2     0.00000017        -8.0271078509 -1.60E-10
+   174 Broy./OTdiag0.20E+00    0.2     0.00000012        -8.0271078464  4.44E-09
+   175 Broy./OTdiag0.20E+00    0.2     0.00000010        -8.0271078501 -3.64E-09
+   176 Broy./OTdiag0.20E+00    0.2     0.00000048        -8.0271078491  9.38E-10
+   177 Broy./OTdiag0.20E+00    0.2     0.00000041        -8.0271078539 -4.79E-09
+   178 Broy./OTdiag0.20E+00    0.2     0.00000007        -8.0271078495  4.41E-09
+   179 Broy./OTdiag0.20E+00    0.2     0.00000029        -8.0271078485  1.05E-09
+   180 Broy./OTdiag0.20E+00    0.2     0.00000031        -8.0271078475  9.28E-10
+   181 Broy./OTdiag0.20E+00    0.2     0.00000023        -8.0271078498 -2.23E-09
+   182 Broy./OTdiag0.20E+00    0.2     0.00000088        -8.0271078510 -1.26E-09
+  WARNING OT eigensolver did not converge: current gradient    0.1242168073E-07
+   183 Broy./OTdiag0.20E+00    0.2     0.00000073        -8.0271078521 -1.06E-09
+   184 Broy./OTdiag0.20E+00    0.2     0.00000022        -8.0271078521 -1.71E-11
+   185 Broy./OTdiag0.20E+00    0.2     0.00000023        -8.0271078559 -3.76E-09
+   186 Broy./OTdiag0.20E+00    0.2     0.00000016        -8.0271078511  4.78E-09
+   187 Broy./OTdiag0.20E+00    0.2     0.00000071        -8.0271078552 -4.11E-09
+   188 Broy./OTdiag0.20E+00    0.2     0.00000061        -8.0271078303  2.49E-08
+   189 Broy./OTdiag0.20E+00    0.2     0.00000013        -8.0271078508 -2.05E-08
+   190 Broy./OTdiag0.20E+00    0.2     0.00000010        -8.0271078470  3.78E-09
+   191 Broy./OTdiag0.20E+00    0.2     0.00000008        -8.0271078521 -5.09E-09
+   192 Broy./OTdiag0.20E+00    0.2     0.00000050        -8.0271078472  4.88E-09
+   193 Broy./OTdiag0.20E+00    0.2     0.00000045        -8.0271078809 -3.37E-08
+   194 Broy./OTdiag0.20E+00    0.2     0.00000004        -8.0271078519  2.90E-08
+   195 Broy./OTdiag0.20E+00    0.2     0.00000024        -8.0271078543 -2.36E-09
+   196 Broy./OTdiag0.20E+00    0.2     0.00000021        -8.0271078433  1.10E-08
+   197 Broy./OTdiag0.20E+00    0.2     0.00000006        -8.0271078546 -1.13E-08
+   198 Broy./OTdiag0.20E+00    0.2     0.00000025        -8.0271078540  6.59E-10
+   199 Broy./OTdiag0.20E+00    0.2     0.00000018        -8.0271078613 -7.32E-09
+   200 Broy./OTdiag0.20E+00    0.2     0.00000011        -8.0271078564  4.90E-09
+
+  Leaving inner SCF loop after reaching   200 steps.
+
+
+  Electronic density on regular grids:        -12.0000000000        0.0000000000
+  Core density on regular grids:               11.9999999969       -0.0000000031
+  Total charge density on r-space grids:       -0.0000000031
+  Total charge density g-space grids:          -0.0000000031
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:                -22.56758334191025
+  Core Hamiltonian energy:                                      5.03700903615642
+  Hartree energy:                                              12.72134292516017
+  Exchange-correlation energy:                                 -3.21787647581930
+
+  Total energy:                                                -8.02710785641296
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]                                                                     *
+ *  \___/     SCF run NOT converged. To continue the calculation regardless,   *
+ *    |             please set the keyword IGNORE_CONVERGENCE_FAILURE.         *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                                           qs_scf.F:1046 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+            3 scf_env_do_scf
+            2 qs_energies
+            1 CP2K

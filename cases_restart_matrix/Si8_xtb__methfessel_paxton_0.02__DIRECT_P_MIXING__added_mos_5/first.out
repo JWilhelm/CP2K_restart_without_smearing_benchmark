@@ -1,0 +1,1214 @@
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]                                                                     *
+ *  \___/     SCF run NOT converged. To continue the calculation regardless,   *
+ *    |             please set the keyword IGNORE_CONVERGENCE_FAILURE.         *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                                           qs_scf.F:1046 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+            3 scf_env_do_scf
+            2 qs_energies
+            1 CP2K
+ memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 15:06:48.064
+ ***** ** ***  *** **   PROGRAM STARTED ON                              compute_node
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2483294
+  **** **  *******  **  PROGRAM STARTED IN /path/to
+                                           /39_gw_p44/0102_common_runs_speed/res
+                                           tart_matrix/cases_restart_matrix/Si8_
+                                           xtb__methfessel_paxton_0.02__DIRECT_P
+                                           _MIXING__added_mos_5
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   b7eaf01ad5
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu elpa parallel scalapack mpi_f
+ CP2K|            08 libxs libxsmm spglib openblas libdftd4 s_dftd3 mctc-lib tbl
+ CP2K|            lite libvori libbqb greenx libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 00:03:50
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/build
+ CP2K| Program executable     /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master_install/bin/cp2k.
+ CP2K|                        psmp
+ CP2K| Data directory path    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/data
+ CP2K| Input file name                                                 first.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                      first
+ GLOBAL| Run type                                                         ENERGY
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                            ELPA
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Minimum matrix order for ELPA usage                                  64
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+ GLOBAL| CPUID                                                              1002
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            263881356     263881356     263881356     263881356
+ MEMORY| MemFree             168623456     168623456     168623960     168623708
+ MEMORY| Buffers                  2116          2116          2116          2116
+ MEMORY| Cached                8281244       8281244       8281244       8281244
+ MEMORY| Slab                  1635440       1635440       1635440       1635440
+ MEMORY| SReclaimable           396584        396584        396584        396584
+ MEMORY| MemLikelyFree       171787512     171787512     171788016     171787764
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+
+                  #####   #####        #          ####### ######   
+                 #     # #     #      #              #    #     #  
+                 #     # #           #    ##   ##    #    #     #  
+                 #     #  #####     #      ## ##     #    ######   
+                 #   # #       #   #        ###      #    #     #  
+                 #    #  #     #  #        ## ##     #    #     #  
+                  #### #  #####  #        ##   ##    #    ######   
+
+                                   GFN1-xTB 
+                                 Version 1.1                       
+                            J. Hutter and A. Hehn                  
+
+
+ EWALD| Summation is done by:                                               SPME
+ EWALD| Alpha parameter [       ANGSTROM^-1]                              0.3500
+ EWALD| Real Space Cutoff [          ANGSTROM]                            9.6398
+ EWALD| G-space max. Miller index                         15        15        15
+ EWALD| Spline interpolation order                                             6
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   1
+                             - Atoms:                                          8
+                             - Shell sets:                                    24
+                             - Shells:                                        24
+                             - Primitive Cartesian functions:                144
+                             - Cartesian basis functions:                     80
+                             - Spherical basis functions:                     72
+
+  Maximum angular momentum of the orbital basis functions:                     2
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             200
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-07
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        added MOs                                         5    0
+                        --------------------------------------------------------
+                        Mixing method:                           DIRECT_P_MIXING
+                        --------------------------------------------------------
+                        Smear method:                          METHFESSEL_PAXTON
+                        Smearing width (sigma) [a.u.]:                  2.00E-02
+                        Accuracy threshold:                             1.00E-10
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+
+ Number of electrons:                                                         32
+ Number of occupied orbitals:                                                 21
+ Number of molecular orbitals:                                                21
+
+ Number of orbital functions:                                                 72
+ Number of independent orbital functions:                                     72
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+     1 P_Mix/Diag. 0.20E+00    0.0     0.43442720       -14.1558475762 -1.42E+01
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+     2 P_Mix/Diag. 0.20E+00    0.0     0.12658568       -14.0672041189  8.86E-02
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+     3 P_Mix/Diag. 0.20E+00    0.0     0.08983418       -14.1831317639 -1.16E-01
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+     4 DIIS/Diag.  0.10E-01    0.0     0.09965997       -14.2383504619 -5.52E-02
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+     5 DIIS/Diag.  0.27E-01    0.0     0.01343421       -14.3979123771 -1.60E-01
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+     6 DIIS/Diag.  0.16E-01    0.0     0.01356330       -14.4004981576 -2.59E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+     7 DIIS/Diag.  0.13E-01    0.0     0.01727789       -14.3968635441  3.63E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+     8 DIIS/Diag.  0.26E-01    0.0     0.01287259       -14.4014294180 -4.57E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+     9 DIIS/Diag.  0.15E-01    0.0     0.01252823       -14.4018908815 -4.61E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    10 DIIS/Diag.  0.19E-01    0.0     0.01328845       -14.4020663372 -1.75E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    11 DIIS/Diag.  0.31E-01    0.0     0.01290626       -14.4024704000 -4.04E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    12 DIIS/Diag.  0.20E-01    0.0     0.01332584       -14.4001449023  2.33E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    13 DIIS/Diag.  0.21E-01    0.0     0.01345099       -14.4017538031 -1.61E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    14 DIIS/Diag.  0.25E-01    0.0     0.01318644       -14.4010009305  7.53E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    15 DIIS/Diag.  0.41E-01    0.0     0.01365031       -14.4013116640 -3.11E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    16 DIIS/Diag.  0.35E-01    0.0     0.01293557       -14.4015287649 -2.17E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    17 DIIS/Diag.  0.20E-01    0.0     0.01443451       -14.4017361677 -2.07E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    18 DIIS/Diag.  0.59E-01    0.0     0.01474338       -14.4000688230  1.67E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    19 DIIS/Diag.  0.23E-01    0.0     0.01305937       -14.4011978281 -1.13E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    20 DIIS/Diag.  0.31E-01    0.0     0.01334386       -14.4015972854 -3.99E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    21 DIIS/Diag.  0.41E-01    0.0     0.01668122       -14.4020305539 -4.33E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    22 DIIS/Diag.  0.50E-01    0.0     0.01292459       -14.3989288439  3.10E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    23 DIIS/Diag.  0.36E-01    0.0     0.01439736       -14.4014548971 -2.53E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    24 DIIS/Diag.  0.31E-01    0.0     0.01368381       -14.4006327478  8.22E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    25 DIIS/Diag.  0.52E-01    0.0     0.01421087       -14.4009013279 -2.69E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    26 DIIS/Diag.  0.54E-01    0.0     0.01362165       -14.4006858840  2.15E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    27 DIIS/Diag.  0.24E-01    0.0     0.01396343       -14.4012948092 -6.09E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    28 DIIS/Diag.  0.64E-01    0.0     0.01490568       -14.4001374212  1.16E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    29 DIIS/Diag.  0.32E-01    0.0     0.01334467       -14.4008809618 -7.44E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    30 DIIS/Diag.  0.40E-01    0.0     0.01357799       -14.4012504514 -3.69E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    31 DIIS/Diag.  0.42E-01    0.0     0.01832500       -14.4018272086 -5.77E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    32 DIIS/Diag.  0.56E-01    0.0     0.01350797       -14.3985308675  3.30E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    33 DIIS/Diag.  0.42E-01    0.0     0.01446748       -14.4014108420 -2.88E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    34 DIIS/Diag.  0.34E-01    0.0     0.01489668       -14.4006906319  7.20E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    35 DIIS/Diag.  0.53E-01    0.0     0.01437444       -14.4008906070 -2.00E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    36 DIIS/Diag.  0.62E-01    0.0     0.01404127       -14.4001557447  7.35E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    37 DIIS/Diag.  0.27E-01    0.0     0.01359368       -14.4009012645 -7.46E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    38 DIIS/Diag.  0.62E-01    0.0     0.01471542       -14.4005063385  3.95E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    39 DIIS/Diag.  0.35E-01    0.0     0.01434565       -14.4007600961 -2.54E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    40 DIIS/Diag.  0.45E-01    0.0     0.01359211       -14.4009044077 -1.44E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    41 DIIS/Diag.  0.41E-01    0.0     0.01755518       -14.4016574188 -7.53E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    42 DIIS/Diag.  0.57E-01    0.0     0.01403483       -14.3984181296  3.24E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    43 DIIS/Diag.  0.45E-01    0.0     0.01451342       -14.4015175435 -3.10E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    44 DIIS/Diag.  0.35E-01    0.0     0.01464320       -14.4007555148  7.62E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    45 DIIS/Diag.  0.53E-01    0.0     0.01484271       -14.4008909697 -1.35E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    46 DIIS/Diag.  0.67E-01    0.0     0.01406597       -14.3997570473  1.13E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    47 DIIS/Diag.  0.30E-01    0.0     0.01357766       -14.4004932962 -7.36E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    48 DIIS/Diag.  0.58E-01    0.0     0.01434800       -14.4010173578 -5.24E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    49 DIIS/Diag.  0.37E-01    0.0     0.01497880       -14.4007219870  2.95E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    50 DIIS/Diag.  0.49E-01    0.0     0.01362596       -14.4004719627  2.50E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    51 DIIS/Diag.  0.40E-01    0.0     0.01657243       -14.4015063237 -1.03E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    52 DIIS/Diag.  0.57E-01    0.0     0.01479671       -14.3983319660  3.17E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    53 DIIS/Diag.  0.46E-01    0.0     0.01453898       -14.4017849021 -3.45E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    54 DIIS/Diag.  0.37E-01    0.0     0.01414776       -14.4007029438  1.08E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    55 DIIS/Diag.  0.52E-01    0.0     0.01610189       -14.4008060668 -1.03E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    56 DIIS/Diag.  0.71E-01    0.0     0.01390396       -14.3994737486  1.33E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    57 DIIS/Diag.  0.32E-01    0.0     0.01401708       -14.4000024477 -5.29E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    58 DIIS/Diag.  0.54E-01    0.0     0.01428501       -14.4016001311 -1.60E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    59 DIIS/Diag.  0.38E-01    0.0     0.01517848       -14.4006535558  9.47E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    60 DIIS/Diag.  0.53E-01    0.0     0.01374419       -14.3999239593  7.30E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    61 DIIS/Diag.  0.40E-01    0.0     0.01592633       -14.4013996702 -1.48E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    62 DIIS/Diag.  0.56E-01    0.0     0.01561024       -14.3980868454  3.31E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    63 DIIS/Diag.  0.46E-01    0.0     0.01443962       -14.4021879563 -4.10E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    64 DIIS/Diag.  0.39E-01    0.0     0.01348559       -14.4004754061  1.71E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    65 DIIS/Diag.  0.52E-01    0.0     0.01706030       -14.4006274494 -1.52E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    66 DIIS/Diag.  0.74E-01    0.0     0.01537180       -14.3992876495  1.34E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    67 DIIS/Diag.  0.35E-01    0.0     0.01471593       -14.3993844939 -9.68E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    68 DIIS/Diag.  0.50E-01    0.0     0.01404323       -14.4021645264 -2.78E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    69 DIIS/Diag.  0.41E-01    0.0     0.01507035       -14.4005290218  1.64E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    70 DIIS/Diag.  0.57E-01    0.0     0.01416824       -14.3992573870  1.27E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    71 DIIS/Diag.  0.40E-01    0.0     0.01587247       -14.4013256248 -2.07E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    72 DIIS/Diag.  0.56E-01    0.0     0.01720359       -14.3975979602  3.73E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    73 DIIS/Diag.  0.45E-01    0.0     0.01395225       -14.4025749795 -4.98E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    74 DIIS/Diag.  0.43E-01    0.0     0.01321341       -14.4001379359  2.44E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    75 DIIS/Diag.  0.52E-01    0.0     0.01823218       -14.4003742398 -2.36E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    76 DIIS/Diag.  0.78E-01    0.0     0.01700972       -14.3990961379  1.28E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    77 DIIS/Diag.  0.40E-01    0.0     0.01566279       -14.3986107885  4.85E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    78 DIIS/Diag.  0.46E-01    0.0     0.01379141       -14.4025118802 -3.90E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    79 DIIS/Diag.  0.44E-01    0.0     0.01510367       -14.4004876321  2.02E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    80 DIIS/Diag.  0.62E-01    0.0     0.01468958       -14.3984273018  2.06E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    81 DIIS/Diag.  0.42E-01    0.0     0.01653745       -14.4012305732 -2.80E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    82 DIIS/Diag.  0.58E-01    0.0     0.01937778       -14.3968486341  4.38E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    83 DIIS/Diag.  0.43E-01    0.0     0.01560332       -14.4027182616 -5.87E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    84 DIIS/Diag.  0.45E-01    0.0     0.01364684       -14.3998709368  2.85E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    85 DIIS/Diag.  0.53E-01    0.0     0.01989505       -14.4001176082 -2.47E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    86 DIIS/Diag.  0.82E-01    0.0     0.01896150       -14.3987843259  1.33E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    87 DIIS/Diag.  0.44E-01    0.0     0.01651295       -14.3976978177  1.09E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    88 DIIS/Diag.  0.41E-01    0.0     0.01589631       -14.4024802172 -4.78E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    89 DIIS/Diag.  0.45E-01    0.0     0.01592504       -14.4006800002  1.80E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    90 DIIS/Diag.  0.67E-01    0.0     0.01676418       -14.3975130964  3.17E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    91 DIIS/Diag.  0.44E-01    0.0     0.01749998       -14.4010787382 -3.57E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    92 DIIS/Diag.  0.60E-01    0.0     0.02163297       -14.3959949338  5.08E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    93 DIIS/Diag.  0.38E-01    0.0     0.01918295       -14.4025445414 -6.55E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    94 DIIS/Diag.  0.50E-01    0.0     0.01406337       -14.3997739485  2.77E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    95 DIIS/Diag.  0.54E-01    0.0     0.02160509       -14.3999992860 -2.25E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    96 DIIS/Diag.  0.87E-01    0.0     0.02082838       -14.3983824156  1.62E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    97 DIIS/Diag.  0.48E-01    0.0     0.01801909       -14.3967997232  1.58E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    98 DIIS/Diag.  0.36E-01    0.0     0.01780731       -14.4021200625 -5.32E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+    99 DIIS/Diag.  0.51E-01    0.0     0.01817085       -14.4010873587  1.03E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   100 DIIS/Diag.  0.71E-01    0.0     0.01875631       -14.3967552949  4.33E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   101 DIIS/Diag.  0.47E-01    0.0     0.01809268       -14.4008961652 -4.14E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   102 DIIS/Diag.  0.62E-01    0.0     0.02311502       -14.3953499934  5.55E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   103 DIIS/Diag.  0.33E-01    0.0     0.02251227       -14.4022444550 -6.89E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   104 DIIS/Diag.  0.60E-01    0.0     0.01445156       -14.3998160898  2.43E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   105 DIIS/Diag.  0.55E-01    0.0     0.02284051       -14.4000523973 -2.36E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   106 DIIS/Diag.  0.90E-01    0.0     0.02211576       -14.3979981002  2.05E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   107 DIIS/Diag.  0.51E-01    0.0     0.02012062       -14.3960472496  1.95E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   108 DIIS/Diag.  0.31E-01    0.0     0.01890417       -14.4015897532 -5.54E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   109 DIIS/Diag.  0.55E-01    0.0     0.01978678       -14.4015978111 -8.06E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   110 DIIS/Diag.  0.74E-01    0.0     0.02023895       -14.3962713308  5.33E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   111 DIIS/Diag.  0.49E-01    0.0     0.01826644       -14.4007140328 -4.44E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   112 DIIS/Diag.  0.62E-01    0.0     0.02357392       -14.3950511618  5.66E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   113 DIIS/Diag.  0.30E-01    0.0     0.02522373       -14.4020425201 -6.99E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   114 DIIS/Diag.  0.66E-01    0.0     0.01483871       -14.3999063807  2.14E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   115 DIIS/Diag.  0.55E-01    0.0     0.02340275       -14.4002037645 -2.97E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   116 DIIS/Diag.  0.92E-01    0.0     0.02266404       -14.3976947900  2.51E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   117 DIIS/Diag.  0.52E-01    0.0     0.02182334       -14.3953986181  2.30E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   118 DIIS/Diag.  0.33E-01    0.0     0.01936935       -14.4009484982 -5.55E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   119 DIIS/Diag.  0.55E-01    0.0     0.02080960       -14.4020949845 -1.15E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   120 DIIS/Diag.  0.76E-01    0.0     0.02121122       -14.3960834502  6.01E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   121 DIIS/Diag.  0.51E-01    0.0     0.01824889       -14.4005463034 -4.46E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   122 DIIS/Diag.  0.62E-01    0.0     0.02311947       -14.3950740608  5.47E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   123 DIIS/Diag.  0.28E-01    0.0     0.02730643       -14.4020466932 -6.97E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   124 DIIS/Diag.  0.70E-01    0.0     0.01519987       -14.3999424342  2.10E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   125 DIIS/Diag.  0.55E-01    0.0     0.02313798       -14.4003971511 -4.55E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   126 DIIS/Diag.  0.92E-01    0.0     0.02238248       -14.3975101794  2.89E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   127 DIIS/Diag.  0.52E-01    0.0     0.02321061       -14.3948061785  2.70E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   128 DIIS/Diag.  0.35E-01    0.0     0.01929114       -14.4001920922 -5.39E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   129 DIIS/Diag.  0.52E-01    0.0     0.02110758       -14.4024977709 -2.31E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   130 DIIS/Diag.  0.77E-01    0.0     0.02151732       -14.3962320321  6.27E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   131 DIIS/Diag.  0.53E-01    0.0     0.01800658       -14.4004169946 -4.18E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   132 DIIS/Diag.  0.61E-01    0.0     0.02169235       -14.3954336691  4.98E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   133 DIIS/Diag.  0.26E-01    0.0     0.02841607       -14.4022969933 -6.86E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   134 DIIS/Diag.  0.73E-01    0.0     0.01560089       -14.3998414473  2.46E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   135 DIIS/Diag.  0.54E-01    0.0     0.02161322       -14.4006191037 -7.78E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   136 DIIS/Diag.  0.89E-01    0.0     0.02095498       -14.3975174031  3.10E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   137 DIIS/Diag.  0.49E-01    0.0     0.02402269       -14.3943697005  3.15E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   138 DIIS/Diag.  0.38E-01    0.0     0.01815722       -14.3993879415 -5.02E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   139 DIIS/Diag.  0.47E-01    0.0     0.02013514       -14.4027655919 -3.38E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   140 DIIS/Diag.  0.75E-01    0.0     0.02065478       -14.3967770518  5.99E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   141 DIIS/Diag.  0.53E-01    0.0     0.01701609       -14.4003735906 -3.60E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   142 DIIS/Diag.  0.59E-01    0.0     0.01896593       -14.3962350696  4.14E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   143 DIIS/Diag.  0.25E-01    0.0     0.02787772       -14.4027478874 -6.51E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   144 DIIS/Diag.  0.73E-01    0.0     0.01588098       -14.3995572822  3.19E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   145 DIIS/Diag.  0.51E-01    0.0     0.01794726       -14.4008919790 -1.33E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   146 DIIS/Diag.  0.82E-01    0.0     0.01768302       -14.3978704145  3.02E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   147 DIIS/Diag.  0.44E-01    0.0     0.02355540       -14.3944387065  3.43E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   148 DIIS/Diag.  0.40E-01    0.0     0.01522893       -14.3989128845 -4.47E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   149 DIIS/Diag.  0.39E-01    0.0     0.01699426       -14.4028666663 -3.95E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   150 DIIS/Diag.  0.69E-01    0.0     0.01774965       -14.3977439540  5.12E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   151 DIIS/Diag.  0.50E-01    0.0     0.01418120       -14.4004695436 -2.73E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   152 DIIS/Diag.  0.55E-01    0.0     0.01495567       -14.3976044549  2.87E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   153 DIIS/Diag.  0.22E-01    0.0     0.02507428       -14.4032032924 -5.60E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   154 DIIS/Diag.  0.71E-01    0.0     0.01544816       -14.3990634064  4.14E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   155 DIIS/Diag.  0.44E-01    0.0     0.01534367       -14.4012878420 -2.22E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   156 DIIS/Diag.  0.69E-01    0.0     0.01372667       -14.3987579637  2.53E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   157 DIIS/Diag.  0.35E-01    0.0     0.02023361       -14.3956856222  3.07E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   158 DIIS/Diag.  0.38E-01    0.0     0.01645806       -14.3997265604 -4.04E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   159 DIIS/Diag.  0.29E-01    0.0     0.01345133       -14.4026831809 -2.96E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   160 DIIS/Diag.  0.56E-01    0.0     0.01466177       -14.3990391471  3.64E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   161 DIIS/Diag.  0.44E-01    0.0     0.01353196       -14.4007146726 -1.68E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   162 DIIS/Diag.  0.45E-01    0.0     0.01406397       -14.3994339466  1.28E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   163 DIIS/Diag.  0.19E-01    0.0     0.02037313       -14.4033327395 -3.90E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   164 DIIS/Diag.  0.65E-01    0.0     0.01428271       -14.3984507943  4.88E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   165 DIIS/Diag.  0.33E-01    0.0     0.01490280       -14.4018603419 -3.41E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   166 DIIS/Diag.  0.53E-01    0.0     0.01346585       -14.3999976850  1.86E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   167 DIIS/Diag.  0.27E-01    0.0     0.01377578       -14.3985134559  1.48E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   168 DIIS/Diag.  0.44E-01    0.0     0.01368980       -14.4016120048 -3.10E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   169 DIIS/Diag.  0.16E-01    0.0     0.01308765       -14.4010030496  6.09E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   170 DIIS/Diag.  0.39E-01    0.0     0.01344567       -14.4012679390 -2.65E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   171 DIIS/Diag.  0.35E-01    0.0     0.01287365       -14.4010421469  2.26E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   172 DIIS/Diag.  0.32E-01    0.0     0.01293998       -14.4019465052 -9.04E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   173 DIIS/Diag.  0.21E-01    0.0     0.01389978       -14.3996077476  2.34E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   174 DIIS/Diag.  0.42E-01    0.0     0.01147730       -14.4024243673 -2.82E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   175 DIIS/Diag.  0.19E-01    0.0     0.01179554       -14.4007617187  1.66E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   176 DIIS/Diag.  0.46E-01    0.0     0.01230977       -14.4008636055 -1.02E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   177 DIIS/Diag.  0.27E-01    0.0     0.01486729       -14.4021134206 -1.25E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   178 DIIS/Diag.  0.61E-01    0.0     0.01743595       -14.3991768425  2.94E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   179 DIIS/Diag.  0.14E-01    0.0     0.01502847       -14.4044654553 -5.29E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   180 DIIS/Diag.  0.46E-01    0.0     0.01263420       -14.3974464662  7.02E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   181 DIIS/Diag.  0.43E-01    0.0     0.01277639       -14.4009122700 -3.47E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   182 DIIS/Diag.  0.48E-01    0.0     0.01573636       -14.4004012098  5.11E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   183 DIIS/Diag.  0.14E-01    0.0     0.01416718       -14.4006994641 -2.98E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   184 DIIS/Diag.  0.37E-01    0.0     0.02010182       -14.4024689779 -1.77E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   185 DIIS/Diag.  0.37E-01    0.0     0.01219911       -14.3998490051  2.62E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   186 DIIS/Diag.  0.23E-01    0.0     0.01389043       -14.4015172813 -1.67E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   187 DIIS/Diag.  0.19E-01    0.0     0.01286975       -14.4007889143  7.28E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   188 DIIS/Diag.  0.38E-01    0.0     0.01356706       -14.4007874673  1.45E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   189 DIIS/Diag.  0.18E-01    0.0     0.01317606       -14.4024025250 -1.62E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   190 DIIS/Diag.  0.25E-01    0.0     0.01250491       -14.4017383507  6.64E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   191 DIIS/Diag.  0.38E-01    0.0     0.01344356       -14.4009943702  7.44E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   192 DIIS/Diag.  0.42E-01    0.0     0.01249153       -14.4000820591  9.12E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   193 DIIS/Diag.  0.27E-01    0.0     0.01370988       -14.4011199808 -1.04E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   194 DIIS/Diag.  0.44E-01    0.0     0.01650118       -14.4019123384 -7.92E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   195 DIIS/Diag.  0.63E-01    0.0     0.01278992       -14.4002137678  1.70E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   196 DIIS/Diag.  0.42E-01    0.0     0.01352736       -14.4006120236 -3.98E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   197 DIIS/Diag.  0.32E-01    0.0     0.01288004       -14.4001478321  4.64E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   198 DIIS/Diag.  0.53E-01    0.0     0.01347715       -14.3998639838  2.84E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   199 DIIS/Diag.  0.32E-01    0.0     0.01295195       -14.4019813316 -2.12E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Methfessel-Paxton smearing ***
+ *** includes the last MO => Add more MOs for proper smearing.       ***
+
+   200 DIIS/Diag.  0.39E-01    0.0     0.01278296       -14.4014847087  4.97E-04
+
+  Leaving inner SCF loop after reaching   200 steps.
+
+
+  Core Hamiltonian energy:                                    -14.46382673492283
+  Repulsive potential energy:                                   0.14266045006643
+  Electronic energy:                                            0.01292715356339
+  DFTB3 3rd order energy:                                      -0.00002664405423
+  Dispersion energy:                                           -0.05951251209564
+  Correction for halogen bonding:                               0.00000000000000
+  Smearing free energy correction:                             -0.03370642124101
+  Fermi energy:                                                -0.23631656483495
+
+  Total energy:                                               -14.40148470868390
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]                                                                     *
+ *  \___/     SCF run NOT converged. To continue the calculation regardless,   *
+ *    |             please set the keyword IGNORE_CONVERGENCE_FAILURE.         *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                                           qs_scf.F:1046 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+            3 scf_env_do_scf
+            2 qs_energies
+            1 CP2K

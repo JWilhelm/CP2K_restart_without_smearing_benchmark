@@ -1,0 +1,393 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 14:47:57.006
+ ***** ** ***  *** **   PROGRAM STARTED ON                              login_node
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1104799
+  **** **  *******  **  PROGRAM STARTED IN /path/to
+                                           /39_gw_p44/0102_common_runs_speed/res
+                                           tart_matrix/cases_restart_matrix/refe
+                                           rences/Al4
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   b7eaf01ad5
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu elpa parallel scalapack mpi_f
+ CP2K|            08 libxs libxsmm spglib openblas libdftd4 s_dftd3 mctc-lib tbl
+ CP2K|            lite libvori libbqb greenx libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 00:03:50
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/build
+ CP2K| Program executable     /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master_install/bin/cp2k.
+ CP2K|                        psmp
+ CP2K| Data directory path    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/data
+ CP2K| Input file name                                         diag_direct_p.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                              diag_direct_p
+ GLOBAL| Run type                                                         ENERGY
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                            ELPA
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Minimum matrix order for ELPA usage                                  64
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+ GLOBAL| CPUID                                                              1002
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            527465920     527465920     527465920     527465920
+ MEMORY| MemFree             259668584     259668584     259668584     259668584
+ MEMORY| Buffers                368376        368376        368376        368376
+ MEMORY| Cached               20535136      20535136      20535136      20535136
+ MEMORY| Slab                192061096     192061096     192061096     192061096
+ MEMORY| SReclaimable        118483880     118483880     118483880     118483880
+ MEMORY| MemLikelyFree       393431444     393431444     393431444     393431444
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   1
+                             - Atoms:                                          4
+                             - Shell sets:                                     4
+                             - Shells:                                        20
+                             - Primitive Cartesian functions:                 16
+                             - Cartesian basis functions:                     56
+                             - Spherical basis functions:                     52
+
+  Maximum angular momentum of- Orbital basis functions:                        2
+                             - Local part of the GTH pseudopotential:          0
+                             - Non-local part of the GTH pseudopotential:      2
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             200
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-08
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        --------------------------------------------------------
+                        Mixing method:                           DIRECT_P_MIXING
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                         12
+ Number of occupied orbitals:                                                  6
+ Number of molecular orbitals:                                                 6
+
+ Number of orbital functions:                                                 52
+ Number of independent orbital functions:                                     52
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.20E+00    0.1     0.83067832        -9.5895817666 -9.59E+00
+     2 P_Mix/Diag. 0.20E+00    0.2     1.27749543        -9.2773269624  3.12E-01
+     3 P_Mix/Diag. 0.20E+00    0.2     0.92569538        -9.0270303678  2.50E-01
+     4 P_Mix/Diag. 0.20E+00    0.2     1.30100095        -8.8274808068  2.00E-01
+     5 P_Mix/Diag. 0.20E+00    0.2     1.00999993        -8.6678481447  1.60E-01
+     6 P_Mix/Diag. 0.20E+00    0.2     0.93087700        -8.5396698858  1.28E-01
+     7 P_Mix/Diag. 0.20E+00    0.2     1.20828142        -8.4374915439  1.02E-01
+     8 P_Mix/Diag. 0.20E+00    0.2     0.95062925        -8.3557341266  8.18E-02
+     9 P_Mix/Diag. 0.20E+00    0.2     0.93140846        -8.2900445292  6.57E-02
+    10 P_Mix/Diag. 0.20E+00    0.2     1.16559928        -8.2377740742  5.23E-02
+    11 P_Mix/Diag. 0.20E+00    0.2     0.91995254        -8.1959140350  4.19E-02
+    12 P_Mix/Diag. 0.20E+00    0.2     0.93168188        -8.1622209006  3.37E-02
+    13 P_Mix/Diag. 0.20E+00    0.2     1.14455112        -8.1355085631  2.67E-02
+    14 P_Mix/Diag. 0.20E+00    0.2     0.90478311        -8.1140838227  2.14E-02
+    15 P_Mix/Diag. 0.20E+00    0.2     0.93183216        -8.0967723824  1.73E-02
+    16 P_Mix/Diag. 0.20E+00    0.2     1.13407819        -8.0831463909  1.36E-02
+    17 P_Mix/Diag. 0.20E+00    0.2     0.89725347        -8.0721869171  1.10E-02
+    18 P_Mix/Diag. 0.20E+00    0.2     0.93191337        -8.0632622988  8.92E-03
+    19 P_Mix/Diag. 0.20E+00    0.2     1.12883311        -8.0563364277  6.93E-03
+    20 P_Mix/Diag. 0.20E+00    0.2     0.89349710        -8.0507359947  5.60E-03
+    21 P_Mix/Diag. 0.20E+00    0.2     0.93195556        -8.0461050934  4.63E-03
+    22 P_Mix/Diag. 0.20E+00    0.2     1.12619422        -8.0426095860  3.50E-03
+    23 P_Mix/Diag. 0.20E+00    0.2     0.89161546        -8.0397532937  2.86E-03
+    24 P_Mix/Diag. 0.20E+00    0.2     0.93197652        -8.0373206163  2.43E-03
+    25 P_Mix/Diag. 0.20E+00    0.2     1.12486197        -8.0355814035  1.74E-03
+    26 P_Mix/Diag. 0.20E+00    0.2     0.89066984        -8.0341302355  1.45E-03
+    27 P_Mix/Diag. 0.20E+00    0.2     0.93198642        -8.0328229765  1.31E-03
+    28 P_Mix/Diag. 0.20E+00    0.2     1.12418754        -8.0319829633  8.40E-04
+    29 P_Mix/Diag. 0.20E+00    0.2     0.89019335        -8.0312512694  7.32E-04
+    30 P_Mix/Diag. 0.20E+00    0.2     0.93199083        -8.0305201924  7.31E-04
+    31 P_Mix/Diag. 0.20E+00    0.2     1.12384534        -8.0301405597  3.80E-04
+    32 P_Mix/Diag. 0.20E+00    0.2     0.88995271        -8.0297772573  3.63E-04
+    33 P_Mix/Diag. 0.20E+00    0.2     0.93199263        -8.0293411711  4.36E-04
+    34 P_Mix/Diag. 0.20E+00    0.2     1.12367136        -8.0291972490  1.44E-04
+    35 P_Mix/Diag. 0.20E+00    0.2     0.88983095        -8.0290225717  1.75E-04
+    36 P_Mix/Diag. 0.20E+00    0.2     0.93199326        -8.0287375143  2.85E-04
+    37 P_Mix/Diag. 0.20E+00    0.2     1.12358276        -8.0287142745  2.32E-05
+    38 P_Mix/Diag. 0.20E+00    0.2     0.88976922        -8.0286361767  7.81E-05
+    39 P_Mix/Diag. 0.20E+00    0.2     0.93199340        -8.0284284432  2.08E-04
+    40 P_Mix/Diag. 0.20E+00    0.2     1.12353757        -8.0284669920 -3.85E-05
+    41 P_Mix/Diag. 0.20E+00    0.2     0.88973789        -8.0284383443  2.86E-05
+    42 P_Mix/Diag. 0.20E+00    0.2     0.93199337        -8.0282701993  1.68E-04
+    43 P_Mix/Diag. 0.20E+00    0.2     1.12351449        -8.0283403836 -7.02E-05
+    44 P_Mix/Diag. 0.20E+00    0.2     0.88972195        -8.0283370550  3.33E-06
+    45 P_Mix/Diag. 0.20E+00    0.2     0.93199330        -8.0281891787  1.48E-04
+    46 P_Mix/Diag. 0.20E+00    0.2     1.12350268        -8.0282755604 -8.64E-05
+    47 P_Mix/Diag. 0.20E+00    0.2     0.88971379        -8.0282851954 -9.63E-06
+    48 P_Mix/Diag. 0.20E+00    0.2     0.93199220        -8.0281476963  1.37E-04
+    49 P_Mix/Diag. 0.20E+00    0.2     1.12349626        -8.0282423707 -9.47E-05
+    50 P_Mix/Diag. 0.20E+00    0.2     0.88968597        -8.0282586429 -1.63E-05
+    51 P_Mix/Diag. 0.20E+00    0.2     0.93154078        -8.0281264598  1.32E-04
+    52 P_Mix/Diag. 0.20E+00    0.2     1.12332942        -8.0282252391 -9.88E-05
+    53 P_Mix/Diag. 0.20E+00    0.2     0.87963112        -8.0282448178 -1.96E-05
+    54 P_Mix/Diag. 0.20E+00    0.2     0.93368597        -8.0281166055  1.28E-04
+    55 P_Mix/Diag. 0.20E+00    0.2     1.03239786        -8.0281849489 -6.83E-05
+    56 P_Mix/Diag. 0.20E+00    0.2     0.93230768        -8.0282084668 -2.35E-05
+    57 P_Mix/Diag. 0.20E+00    0.2     1.02454595        -8.0281688417  3.96E-05
+    58 P_Mix/Diag. 0.20E+00    0.2     0.87925999        -8.0281713581 -2.52E-06
+    59 P_Mix/Diag. 0.20E+00    0.2     1.07214213        -8.0282100074 -3.86E-05
+    60 P_Mix/Diag. 0.20E+00    0.2     0.93926955        -8.0281936291  1.64E-05
+    61 P_Mix/Diag. 0.20E+00    0.2     1.10275967        -8.0281787285  1.49E-05
+    62 P_Mix/Diag. 0.20E+00    0.2     0.86774090        -8.0282629912 -8.43E-05
+    63 P_Mix/Diag. 0.20E+00    0.2     0.96601946        -8.0280993334  1.64E-04
+    64 P_Mix/Diag. 0.20E+00    0.2     0.96818219        -8.0281644753 -6.51E-05
+    65 P_Mix/Diag. 0.20E+00    0.2     1.01396700        -8.0282190335 -5.46E-05
+    66 P_Mix/Diag. 0.20E+00    0.2     0.86196189        -8.0281569848  6.20E-05
+    67 P_Mix/Diag. 0.20E+00    0.2     1.07671089        -8.0281790048 -2.20E-05
+    68 P_Mix/Diag. 0.20E+00    0.2     0.92405135        -8.0281980489 -1.90E-05
+    69 P_Mix/Diag. 0.20E+00    0.2     1.09216144        -8.0281895561  8.49E-06
+    70 P_Mix/Diag. 0.20E+00    0.2     0.93464456        -8.0282407889 -5.12E-05
+    71 P_Mix/Diag. 0.20E+00    0.2     1.09245963        -8.0281217567  1.19E-04
+    72 P_Mix/Diag. 0.20E+00    0.2     0.82042579        -8.0282941580 -1.72E-04
+    73 P_Mix/Diag. 0.20E+00    0.2     1.04842629        -8.0281008370  1.93E-04
+    74 P_Mix/Diag. 0.20E+00    0.2     0.96796684        -8.0281720046 -7.12E-05
+    75 P_Mix/Diag. 0.20E+00    0.2     1.07270931        -8.0282453433 -7.33E-05
+    76 P_Mix/Diag. 0.20E+00    0.2     0.88485226        -8.0282307540  1.46E-05
+    77 P_Mix/Diag. 0.20E+00    0.2     1.03936321        -8.0280310446  2.00E-04
+    78 P_Mix/Diag. 0.20E+00    0.2     0.86980961        -8.0282128355 -1.82E-04
+    79 P_Mix/Diag. 0.20E+00    0.2     1.04894047        -8.0282190017 -6.17E-06
+    80 P_Mix/Diag. 0.20E+00    0.2     0.97079710        -8.0281383007  8.07E-05
+    81 P_Mix/Diag. 0.20E+00    0.2     1.10425930        -8.0281931664 -5.49E-05
+    82 P_Mix/Diag. 0.20E+00    0.2     0.84863865        -8.0282588682 -6.57E-05
+    83 P_Mix/Diag. 0.20E+00    0.2     1.09498117        -8.0280888569  1.70E-04
+    84 P_Mix/Diag. 0.20E+00    0.2     0.95140941        -8.0282514791 -1.63E-04
+    85 P_Mix/Diag. 0.20E+00    0.2     1.05757017        -8.0281803305  7.11E-05
+    86 P_Mix/Diag. 0.20E+00    0.2     0.86513739        -8.0282759390 -9.56E-05
+    87 P_Mix/Diag. 0.20E+00    0.2     1.07538973        -8.0280423345  2.34E-04
+    88 P_Mix/Diag. 0.20E+00    0.2     0.90104158        -8.0282723152 -2.30E-04
+    89 P_Mix/Diag. 0.20E+00    0.2     1.05233518        -8.0281899437  8.24E-05
+    90 P_Mix/Diag. 0.20E+00    0.2     0.90194937        -8.0282425974 -5.27E-05
+    91 P_Mix/Diag. 0.20E+00    0.2     1.09990088        -8.0280871461  1.55E-04
+    92 P_Mix/Diag. 0.20E+00    0.2     0.95217672        -8.0282915631 -2.04E-04
+    93 P_Mix/Diag. 0.20E+00    0.2     1.05343009        -8.0281253180  1.66E-04
+    94 P_Mix/Diag. 0.20E+00    0.2     0.84901476        -8.0283133632 -1.88E-04
+    95 P_Mix/Diag. 0.20E+00    0.2     1.05305935        -8.0280638635  2.49E-04
+    96 P_Mix/Diag. 0.20E+00    0.2     0.89777717        -8.0282567995 -1.93E-04
+    97 P_Mix/Diag. 0.20E+00    0.2     1.05781153        -8.0281876043  6.92E-05
+    98 P_Mix/Diag. 0.20E+00    0.2     0.90650694        -8.0282343555 -4.68E-05
+    99 P_Mix/Diag. 0.20E+00    0.2     1.09974221        -8.0281043973  1.30E-04
+   100 P_Mix/Diag. 0.20E+00    0.2     0.87367278        -8.0282848676 -1.80E-04
+   101 P_Mix/Diag. 0.20E+00    0.2     0.92718534        -8.0281079607  1.77E-04
+   102 P_Mix/Diag. 0.20E+00    0.2     1.03231764        -8.0281255560 -1.76E-05
+   103 P_Mix/Diag. 0.20E+00    0.2     0.94865162        -8.0282272720 -1.02E-04
+   104 P_Mix/Diag. 0.20E+00    0.2     1.00505866        -8.0281644429  6.28E-05
+   105 P_Mix/Diag. 0.20E+00    0.2     0.89034004        -8.0281452372  1.92E-05
+   106 P_Mix/Diag. 0.20E+00    0.2     1.06057926        -8.0282122550 -6.70E-05
+   107 P_Mix/Diag. 0.20E+00    0.2     0.93289739        -8.0281805637  3.17E-05
+   108 P_Mix/Diag. 0.20E+00    0.2     1.10505541        -8.0281841152 -3.55E-06
+   109 P_Mix/Diag. 0.20E+00    0.2     0.89396625        -8.0282515528 -6.74E-05
+   110 P_Mix/Diag. 0.20E+00    0.2     1.08850417        -8.0281088231  1.43E-04
+   111 P_Mix/Diag. 0.20E+00    0.2     0.93795190        -8.0282696602 -1.61E-04
+   112 P_Mix/Diag. 0.20E+00    0.2     1.06107137        -8.0281548481  1.15E-04
+   113 P_Mix/Diag. 0.20E+00    0.2     0.88331373        -8.0282823810 -1.28E-04
+   114 P_Mix/Diag. 0.20E+00    0.2     1.08500341        -8.0280736252  2.09E-04
+   115 P_Mix/Diag. 0.20E+00    0.2     0.88310488        -8.0282870127 -2.13E-04
+   116 P_Mix/Diag. 0.20E+00    0.2     1.05744949        -8.0281376654  1.49E-04
+   117 P_Mix/Diag. 0.20E+00    0.2     0.93340625        -8.0282566271 -1.19E-04
+   118 P_Mix/Diag. 0.20E+00    0.2     1.06340639        -8.0281198405  1.37E-04
+   119 P_Mix/Diag. 0.20E+00    0.2     0.85263301        -8.0282836161 -1.64E-04
+   120 P_Mix/Diag. 0.20E+00    0.2     1.07078552        -8.0281167631  1.67E-04
+   121 P_Mix/Diag. 0.20E+00    0.2     0.92037634        -8.0282414184 -1.25E-04
+   122 P_Mix/Diag. 0.20E+00    0.2     1.07688187        -8.0281639991  7.74E-05
+   123 P_Mix/Diag. 0.20E+00    0.2     0.94587332        -8.0282634378 -9.94E-05
+   124 P_Mix/Diag. 0.20E+00    0.2     1.08378391        -8.0280896282  1.74E-04
+   125 P_Mix/Diag. 0.20E+00    0.2     0.91776923        -8.0283191939 -2.30E-04
+   126 P_Mix/Diag. 0.20E+00    0.2     1.05427928        -8.0281054055  2.14E-04
+   127 P_Mix/Diag. 0.20E+00    0.2     0.90180134        -8.0283069801 -2.02E-04
+   128 P_Mix/Diag. 0.20E+00    0.2     1.06614388        -8.0280878790  2.19E-04
+   129 P_Mix/Diag. 0.20E+00    0.2     0.85637669        -8.0283009158 -2.13E-04
+   130 P_Mix/Diag. 0.20E+00    0.2     1.05674156        -8.0281120929  1.89E-04
+   131 P_Mix/Diag. 0.20E+00    0.2     0.93469029        -8.0282505327 -1.38E-04
+   132 P_Mix/Diag. 0.20E+00    0.2     1.05493656        -8.0281526616  9.79E-05
+   133 P_Mix/Diag. 0.20E+00    0.2     0.82851113        -8.0282683875 -1.16E-04
+   134 P_Mix/Diag. 0.20E+00    0.2     1.07318784        -8.0281065140  1.62E-04
+   135 P_Mix/Diag. 0.20E+00    0.2     0.91964950        -8.0282265737 -1.20E-04
+   136 P_Mix/Diag. 0.20E+00    0.2     1.07584897        -8.0281931242  3.34E-05
+   137 P_Mix/Diag. 0.20E+00    0.2     0.94957407        -8.0282422391 -4.91E-05
+   138 P_Mix/Diag. 0.20E+00    0.2     1.09174603        -8.0280943185  1.48E-04
+   139 P_Mix/Diag. 0.20E+00    0.2     0.87517931        -8.0283146365 -2.20E-04
+   140 P_Mix/Diag. 0.20E+00    0.2     1.06520814        -8.0281013846  2.13E-04
+   141 P_Mix/Diag. 0.20E+00    0.2     0.95037386        -8.0282794683 -1.78E-04
+   142 P_Mix/Diag. 0.20E+00    0.2     1.05864168        -8.0281232484  1.56E-04
+   143 P_Mix/Diag. 0.20E+00    0.2     0.86928163        -8.0283096219 -1.86E-04
+   144 P_Mix/Diag. 0.20E+00    0.2     1.07693499        -8.0280725623  2.37E-04
+   145 P_Mix/Diag. 0.20E+00    0.2     0.95449203        -8.0282892176 -2.17E-04
+   146 P_Mix/Diag. 0.20E+00    0.2     1.04710342        -8.0281329786  1.56E-04
+   147 P_Mix/Diag. 0.20E+00    0.2     0.84365477        -8.0283114092 -1.78E-04
+   148 P_Mix/Diag. 0.20E+00    0.2     1.04639317        -8.0280513047  2.60E-04
+   149 P_Mix/Diag. 0.20E+00    0.2     0.90031858        -8.0282388956 -1.88E-04
+   150 P_Mix/Diag. 0.20E+00    0.2     1.05942574        -8.0282156091  2.33E-05
+   151 P_Mix/Diag. 0.20E+00    0.2     0.91357198        -8.0282177224 -2.11E-06
+   152 P_Mix/Diag. 0.20E+00    0.2     1.10767300        -8.0280983086  1.19E-04
+   153 P_Mix/Diag. 0.20E+00    0.2     0.88682402        -8.0282907443 -1.92E-04
+   154 P_Mix/Diag. 0.20E+00    0.2     0.91138645        -8.0281022438  1.89E-04
+   155 P_Mix/Diag. 0.20E+00    0.2     1.13045110        -8.0281562841 -5.40E-05
+   156 P_Mix/Diag. 0.20E+00    0.2     0.84957860        -8.0282554931 -9.92E-05
+   157 P_Mix/Diag. 0.20E+00    0.2     1.04936784        -8.0281175396  1.38E-04
+   158 P_Mix/Diag. 0.20E+00    0.2     0.96791698        -8.0281641443 -4.66E-05
+   159 P_Mix/Diag. 0.20E+00    0.2     1.07776210        -8.0282466797 -8.25E-05
+   160 P_Mix/Diag. 0.20E+00    0.2     0.83933876        -8.0282258941  2.08E-05
+   161 P_Mix/Diag. 0.20E+00    0.2     1.08612825        -8.0280674569  1.58E-04
+   162 P_Mix/Diag. 0.20E+00    0.2     0.90663917        -8.0282479320 -1.80E-04
+   163 P_Mix/Diag. 0.20E+00    0.2     1.06318510        -8.0282038684  4.41E-05
+   164 P_Mix/Diag. 0.20E+00    0.2     0.93607091        -8.0282316525 -2.78E-05
+   165 P_Mix/Diag. 0.20E+00    0.2     1.09356674        -8.0280849132  1.47E-04
+   166 P_Mix/Diag. 0.20E+00    0.2     0.88236673        -8.0283044583 -2.20E-04
+   167 P_Mix/Diag. 0.20E+00    0.2     1.06579332        -8.0281186894  1.86E-04
+   168 P_Mix/Diag. 0.20E+00    0.2     0.94770694        -8.0282745605 -1.56E-04
+   169 P_Mix/Diag. 0.20E+00    0.2     1.06615291        -8.0281078220  1.67E-04
+   170 P_Mix/Diag. 0.20E+00    0.2     0.90195879        -8.0283133957 -2.06E-04
+   171 P_Mix/Diag. 0.20E+00    0.2     1.05463092        -8.0280857497  2.28E-04
+   172 P_Mix/Diag. 0.20E+00    0.2     0.87560166        -8.0282927166 -2.07E-04
+   173 P_Mix/Diag. 0.20E+00    0.2     1.05572396        -8.0281305851  1.62E-04
+   174 P_Mix/Diag. 0.20E+00    0.2     0.90440505        -8.0282520115 -1.21E-04
+   175 P_Mix/Diag. 0.20E+00    0.2     1.08011708        -8.0281367312  1.15E-04
+   176 P_Mix/Diag. 0.20E+00    0.2     0.81482272        -8.0282678204 -1.31E-04
+   177 P_Mix/Diag. 0.20E+00    0.2     1.07050156        -8.0281163191  1.52E-04
+   178 P_Mix/Diag. 0.20E+00    0.2     0.96567945        -8.0282039385 -8.76E-05
+   179 P_Mix/Diag. 0.20E+00    0.2     1.06638032        -8.0282075197 -3.58E-06
+   180 P_Mix/Diag. 0.20E+00    0.2     0.85300888        -8.0282562121 -4.87E-05
+   181 P_Mix/Diag. 0.20E+00    0.2     1.07256543        -8.0280602307  1.96E-04
+   182 P_Mix/Diag. 0.20E+00    0.2     0.90345349        -8.0282232029 -1.63E-04
+   183 P_Mix/Diag. 0.20E+00    0.2     1.06324868        -8.0282201420  3.06E-06
+   184 P_Mix/Diag. 0.20E+00    0.2     0.91538272        -8.0282075515  1.26E-05
+   185 P_Mix/Diag. 0.20E+00    0.2     1.08716173        -8.0281114150  9.61E-05
+   186 P_Mix/Diag. 0.20E+00    0.2     0.89210239        -8.0282705271 -1.59E-04
+   187 P_Mix/Diag. 0.20E+00    0.2     1.07667376        -8.0281542602  1.16E-04
+   188 P_Mix/Diag. 0.20E+00    0.2     0.82031217        -8.0282570384 -1.03E-04
+   189 P_Mix/Diag. 0.20E+00    0.2     1.04749825        -8.0281175428  1.39E-04
+   190 P_Mix/Diag. 0.20E+00    0.2     0.97696283        -8.0281591335 -4.16E-05
+   191 P_Mix/Diag. 0.20E+00    0.2     1.07867319        -8.0282527374 -9.36E-05
+   192 P_Mix/Diag. 0.20E+00    0.2     0.90868399        -8.0282302264  2.25E-05
+   193 P_Mix/Diag. 0.20E+00    0.2     0.97565490        -8.0280440885  1.86E-04
+   194 P_Mix/Diag. 0.20E+00    0.2     1.11511906        -8.0282281871 -1.84E-04
+   195 P_Mix/Diag. 0.20E+00    0.2     0.91266538        -8.0282270222  1.16E-06
+   196 P_Mix/Diag. 0.20E+00    0.2     1.10664843        -8.0281117238  1.15E-04
+   197 P_Mix/Diag. 0.20E+00    0.2     0.88180332        -8.0282855645 -1.74E-04
+   198 P_Mix/Diag. 0.20E+00    0.2     1.06499947        -8.0281236642  1.62E-04
+   199 P_Mix/Diag. 0.20E+00    0.2     0.92271494        -8.0282591725 -1.36E-04
+   200 P_Mix/Diag. 0.20E+00    0.2     1.06129460        -8.0281431289  1.16E-04
+
+  Leaving inner SCF loop after reaching   200 steps.
+
+
+  Electronic density on regular grids:        -12.0000000000        0.0000000000
+  Core density on regular grids:               11.9999999969       -0.0000000031
+  Total charge density on r-space grids:       -0.0000000031
+  Total charge density g-space grids:          -0.0000000031
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:                -22.56758334191025
+  Core Hamiltonian energy:                                      5.03744520528551
+  Hartree energy:                                              12.71129537596078
+  Exchange-correlation energy:                                 -3.20930036824025
+
+  Total energy:                                                -8.02814312890423
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]                                                                     *
+ *  \___/     SCF run NOT converged. To continue the calculation regardless,   *
+ *    |             please set the keyword IGNORE_CONVERGENCE_FAILURE.         *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                                           qs_scf.F:1046 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+            3 scf_env_do_scf
+            2 qs_energies
+            1 CP2K

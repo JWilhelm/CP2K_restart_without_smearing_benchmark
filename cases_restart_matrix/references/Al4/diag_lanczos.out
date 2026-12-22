@@ -1,0 +1,394 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 14:48:35.593
+ ***** ** ***  *** **   PROGRAM STARTED ON                              compute_node
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1156241
+  **** **  *******  **  PROGRAM STARTED IN /path/to
+                                           /39_gw_p44/0102_common_runs_speed/res
+                                           tart_matrix/cases_restart_matrix/refe
+                                           rences/Al4
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   b7eaf01ad5
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu elpa parallel scalapack mpi_f
+ CP2K|            08 libxs libxsmm spglib openblas libdftd4 s_dftd3 mctc-lib tbl
+ CP2K|            lite libvori libbqb greenx libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 00:03:50
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/build
+ CP2K| Program executable     /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master_install/bin/cp2k.
+ CP2K|                        psmp
+ CP2K| Data directory path    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/data
+ CP2K| Input file name                                          diag_lanczos.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                               diag_lanczos
+ GLOBAL| Run type                                                         ENERGY
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                            ELPA
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Minimum matrix order for ELPA usage                                  64
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+ GLOBAL| CPUID                                                              1002
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            263881388     263881388     263881388     263881388
+ MEMORY| MemFree             241484552     241484552     241488080     241486316
+ MEMORY| Buffers                  4192          4192          4192          4192
+ MEMORY| Cached                7864304       7863800       7864304       7864052
+ MEMORY| Slab                  1449236       1449236       1449236       1449236
+ MEMORY| SReclaimable           298416        298416        298416        298416
+ MEMORY| MemLikelyFree       244849784     244849784     244853816     244851800
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   1
+                             - Atoms:                                          4
+                             - Shell sets:                                     4
+                             - Shells:                                        20
+                             - Primitive Cartesian functions:                 16
+                             - Cartesian basis functions:                     56
+                             - Spherical basis functions:                     52
+
+  Maximum angular momentum of- Orbital basis functions:                        2
+                             - Local part of the GTH pseudopotential:          0
+                             - Non-local part of the GTH pseudopotential:      2
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             200
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-08
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        --------------------------------------------------------
+                        Mixing method:                            BROYDEN_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                         12
+ Number of occupied orbitals:                                                  6
+ Number of molecular orbitals:                                                 6
+
+ Number of orbital functions:                                                 52
+ Number of independent orbital functions:                                     52
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Lanc. 0.20E+00    0.1     2.10727706        -7.4407964754 -7.44E+00
+     2 Broy./Lanc. 0.20E+00    0.2     0.33307255        -8.4034290311 -9.63E-01
+     3 Broy./Lanc. 0.20E+00    0.2     0.19464285        -8.3116200525  9.18E-02
+     4 Broy./Lanc. 0.20E+00    0.2     0.22545289        -8.2084833073  1.03E-01
+     5 Broy./Lanc. 0.20E+00    0.2     0.31168280        -8.1685643344  3.99E-02
+     6 Broy./Lanc. 0.20E+00    0.2     0.05841627        -8.1301296573  3.84E-02
+     7 Broy./Lanc. 0.20E+00    0.2     0.90858568        -8.1069919929  2.31E-02
+     8 Broy./Lanc. 0.20E+00    0.2     0.25756984        -8.0691066361  3.79E-02
+     9 Broy./Lanc. 0.20E+00    0.2     0.39485251        -8.0677356881  1.37E-03
+    10 Broy./Lanc. 0.20E+00    0.2     0.32018741        -8.0676466386  8.90E-05
+    11 Broy./Lanc. 0.20E+00    0.2     0.40242124        -8.0631684240  4.48E-03
+    12 Broy./Lanc. 0.20E+00    0.2     0.06002836        -8.0618028360  1.37E-03
+    13 Broy./Lanc. 0.20E+00    0.2     0.16501567        -8.0542691375  7.53E-03
+    14 Broy./Lanc. 0.20E+00    0.2     0.16902287        -8.0513339116  2.94E-03
+    15 Broy./Lanc. 0.20E+00    0.2     0.44855195        -8.0577002071 -6.37E-03
+    16 Broy./Lanc. 0.20E+00    0.2     0.86202112        -8.0471263620  1.06E-02
+    17 Broy./Lanc. 0.20E+00    0.2     0.63348243        -8.0499927810 -2.87E-03
+    18 Broy./Lanc. 0.20E+00    0.2     0.11611266        -8.0526065030 -2.61E-03
+    19 Broy./Lanc. 0.20E+00    0.2     0.45981343        -8.0596290388 -7.02E-03
+    20 Broy./Lanc. 0.20E+00    0.2     0.13137877        -8.0374453595  2.22E-02
+    21 Broy./Lanc. 0.20E+00    0.2     0.06374838        -8.0289078733  8.54E-03
+    22 Broy./Lanc. 0.20E+00    0.2     0.04700676        -8.0142341620  1.47E-02
+    23 Broy./Lanc. 0.20E+00    0.2     0.23821521        -8.0237415105 -9.51E-03
+    24 Broy./Lanc. 0.20E+00    0.2     0.28517847        -8.0214294987  2.31E-03
+    25 Broy./Lanc. 0.20E+00    0.2     0.19694788        -8.0214615211 -3.20E-05
+    26 Broy./Lanc. 0.20E+00    0.2     0.31062030        -8.0210485339  4.13E-04
+    27 Broy./Lanc. 0.20E+00    0.2     0.27728234        -8.0380007403 -1.70E-02
+    28 Broy./Lanc. 0.20E+00    0.2     0.36154575        -8.0431842820 -5.18E-03
+    29 Broy./Lanc. 0.20E+00    0.2     0.55934054        -8.0468548488 -3.67E-03
+    30 Broy./Lanc. 0.20E+00    0.2     0.14824085        -8.0456404681  1.21E-03
+    31 Broy./Lanc. 0.20E+00    0.2     0.09935168        -8.0428779740  2.76E-03
+    32 Broy./Lanc. 0.20E+00    0.2     0.17608731        -8.0422806808  5.97E-04
+    33 Broy./Lanc. 0.20E+00    0.2     0.82660861        -8.0403032825  1.98E-03
+    34 Broy./Lanc. 0.20E+00    0.2     0.08503894        -8.0441284135 -3.83E-03
+    35 Broy./Lanc. 0.20E+00    0.2     0.07071215        -8.0453219779 -1.19E-03
+    36 Broy./Lanc. 0.20E+00    0.2     0.91328692        -8.0442014049  1.12E-03
+    37 Broy./Lanc. 0.20E+00    0.2     0.15354242        -8.0432111238  9.90E-04
+    38 Broy./Lanc. 0.20E+00    0.2     0.17444007        -8.0434278095 -2.17E-04
+    39 Broy./Lanc. 0.20E+00    0.2     0.03131100        -8.0415795557  1.85E-03
+    40 Broy./Lanc. 0.20E+00    0.2     0.51527800        -8.0421108657 -5.31E-04
+    41 Broy./Lanc. 0.20E+00    0.2     0.24570804        -8.0369218047  5.19E-03
+    42 Broy./Lanc. 0.20E+00    0.2     0.31093414        -8.0229027745  1.40E-02
+    43 Broy./Lanc. 0.20E+00    0.2     0.38242313        -8.0178397901  5.06E-03
+    44 Broy./Lanc. 0.20E+00    0.2     0.62774360        -8.0201066573 -2.27E-03
+    45 Broy./Lanc. 0.20E+00    0.3     1.03937478        -8.0263546857 -6.25E-03
+    46 Broy./Lanc. 0.20E+00    0.2     0.35546176        -8.0302351520 -3.88E-03
+    47 Broy./Lanc. 0.20E+00    0.2     0.07727097        -8.0326459859 -2.41E-03
+    48 Broy./Lanc. 0.20E+00    0.2     0.18310118        -8.0316734567  9.73E-04
+    49 Broy./Lanc. 0.20E+00    0.2     0.02912421        -8.0339511858 -2.28E-03
+    50 Broy./Lanc. 0.20E+00    0.2     0.05012500        -8.0350873717 -1.14E-03
+    51 Broy./Lanc. 0.20E+00    0.2     0.32146358        -8.0325384414  2.55E-03
+    52 Broy./Lanc. 0.20E+00    0.2     0.07450469        -8.0312766445  1.26E-03
+    53 Broy./Lanc. 0.20E+00    0.2     0.07559239        -8.0261284521  5.15E-03
+    54 Broy./Lanc. 0.20E+00    0.2     0.04483619        -8.0222455255  3.88E-03
+    55 Broy./Lanc. 0.20E+00    0.2     0.06736265        -8.0178203749  4.43E-03
+    56 Broy./Lanc. 0.20E+00    0.2     0.05848802        -8.0183914782 -5.71E-04
+    57 Broy./Lanc. 0.20E+00    0.2     0.10276411        -8.0172186071  1.17E-03
+    58 Broy./Lanc. 0.20E+00    0.2     0.16950237        -8.0156235808  1.60E-03
+    59 Broy./Lanc. 0.20E+00    0.3     0.28395507        -8.0183727491 -2.75E-03
+    60 Broy./Lanc. 0.20E+00    0.3     0.05791172        -8.0152193602  3.15E-03
+    61 Broy./Lanc. 0.20E+00    0.2     0.17130775        -8.0123705162  2.85E-03
+    62 Broy./Lanc. 0.20E+00    0.2     0.08557452        -8.0074543183  4.92E-03
+    63 Broy./Lanc. 0.20E+00    0.2     0.02860163        -8.0016639368  5.79E-03
+    64 Broy./Lanc. 0.20E+00    0.2     0.10292246        -8.0036047251 -1.94E-03
+    65 Broy./Lanc. 0.20E+00    0.2     0.12086313        -8.0019714810  1.63E-03
+    66 Broy./Lanc. 0.20E+00    0.3     0.19362846        -8.0024628815 -4.91E-04
+    67 Broy./Lanc. 0.20E+00    0.3     0.27213074        -8.0054005988 -2.94E-03
+    68 Broy./Lanc. 0.20E+00    0.3     0.18687180        -8.0078720840 -2.47E-03
+    69 Broy./Lanc. 0.20E+00    0.3     0.69080127        -8.0041565385  3.72E-03
+    70 Broy./Lanc. 0.20E+00    0.3     0.85443603        -8.0026581972  1.50E-03
+    71 Broy./Lanc. 0.20E+00    0.3     0.17187959        -8.0076677793 -5.01E-03
+    72 Broy./Lanc. 0.20E+00    0.3     0.07464741        -8.0098774057 -2.21E-03
+    73 Broy./Lanc. 0.20E+00    0.3     0.34766812        -8.0113098402 -1.43E-03
+    74 Broy./Lanc. 0.20E+00    0.2     0.56860602        -8.0132289985 -1.92E-03
+    75 Broy./Lanc. 0.20E+00    0.3     0.28916938        -8.0134383826 -2.09E-04
+    76 Broy./Lanc. 0.20E+00    0.2     0.09202362        -8.0134895288 -5.11E-05
+    77 Broy./Lanc. 0.20E+00    0.3     0.06056446        -8.0142363898 -7.47E-04
+    78 Broy./Lanc. 0.20E+00    0.3     0.01571685        -8.0146595714 -4.23E-04
+    79 Broy./Lanc. 0.20E+00    0.3     0.06457531        -8.0141510859  5.08E-04
+    80 Broy./Lanc. 0.20E+00    0.3     0.24190580        -8.0143048324 -1.54E-04
+    81 Broy./Lanc. 0.20E+00    0.3     0.25831101        -8.0133598489  9.45E-04
+    82 Broy./Lanc. 0.20E+00    0.2     0.25002346        -8.0130040187  3.56E-04
+    83 Broy./Lanc. 0.20E+00    0.3     0.47149754        -8.0143617901 -1.36E-03
+    84 Broy./Lanc. 0.20E+00    0.3     0.67604541        -8.0130404022  1.32E-03
+    85 Broy./Lanc. 0.20E+00    0.3     0.76408271        -8.0150718116 -2.03E-03
+    86 Broy./Lanc. 0.20E+00    0.3     0.99049544        -8.0152715140 -2.00E-04
+    87 Broy./Lanc. 0.20E+00    0.3     0.23855280        -8.0143697418  9.02E-04
+    88 Broy./Lanc. 0.20E+00    0.3     0.14905672        -8.0143324336  3.73E-05
+    89 Broy./Lanc. 0.20E+00    0.3     0.07180211        -8.0139851789  3.47E-04
+    90 Broy./Lanc. 0.20E+00    0.3     0.01518130        -8.0134714077  5.14E-04
+    91 Broy./Lanc. 0.20E+00    0.2     0.04285634        -8.0121113470  1.36E-03
+    92 Broy./Lanc. 0.20E+00    0.2     0.15222468        -8.0141636539 -2.05E-03
+    93 Broy./Lanc. 0.20E+00    0.3     0.56478021        -7.9960063166  1.82E-02
+    94 Broy./Lanc. 0.20E+00    0.3     0.48748430        -7.9113814571  8.46E-02
+    95 Broy./Lanc. 0.20E+00    0.3     0.91025734        -7.9227139560 -1.13E-02
+    96 Broy./Lanc. 0.20E+00    0.3     0.56453022        -7.9666212096 -4.39E-02
+    97 Broy./Lanc. 0.20E+00    0.3     0.99801752        -7.9391575363  2.75E-02
+    98 Broy./Lanc. 0.20E+00    0.3     0.59423238        -7.9915486956 -5.24E-02
+    99 Broy./Lanc. 0.20E+00    0.2     0.97771330        -7.9820385616  9.51E-03
+   100 Broy./Lanc. 0.20E+00    0.3     0.44127848        -7.9817071127  3.31E-04
+   101 Broy./Lanc. 0.20E+00    0.3     0.15873216        -7.9935167320 -1.18E-02
+   102 Broy./Lanc. 0.20E+00    0.3     0.10565378        -7.9929966020  5.20E-04
+   103 Broy./Lanc. 0.20E+00    0.2     0.02414265        -7.9912889279  1.71E-03
+   104 Broy./Lanc. 0.20E+00    0.3     0.04142224        -7.9858388841  5.45E-03
+   105 Broy./Lanc. 0.20E+00    0.3     0.05336712        -7.9940479029 -8.21E-03
+   106 Broy./Lanc. 0.20E+00    0.2     0.02926225        -8.0034264393 -9.38E-03
+   107 Broy./Lanc. 0.20E+00    0.3     0.00441010        -8.0016417498  1.78E-03
+   108 Broy./Lanc. 0.20E+00    0.3     0.26517853        -8.0497417550 -4.81E-02
+   109 Broy./Lanc. 0.20E+00    0.3     0.80443716        -8.0521633297 -2.42E-03
+   110 Broy./Lanc. 0.20E+00    0.3     0.96234206        -8.0520821003  8.12E-05
+   111 Broy./Lanc. 0.20E+00    0.3     0.39418104        -8.0562212178 -4.14E-03
+   112 Broy./Lanc. 0.20E+00    0.3     1.02475443        -8.0154040958  4.08E-02
+   113 Broy./Lanc. 0.20E+00    0.3     0.89989964        -8.0153998598  4.24E-06
+   114 Broy./Lanc. 0.20E+00    0.3     0.57382098        -8.0431449646 -2.77E-02
+   115 Broy./Lanc. 0.20E+00    0.3     0.15754262        -8.0320330267  1.11E-02
+   116 Broy./Lanc. 0.20E+00    0.3     0.15628640        -8.0252301538  6.80E-03
+   117 Broy./Lanc. 0.20E+00    0.3     0.55019580        -8.0397007766 -1.45E-02
+   118 Broy./Lanc. 0.20E+00    0.3     0.65037303        -8.0314466712  8.25E-03
+   119 Broy./Lanc. 0.20E+00    0.3     0.14819094        -8.0350201841 -3.57E-03
+   120 Broy./Lanc. 0.20E+00    0.2     1.03391370        -8.0076830446  2.73E-02
+   121 Broy./Lanc. 0.20E+00    0.3     0.85999666        -8.0330895067 -2.54E-02
+   122 Broy./Lanc. 0.20E+00    0.3     0.15123098        -8.0066764065  2.64E-02
+   123 Broy./Lanc. 0.20E+00    0.2     0.35516931        -8.0049079226  1.77E-03
+   124 Broy./Lanc. 0.20E+00    0.3     0.85368074        -8.0007198321  4.19E-03
+   125 Broy./Lanc. 0.20E+00    0.3     0.88326641        -8.0186277589 -1.79E-02
+   126 Broy./Lanc. 0.20E+00    0.3     0.96658833        -8.0221936619 -3.57E-03
+   127 Broy./Lanc. 0.20E+00    0.3     0.78473772        -8.0207216278  1.47E-03
+   128 Broy./Lanc. 0.20E+00    0.2     0.57110780        -8.0192282477  1.49E-03
+   129 Broy./Lanc. 0.20E+00    0.3     0.85770437        -8.0215186947 -2.29E-03
+   130 Broy./Lanc. 0.20E+00    0.3     0.36406969        -8.0204614657  1.06E-03
+   131 Broy./Lanc. 0.20E+00    0.2     0.07540362        -8.0213944279 -9.33E-04
+   132 Broy./Lanc. 0.20E+00    0.3     0.10821657        -8.0217088858 -3.14E-04
+   133 Broy./Lanc. 0.20E+00    0.3     0.32859594        -8.0208007771  9.08E-04
+   134 Broy./Lanc. 0.20E+00    0.3     0.30166551        -8.0221183462 -1.32E-03
+   135 Broy./Lanc. 0.20E+00    0.3     0.59810491        -8.0203316393  1.79E-03
+   136 Broy./Lanc. 0.20E+00    0.3     0.14125469        -8.0260903234 -5.76E-03
+   137 Broy./Lanc. 0.20E+00    0.3     0.83678205        -8.0192339036  6.86E-03
+   138 Broy./Lanc. 0.20E+00    0.3     0.50809349        -8.0182196958  1.01E-03
+   139 Broy./Lanc. 0.20E+00    0.3     0.33700033        -8.0233324641 -5.11E-03
+   140 Broy./Lanc. 0.20E+00    0.2     0.41406467        -8.0239942622 -6.62E-04
+   141 Broy./Lanc. 0.20E+00    0.3     0.09919918        -8.0232424854  7.52E-04
+   142 Broy./Lanc. 0.20E+00    0.2     0.07802643        -8.0221532873  1.09E-03
+   143 Broy./Lanc. 0.20E+00    0.3     0.52478496        -8.0187789997  3.37E-03
+   144 Broy./Lanc. 0.20E+00    0.3     0.78305778        -8.0198856318 -1.11E-03
+   145 Broy./Lanc. 0.20E+00    0.3     0.58269614        -8.0242740326 -4.39E-03
+   146 Broy./Lanc. 0.20E+00    0.3     0.45948005        -8.0275209338 -3.25E-03
+   147 Broy./Lanc. 0.20E+00    0.2     0.63819512        -8.0212111015  6.31E-03
+   148 Broy./Lanc. 0.20E+00    0.3     0.58464612        -8.0213239886 -1.13E-04
+   149 Broy./Lanc. 0.20E+00    0.2     0.56962451        -8.0199569241  1.37E-03
+   150 Broy./Lanc. 0.20E+00    0.3     0.52852033        -8.0207079426 -7.51E-04
+   151 Broy./Lanc. 0.20E+00    0.3     0.42558928        -8.0187007299  2.01E-03
+   152 Broy./Lanc. 0.20E+00    0.3     0.78456264        -8.0204602938 -1.76E-03
+   153 Broy./Lanc. 0.20E+00    0.3     0.31473082        -8.0249394775 -4.48E-03
+   154 Broy./Lanc. 0.20E+00    0.3     0.00987415        -8.0254019689 -4.62E-04
+   155 Broy./Lanc. 0.20E+00    0.2     0.91877325        -8.0266797892 -1.28E-03
+   156 Broy./Lanc. 0.20E+00    0.2     0.03952438        -8.0267235133 -4.37E-05
+   157 Broy./Lanc. 0.20E+00    0.3     0.51570287        -8.0261116769  6.12E-04
+   158 Broy./Lanc. 0.20E+00    0.2     0.09741920        -8.0236196625  2.49E-03
+   159 Broy./Lanc. 0.20E+00    0.3     0.54925437        -8.0225339073  1.09E-03
+   160 Broy./Lanc. 0.20E+00    0.3     0.86267375        -8.0157031669  6.83E-03
+   161 Broy./Lanc. 0.20E+00    0.3     1.12484786        -8.0242797136 -8.58E-03
+   162 Broy./Lanc. 0.20E+00    0.2     0.86522878        -8.0261439160 -1.86E-03
+   163 Broy./Lanc. 0.20E+00    0.3     0.76055468        -8.0272229882 -1.08E-03
+   164 Broy./Lanc. 0.20E+00    0.3     0.50510274        -8.0264230161  8.00E-04
+   165 Broy./Lanc. 0.20E+00    0.3     0.72444211        -8.0264544759 -3.15E-05
+   166 Broy./Lanc. 0.20E+00    0.3     0.59201610        -8.0273196169 -8.65E-04
+   167 Broy./Lanc. 0.20E+00    0.3     0.87005611        -8.0277468426 -4.27E-04
+   168 Broy./Lanc. 0.20E+00    0.3     0.56239190        -8.0277946900 -4.78E-05
+   169 Broy./Lanc. 0.20E+00    0.3     0.94226233        -8.0277120252  8.27E-05
+   170 Broy./Lanc. 0.20E+00    0.3     0.12659870        -8.0273231246  3.89E-04
+   171 Broy./Lanc. 0.20E+00    0.2     0.28409528        -8.0269013028  4.22E-04
+   172 Broy./Lanc. 0.20E+00    0.3     0.02288839        -8.0271882538 -2.87E-04
+   173 Broy./Lanc. 0.20E+00    0.3     0.41652313        -8.0274488224 -2.61E-04
+   174 Broy./Lanc. 0.20E+00    0.2     0.11606304        -8.0273343272  1.14E-04
+   175 Broy./Lanc. 0.20E+00    0.3     0.44351038        -8.0272208351  1.13E-04
+   176 Broy./Lanc. 0.20E+00    0.3     0.29963929        -8.0270023304  2.19E-04
+   177 Broy./Lanc. 0.20E+00    0.3     0.34948421        -8.0270442037 -4.19E-05
+   178 Broy./Lanc. 0.20E+00    0.3     0.61345486        -8.0192259892  7.82E-03
+   179 Broy./Lanc. 0.20E+00    0.2     0.16093306        -8.0141931317  5.03E-03
+   180 Broy./Lanc. 0.20E+00    0.3     0.31771743        -8.0187520136 -4.56E-03
+   181 Broy./Lanc. 0.20E+00    0.3     0.12580759        -8.0188286350 -7.66E-05
+   182 Broy./Lanc. 0.20E+00    0.3     0.10935821        -8.0246904861 -5.86E-03
+   183 Broy./Lanc. 0.20E+00    0.3     0.89302783        -8.0257947450 -1.10E-03
+   184 Broy./Lanc. 0.20E+00    0.3     1.00480874        -8.0234129538  2.38E-03
+   185 Broy./Lanc. 0.20E+00    0.3     0.12165796        -8.0211778985  2.24E-03
+   186 Broy./Lanc. 0.20E+00    0.3     0.16515172        -8.0237622048 -2.58E-03
+   187 Broy./Lanc. 0.20E+00    0.2     0.86360845        -8.0256158292 -1.85E-03
+   188 Broy./Lanc. 0.20E+00    0.3     0.08720072        -8.0269530164 -1.34E-03
+   189 Broy./Lanc. 0.20E+00    0.3     0.93788808        -8.0249509795  2.00E-03
+   190 Broy./Lanc. 0.20E+00    0.2     0.23937201        -8.0235433710  1.41E-03
+   191 Broy./Lanc. 0.20E+00    0.2     0.63524721        -8.0201094345  3.43E-03
+   192 Broy./Lanc. 0.20E+00    0.2     0.03515939        -8.0192283002  8.81E-04
+   193 Broy./Lanc. 0.20E+00    0.2     0.12195136        -8.0145339876  4.69E-03
+   194 Broy./Lanc. 0.20E+00    0.3     0.06034939        -8.0128970617  1.64E-03
+   195 Broy./Lanc. 0.20E+00    0.3     0.09717173        -8.0123161281  5.81E-04
+   196 Broy./Lanc. 0.20E+00    0.2     0.10133747        -8.0125688861 -2.53E-04
+   197 Broy./Lanc. 0.20E+00    0.2     0.27346282        -8.0128265598 -2.58E-04
+   198 Broy./Lanc. 0.20E+00    0.2     0.57067382        -8.0137159765 -8.89E-04
+   199 Broy./Lanc. 0.20E+00    0.2     0.87926428        -8.0115973104  2.12E-03
+   200 Broy./Lanc. 0.20E+00    0.2     0.93563919        -8.0127437099 -1.15E-03
+
+  Leaving inner SCF loop after reaching   200 steps.
+
+
+  Electronic density on regular grids:        -12.0000000000        0.0000000000
+  Core density on regular grids:               11.9999999969       -0.0000000031
+  Total charge density on r-space grids:       -0.0000000031
+  Total charge density g-space grids:          -0.0000000031
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:                -22.56758334191025
+  Core Hamiltonian energy:                                      5.04047399939853
+  Hartree energy:                                              12.74086413761899
+  Exchange-correlation energy:                                 -3.22649850496940
+
+  Total energy:                                                -8.01274370986213
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]                                                                     *
+ *  \___/     SCF run NOT converged. To continue the calculation regardless,   *
+ *    |             please set the keyword IGNORE_CONVERGENCE_FAILURE.         *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                                           qs_scf.F:1046 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+            3 scf_env_do_scf
+            2 qs_energies
+            1 CP2K

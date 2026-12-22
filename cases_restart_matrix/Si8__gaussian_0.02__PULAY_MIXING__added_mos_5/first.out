@@ -1,0 +1,1193 @@
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]                                                                     *
+ *  \___/     SCF run NOT converged. To continue the calculation regardless,   *
+ *    |             please set the keyword IGNORE_CONVERGENCE_FAILURE.         *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                                           qs_scf.F:1046 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+            3 scf_env_do_scf
+            2 qs_energies
+            1 CP2K
+     F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 15:06:43.251
+ ***** ** ***  *** **   PROGRAM STARTED ON                              compute_node
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2482859
+  **** **  *******  **  PROGRAM STARTED IN /path/to
+                                           /39_gw_p44/0102_common_runs_speed/res
+                                           tart_matrix/cases_restart_matrix/Si8_
+                                           _gaussian_0.02__PULAY_MIXING__added_m
+                                           os_5
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   b7eaf01ad5
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu elpa parallel scalapack mpi_f
+ CP2K|            08 libxs libxsmm spglib openblas libdftd4 s_dftd3 mctc-lib tbl
+ CP2K|            lite libvori libbqb greenx libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 00:03:50
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/build
+ CP2K| Program executable     /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master_install/bin/cp2k.
+ CP2K|                        psmp
+ CP2K| Data directory path    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/data
+ CP2K| Input file name                                                 first.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                      first
+ GLOBAL| Run type                                                         ENERGY
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                            ELPA
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Minimum matrix order for ELPA usage                                  64
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+ GLOBAL| CPUID                                                              1002
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            263881356     263881356     263881356     263881356
+ MEMORY| MemFree             169751416     169751416     169761624     169756520
+ MEMORY| Buffers                  2116          2116          2116          2116
+ MEMORY| Cached                8223520       8223520       8223520       8223520
+ MEMORY| Slab                  1630148       1630148       1630148       1630148
+ MEMORY| SReclaimable           396512        396512        396512        396512
+ MEMORY| MemLikelyFree       172864588     172864588     172874796     172869692
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   1
+                             - Atoms:                                          8
+                             - Shell sets:                                     8
+                             - Shells:                                        40
+                             - Primitive Cartesian functions:                 32
+                             - Cartesian basis functions:                    112
+                             - Spherical basis functions:                    104
+
+  Maximum angular momentum of- Orbital basis functions:                        2
+                             - Local part of the GTH pseudopotential:          0
+                             - Non-local part of the GTH pseudopotential:      2
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             200
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-07
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        added MOs                                         5    0
+                        --------------------------------------------------------
+                        Mixing method:                              PULAY_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        Smear method:                                   GAUSSIAN
+                        Smearing width (sigma) [a.u.]:                  2.00E-02
+                        Accuracy threshold:                             1.00E-10
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                         32
+ Number of occupied orbitals:                                                 16
+ Number of molecular orbitals:                                                21
+
+ Number of orbital functions:                                                104
+ Number of independent orbital functions:                                    104
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     1 NoMix/Diag. 0.20E+00    0.3     1.20474951       -31.7492853101 -3.17E+01
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     2 Pulay/Diag. 0.20E+00    0.5     0.01743459       -31.4195291547  3.30E-01
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     3 Pulay/Diag. 0.20E+00    0.5     0.03399407       -30.9718487251  4.48E-01
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     4 Pulay/Diag. 0.20E+00    0.4     0.02493427       -31.1429684975 -1.71E-01
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     5 Pulay/Diag. 0.20E+00    0.4     0.00194838       -31.1269992413  1.60E-02
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     6 Pulay/Diag. 0.20E+00    0.5     0.02474165       -31.1362766410 -9.28E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     7 Pulay/Diag. 0.20E+00    0.5     0.07047906       -31.1383417109 -2.07E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     8 Pulay/Diag. 0.20E+00    0.4     0.00664053       -31.1378661009  4.76E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     9 Pulay/Diag. 0.20E+00    0.4     0.00010268       -31.1378789447 -1.28E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    10 Pulay/Diag. 0.20E+00    0.5     0.00081727       -31.1383055489 -4.27E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    11 Pulay/Diag. 0.20E+00    0.4     0.04677252       -31.1382718882  3.37E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    12 Pulay/Diag. 0.20E+00    0.5     0.07240047       -31.1380101490  2.62E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    13 Pulay/Diag. 0.20E+00    0.5     0.03359641       -31.1374954888  5.15E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    14 Pulay/Diag. 0.20E+00    0.5     0.06595818       -31.1373726243  1.23E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    15 Pulay/Diag. 0.20E+00    0.5     0.03122565       -31.1370902821  2.82E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    16 Pulay/Diag. 0.20E+00    0.5     0.03601388       -31.1374182947 -3.28E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    17 Pulay/Diag. 0.20E+00    0.4     0.06096738       -31.1375469921 -1.29E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    18 Pulay/Diag. 0.20E+00    0.5     0.00745387       -31.1375358389  1.12E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    19 Pulay/Diag. 0.20E+00    0.5     0.01880547       -31.1374888438  4.70E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    20 Pulay/Diag. 0.20E+00    0.4     0.07653874       -31.1380655161 -5.77E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    21 Pulay/Diag. 0.20E+00    0.5     0.05529983       -31.1382143309 -1.49E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    22 Pulay/Diag. 0.20E+00    0.5     0.01376439       -31.1378713965  3.43E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    23 Pulay/Diag. 0.20E+00    0.5     0.00833689       -31.1377769997  9.44E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    24 Pulay/Diag. 0.20E+00    0.5     0.03668029       -31.1377793144 -2.31E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    25 Pulay/Diag. 0.20E+00    0.5     0.04197092       -31.1377894520 -1.01E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    26 Pulay/Diag. 0.20E+00    0.4     0.00437119       -31.1375496693  2.40E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    27 Pulay/Diag. 0.20E+00    0.5     0.00622616       -31.1376082651 -5.86E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    28 Pulay/Diag. 0.20E+00    0.5     0.06978602       -31.1374535164  1.55E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    29 Pulay/Diag. 0.20E+00    0.4     0.05986543       -31.1391164435 -1.66E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    30 Pulay/Diag. 0.20E+00    0.5     0.00657431       -31.1371594463  1.96E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    31 Pulay/Diag. 0.20E+00    0.5     0.04670120       -31.1367717206  3.88E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    32 Pulay/Diag. 0.20E+00    0.5     0.03875976       -31.1367397040  3.20E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    33 Pulay/Diag. 0.20E+00    0.4     0.05664550       -31.1369836739 -2.44E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    34 Pulay/Diag. 0.20E+00    0.5     0.04893285       -31.1371594263 -1.76E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    35 Pulay/Diag. 0.20E+00    0.5     0.04836870       -31.1372168091 -5.74E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    36 Pulay/Diag. 0.20E+00    0.5     0.01251124       -31.1374013841 -1.85E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    37 Pulay/Diag. 0.20E+00    0.5     0.01012904       -31.1372443536  1.57E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    38 Pulay/Diag. 0.20E+00    0.5     0.03567883       -31.1373665701 -1.22E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    39 Pulay/Diag. 0.20E+00    0.5     0.07189378       -31.1375756657 -2.09E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    40 Pulay/Diag. 0.20E+00    0.5     0.05952658       -31.1372957519  2.80E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    41 Pulay/Diag. 0.20E+00    0.5     0.05725295       -31.1375915321 -2.96E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    42 Pulay/Diag. 0.20E+00    0.5     0.01902323       -31.1375808522  1.07E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    43 Pulay/Diag. 0.20E+00    0.4     0.06000489       -31.1375599809  2.09E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    44 Pulay/Diag. 0.20E+00    0.5     0.02932672       -31.1375855392 -2.56E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    45 Pulay/Diag. 0.20E+00    0.5     0.05156532       -31.1376111564 -2.56E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    46 Pulay/Diag. 0.20E+00    0.4     0.07178371       -31.1376709079 -5.98E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    47 Pulay/Diag. 0.20E+00    0.5     0.00906260       -31.1376442338  2.67E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    48 Pulay/Diag. 0.20E+00    0.5     0.07098583       -31.1374777917  1.66E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    49 Pulay/Diag. 0.20E+00    0.5     0.06725545       -31.1387844255 -1.31E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    50 Pulay/Diag. 0.20E+00    0.5     0.06936594       -31.1373138604  1.47E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    51 Pulay/Diag. 0.20E+00    0.5     0.00024185       -31.1376958016 -3.82E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    52 Pulay/Diag. 0.20E+00    0.5     0.00501196       -31.1376072244  8.86E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    53 Pulay/Diag. 0.20E+00    0.5     0.00032868       -31.1375223699  8.49E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    54 Pulay/Diag. 0.20E+00    0.5     0.07092450       -31.1380281491 -5.06E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    55 Pulay/Diag. 0.20E+00    0.4     0.04958203       -31.1392049567 -1.18E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    56 Pulay/Diag. 0.20E+00    0.5     0.03726671       -31.1374071951  1.80E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    57 Pulay/Diag. 0.20E+00    0.4     0.01855411       -31.1374811770 -7.40E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    58 Pulay/Diag. 0.20E+00    0.5     0.02597402       -31.1367159850  7.65E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    59 Pulay/Diag. 0.20E+00    0.5     0.00943363       -31.1366839569  3.20E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    60 Pulay/Diag. 0.20E+00    0.5     0.00358451       -31.1371146517 -4.31E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    61 Pulay/Diag. 0.20E+00    0.4     0.00139611       -31.1371812835 -6.66E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    62 Pulay/Diag. 0.20E+00    0.5     0.07259105       -31.1370120090  1.69E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    63 Pulay/Diag. 0.20E+00    0.5     0.00473627       -31.1377545425 -7.43E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    64 Pulay/Diag. 0.20E+00    0.4     0.07704390       -31.1389031161 -1.15E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    65 Pulay/Diag. 0.20E+00    0.5     0.04895320       -31.1377773695  1.13E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    66 Pulay/Diag. 0.20E+00    0.5     0.07557231       -31.1373039795  4.73E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    67 Pulay/Diag. 0.20E+00    0.5     0.07381868       -31.1374974029 -1.93E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    68 Pulay/Diag. 0.20E+00    0.5     0.04048525       -31.1373445273  1.53E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    69 Pulay/Diag. 0.20E+00    0.5     0.02403398       -31.1374007642 -5.62E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    70 Pulay/Diag. 0.20E+00    0.4     0.02115041       -31.1373848032  1.60E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    71 Pulay/Diag. 0.20E+00    0.5     0.00447727       -31.1374238517 -3.90E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    72 Pulay/Diag. 0.20E+00    0.5     0.04884647       -31.1374696537 -4.58E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    73 Pulay/Diag. 0.20E+00    0.4     0.04635361       -31.1374912287 -2.16E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    74 Pulay/Diag. 0.20E+00    0.5     0.03527310       -31.1376241671 -1.33E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    75 Pulay/Diag. 0.20E+00    0.5     0.04394156       -31.1374988743  1.25E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    76 Pulay/Diag. 0.20E+00    0.5     0.00674571       -31.1375133680 -1.45E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    77 Pulay/Diag. 0.20E+00    0.5     0.03385208       -31.1375159213 -2.55E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    78 Pulay/Diag. 0.20E+00    0.5     0.00797414       -31.1374978993  1.80E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    79 Pulay/Diag. 0.20E+00    0.4     0.03427866       -31.1375211313 -2.32E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    80 Pulay/Diag. 0.20E+00    0.5     0.06951748       -31.1375546811 -3.35E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    81 Pulay/Diag. 0.20E+00    0.4     0.06587204       -31.1383672327 -8.13E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    82 Pulay/Diag. 0.20E+00    0.4     0.06760317       -31.1373570004  1.01E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    83 Pulay/Diag. 0.20E+00    0.4     0.01038599       -31.1376124061 -2.55E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    84 Pulay/Diag. 0.20E+00    0.4     0.05769183       -31.1375715115  4.09E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    85 Pulay/Diag. 0.20E+00    0.4     0.05579499       -31.1375351168  3.64E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    86 Pulay/Diag. 0.20E+00    0.4     0.02181185       -31.1375807359 -4.56E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    87 Pulay/Diag. 0.20E+00    0.4     0.00924587       -31.1378598355 -2.79E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    88 Pulay/Diag. 0.20E+00    0.4     0.01736494       -31.1374871195  3.73E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    89 Pulay/Diag. 0.20E+00    0.4     0.05051698       -31.1375896727 -1.03E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    90 Pulay/Diag. 0.20E+00    0.4     0.04200864       -31.1377165271 -1.27E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    91 Pulay/Diag. 0.20E+00    0.4     0.01802787       -31.1376701548  4.64E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    92 Pulay/Diag. 0.20E+00    0.4     0.07503728       -31.1377547167 -8.46E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    93 Pulay/Diag. 0.20E+00    0.4     0.00234034       -31.1381133352 -3.59E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    94 Pulay/Diag. 0.20E+00    0.4     0.00191046       -31.1377514508  3.62E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    95 Pulay/Diag. 0.20E+00    0.4     0.03083253       -31.1379564827 -2.05E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    96 Pulay/Diag. 0.20E+00    0.4     0.06833738       -31.1376162102  3.40E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    97 Pulay/Diag. 0.20E+00    0.3     0.00290070       -31.1375335279  8.27E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    98 Pulay/Diag. 0.20E+00    0.3     0.06815625       -31.1373779946  1.56E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    99 Pulay/Diag. 0.20E+00    0.4     0.06792160       -31.1374430254 -6.50E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   100 Pulay/Diag. 0.20E+00    0.4     0.06095825       -31.1376267468 -1.84E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   101 Pulay/Diag. 0.20E+00    0.4     0.02378863       -31.1375670935  5.97E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   102 Pulay/Diag. 0.20E+00    0.4     0.00394817       -31.1372651714  3.02E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   103 Pulay/Diag. 0.20E+00    0.4     0.07478543       -31.1375006775 -2.36E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   104 Pulay/Diag. 0.20E+00    0.4     0.07335197       -31.1376799848 -1.79E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   105 Pulay/Diag. 0.20E+00    0.3     0.00440465       -31.1374187965  2.61E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   106 Pulay/Diag. 0.20E+00    0.4     0.00641636       -31.1374438544 -2.51E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   107 Pulay/Diag. 0.20E+00    0.4     0.06551974       -31.1375481131 -1.04E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   108 Pulay/Diag. 0.20E+00    0.4     0.04794705       -31.1377080506 -1.60E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   109 Pulay/Diag. 0.20E+00    0.4     0.07631409       -31.1374974983  2.11E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   110 Pulay/Diag. 0.20E+00    0.4     0.03591347       -31.1374395769  5.79E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   111 Pulay/Diag. 0.20E+00    0.4     0.04233157       -31.1373469831  9.26E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   112 Pulay/Diag. 0.20E+00    0.4     0.07412300       -31.1377185563 -3.72E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   113 Pulay/Diag. 0.20E+00    0.3     0.02413027       -31.1378070605 -8.85E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   114 Pulay/Diag. 0.20E+00    0.4     0.00873749       -31.1375734681  2.34E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   115 Pulay/Diag. 0.20E+00    0.4     0.06025121       -31.1375836077 -1.01E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   116 Pulay/Diag. 0.20E+00    0.4     0.05988663       -31.1374479780  1.36E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   117 Pulay/Diag. 0.20E+00    0.4     0.05300754       -31.1375822677 -1.34E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   118 Pulay/Diag. 0.20E+00    0.3     0.06671314       -31.1378070966 -2.25E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   119 Pulay/Diag. 0.20E+00    0.4     0.04781128       -31.1377077366  9.94E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   120 Pulay/Diag. 0.20E+00    0.4     0.06107266       -31.1376273114  8.04E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   121 Pulay/Diag. 0.20E+00    0.3     0.02762376       -31.1375649977  6.23E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   122 Pulay/Diag. 0.20E+00    0.4     0.01217827       -31.1375389343  2.61E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   123 Pulay/Diag. 0.20E+00    0.4     0.05871959       -31.1375234446  1.55E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   124 Pulay/Diag. 0.20E+00    0.4     0.02033711       -31.1373237584  2.00E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   125 Pulay/Diag. 0.20E+00    0.4     0.06990834       -31.1377988778 -4.75E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   126 Pulay/Diag. 0.20E+00    0.4     0.03733450       -31.1381098986 -3.11E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   127 Pulay/Diag. 0.20E+00    0.4     0.02658717       -31.1374326858  6.77E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   128 Pulay/Diag. 0.20E+00    0.3     0.00253152       -31.1374993476 -6.67E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   129 Pulay/Diag. 0.20E+00    0.4     0.01276570       -31.1375407121 -4.14E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   130 Pulay/Diag. 0.20E+00    0.4     0.00431573       -31.1377016778 -1.61E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   131 Pulay/Diag. 0.20E+00    0.4     0.07464941       -31.1376821851  1.95E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   132 Pulay/Diag. 0.20E+00    0.4     0.02567683       -31.1379088452 -2.27E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   133 Pulay/Diag. 0.20E+00    0.4     0.06628494       -31.1377471764  1.62E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   134 Pulay/Diag. 0.20E+00    0.4     0.01973511       -31.1379772784 -2.30E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   135 Pulay/Diag. 0.20E+00    0.4     0.06361372       -31.1373271110  6.50E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   136 Pulay/Diag. 0.20E+00    0.3     0.00955413       -31.1373274745 -3.63E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   137 Pulay/Diag. 0.20E+00    0.4     0.00283374       -31.1373414540 -1.40E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   138 Pulay/Diag. 0.20E+00    0.4     0.00544197       -31.1373174637  2.40E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   139 Pulay/Diag. 0.20E+00    0.4     0.05986808       -31.1380979558 -7.80E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   140 Pulay/Diag. 0.20E+00    0.3     0.06150261       -31.1380998496 -1.89E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   141 Pulay/Diag. 0.20E+00    0.3     0.05038026       -31.1375938790  5.06E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   142 Pulay/Diag. 0.20E+00    0.3     0.02927912       -31.1375482639  4.56E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   143 Pulay/Diag. 0.20E+00    0.3     0.07365034       -31.1376187389 -7.05E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   144 Pulay/Diag. 0.20E+00    0.3     0.07220134       -31.1385855462 -9.67E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   145 Pulay/Diag. 0.20E+00    0.3     0.06984426       -31.1371417619  1.44E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   146 Pulay/Diag. 0.20E+00    0.3     0.06998145       -31.1375007340 -3.59E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   147 Pulay/Diag. 0.20E+00    0.3     0.02584777       -31.1376142284 -1.13E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   148 Pulay/Diag. 0.20E+00    0.3     0.06890228       -31.1374996475  1.15E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   149 Pulay/Diag. 0.20E+00    0.3     0.06865266       -31.1375371432 -3.75E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   150 Pulay/Diag. 0.20E+00    0.3     0.02814451       -31.1375509995 -1.39E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   151 Pulay/Diag. 0.20E+00    0.3     0.05795544       -31.1374373691  1.14E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   152 Pulay/Diag. 0.20E+00    0.3     0.00555409       -31.1376190529 -1.82E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   153 Pulay/Diag. 0.20E+00    0.3     0.07052420       -31.1376107021  8.35E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   154 Pulay/Diag. 0.20E+00    0.3     0.06828066       -31.1376622934 -5.16E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   155 Pulay/Diag. 0.20E+00    0.3     0.01446646       -31.1376192013  4.31E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   156 Pulay/Diag. 0.20E+00    0.3     0.07550215       -31.1381947384 -5.76E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   157 Pulay/Diag. 0.20E+00    0.3     0.00944790       -31.1382033164 -8.58E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   158 Pulay/Diag. 0.20E+00    0.3     0.00512281       -31.1378966487  3.07E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   159 Pulay/Diag. 0.20E+00    0.3     0.00959921       -31.1377619244  1.35E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   160 Pulay/Diag. 0.20E+00    0.3     0.06894605       -31.1375499906  2.12E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   161 Pulay/Diag. 0.20E+00    0.3     0.01146725       -31.1374321792  1.18E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   162 Pulay/Diag. 0.20E+00    0.3     0.01204468       -31.1365931697  8.39E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   163 Pulay/Diag. 0.20E+00    0.3     0.01483390       -31.1358245801  7.69E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   164 Pulay/Diag. 0.20E+00    0.3     0.07961157       -31.1373480194 -1.52E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   165 Pulay/Diag. 0.20E+00    0.3     0.06432255       -31.1378919350 -5.44E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   166 Pulay/Diag. 0.20E+00    0.3     0.01709346       -31.1376042090  2.88E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   167 Pulay/Diag. 0.20E+00    0.3     0.02323701       -31.1375637628  4.04E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   168 Pulay/Diag. 0.20E+00    0.3     0.02480805       -31.1376176607 -5.39E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   169 Pulay/Diag. 0.20E+00    0.3     0.07488334       -31.1375238006  9.39E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   170 Pulay/Diag. 0.20E+00    0.3     0.00521163       -31.1375123399  1.15E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   171 Pulay/Diag. 0.20E+00    0.3     0.01440854       -31.1374009993  1.11E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   172 Pulay/Diag. 0.20E+00    0.3     0.06687214       -31.1375290062 -1.28E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   173 Pulay/Diag. 0.20E+00    0.3     0.03032674       -31.1374524081  7.66E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   174 Pulay/Diag. 0.20E+00    0.3     0.00408764       -31.1375523472 -9.99E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   175 Pulay/Diag. 0.20E+00    0.3     0.00464411       -31.1375887179 -3.64E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   176 Pulay/Diag. 0.20E+00    0.3     0.03150324       -31.1376395186 -5.08E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   177 Pulay/Diag. 0.20E+00    0.3     0.06923968       -31.1376660802 -2.66E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   178 Pulay/Diag. 0.20E+00    0.3     0.01629038       -31.1377192856 -5.32E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   179 Pulay/Diag. 0.20E+00    0.3     0.06205870       -31.1375935271  1.26E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   180 Pulay/Diag. 0.20E+00    0.3     0.06943192       -31.1377502034 -1.57E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   181 Pulay/Diag. 0.20E+00    0.3     0.01084206       -31.1381535849 -4.03E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   182 Pulay/Diag. 0.20E+00    0.3     0.07018321       -31.1376087184  5.45E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   183 Pulay/Diag. 0.20E+00    0.3     0.00237383       -31.1375187711  8.99E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   184 Pulay/Diag. 0.20E+00    0.3     0.01487827       -31.1374786214  4.01E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   185 Pulay/Diag. 0.20E+00    0.3     0.01371194       -31.1374769230  1.70E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   186 Pulay/Diag. 0.20E+00    0.3     0.00356211       -31.1375295615 -5.26E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   187 Pulay/Diag. 0.20E+00    0.3     0.07230689       -31.1372318476  2.98E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   188 Pulay/Diag. 0.20E+00    0.3     0.07203818       -31.1376480762 -4.16E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   189 Pulay/Diag. 0.20E+00    0.3     0.00177195       -31.1376075532  4.05E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   190 Pulay/Diag. 0.20E+00    0.3     0.07616801       -31.1377692000 -1.62E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   191 Pulay/Diag. 0.20E+00    0.3     0.07505624       -31.1382824878 -5.13E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   192 Pulay/Diag. 0.20E+00    0.3     0.04097854       -31.1372190691  1.06E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   193 Pulay/Diag. 0.20E+00    0.3     0.06537165       -31.1372592746 -4.02E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   194 Pulay/Diag. 0.20E+00    0.3     0.00177791       -31.1374278530 -1.69E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   195 Pulay/Diag. 0.20E+00    0.3     0.07620665       -31.1376320491 -2.04E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   196 Pulay/Diag. 0.20E+00    0.3     0.00220057       -31.1376904973 -5.84E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   197 Pulay/Diag. 0.20E+00    0.3     0.07584884       -31.1375614482  1.29E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   198 Pulay/Diag. 0.20E+00    0.3     0.07246837       -31.1375006131  6.08E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   199 Pulay/Diag. 0.20E+00    0.3     0.01168531       -31.1375033623 -2.75E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   200 Pulay/Diag. 0.20E+00    0.3     0.02049379       -31.1375546255 -5.13E-05
+
+  Leaving inner SCF loop after reaching   200 steps.
+
+
+  Electronic density on regular grids:        -32.0000000000       -0.0000000000
+  Core density on regular grids:               31.9999999949       -0.0000000051
+  Total charge density on r-space grids:       -0.0000000051
+  Total charge density g-space grids:          -0.0000000051
+
+  Overlap energy of the core charge distribution:               0.00000000005304
+  Self energy of the core charge distribution:                -82.06393942512820
+  Core Hamiltonian energy:                                     17.85462542392700
+  Hartree energy:                                              42.83252893136641
+  Exchange-correlation energy:                                 -9.70530181255491
+  Smearing free energy correction:                             -0.05547215024812
+  Fermi energy:                                                 0.20775326196615
+
+  Total energy:                                               -31.13755462548570
+  Total energy (extrapolated to sigma->0):                    -31.10981855036164

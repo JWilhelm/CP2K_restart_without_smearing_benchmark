@@ -1,0 +1,60 @@
+&GLOBAL
+  PROJECT smearing_gaussian_0.002_added_mos_2
+  RUN_TYPE ENERGY
+  PRINT_LEVEL LOW
+&END GLOBAL
+&FORCE_EVAL
+  METHOD Quickstep
+  &DFT
+    WFN_RESTART_FILE_NAME first-RESTART.wfn
+    &MGRID
+      CUTOFF 400
+      REL_CUTOFF 50
+    &END MGRID
+    &QS
+      EPS_DEFAULT 1.0E-10
+      METHOD DFTB
+      &DFTB
+        SELF_CONSISTENT T
+        DISPERSION F
+        DO_EWALD T
+        &PARAMETER
+          PARAM_FILE_PATH DFTB/scc
+          PARAM_FILE_NAME scc_parameter
+        &END PARAMETER
+      &END DFTB
+    &END QS
+    &SCF
+      EPS_SCF 1.0E-8
+      MAX_SCF 200
+      SCF_GUESS RESTART
+      ADDED_MOS 2
+      &DIAGONALIZATION
+      &END DIAGONALIZATION
+      &MIXING
+        METHOD BROYDEN_MIXING
+        ALPHA 0.2
+        BETA 0.5
+        NBUFFER 8
+      &END MIXING
+      &SMEAR ON
+        METHOD GAUSSIAN
+        SIGMA 0.002
+      &END SMEAR
+    &END SCF
+    &PRINT
+      &MULLIKEN ON
+      &END MULLIKEN
+    &END PRINT
+  &END DFT
+  &SUBSYS
+    &CELL
+      ABC 10.0 10.0 10.0
+    &END CELL
+    &COORD
+      O 0.000000 0.000000 0.117300
+      H 0.000000 0.757200 -0.469200
+      H 0.000000 -0.757200 -0.469200
+    &END COORD
+  &END SUBSYS
+&END FORCE_EVAL

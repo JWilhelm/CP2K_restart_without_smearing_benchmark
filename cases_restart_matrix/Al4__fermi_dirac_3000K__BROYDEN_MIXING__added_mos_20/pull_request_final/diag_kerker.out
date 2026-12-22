@@ -1,0 +1,405 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 15:43:23.793
+ ***** ** ***  *** **   PROGRAM STARTED ON                              login_node
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1673127
+  **** **  *******  **  PROGRAM STARTED IN /path/to
+                                           /39_gw_p44/0102_common_runs_speed/res
+                                           tart_matrix/cases_restart_matrix/Al4_
+                                           _fermi_dirac_3000K__BROYDEN_MIXING__a
+                                           dded_mos_20/pull_request_final
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                    28f6aee48
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu elpa parallel scalapack mpi_f
+ CP2K|            08 libxs libxsmm spglib openblas libdftd4 s_dftd3 mctc-lib tbl
+ CP2K|            lite libvori libbqb greenx libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 15:09:02
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_pr_6535/build
+ CP2K| Program executable     /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/restart_matrix/pull_request_f
+ CP2K|                        inal/bin/cp2k.psmp
+ CP2K| Data directory path    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/data
+ CP2K| Input file name                                           diag_kerker.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                diag_kerker
+ GLOBAL| Run type                                                         ENERGY
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                            ELPA
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Minimum matrix order for ELPA usage                                  64
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+ GLOBAL| CPUID                                                              1002
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            527465920     527465920     527465920     527465920
+ MEMORY| MemFree             247139828     247139828     247139828     247139828
+ MEMORY| Buffers                382564        382564        382564        382564
+ MEMORY| Cached               21641852      21641852      21641852      21641852
+ MEMORY| Slab                197919472     197919472     197919472     197919472
+ MEMORY| SReclaimable        121280028     121280028     121280028     121280028
+ MEMORY| MemLikelyFree       384808160     384808160     384808160     384808160
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   1
+                             - Atoms:                                          4
+                             - Shell sets:                                     4
+                             - Shells:                                        20
+                             - Primitive Cartesian functions:                 16
+                             - Cartesian basis functions:                     56
+                             - Spherical basis functions:                     52
+
+  Maximum angular momentum of- Orbital basis functions:                        2
+                             - Local part of the GTH pseudopotential:          0
+                             - Non-local part of the GTH pseudopotential:      2
+
+
+ SCF PARAMETERS         Density guess:                                   RESTART
+                        --------------------------------------------------------
+                        max_scf:                                             200
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-08
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        --------------------------------------------------------
+                        Mixing method:                             KERKER_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ *** WARNING in qs_mo_io.F:850 :: The number of MOs on the restart unit is ***
+ *** greater than the number of the allocated MOs. The read MO set will be ***
+ *** truncated!                                                            ***
+
+
+ *** WARNING in qs_mo_io.F:870 :: The number of occupied MOs on the      ***
+ *** restart unit is larger than the allocated MOs. The read MO set will ***
+ *** be truncated and the occupation numbers recalculated!               ***
+
+
+ Number of electrons:                                                         12
+ Number of occupied orbitals:                                                  6
+ Number of molecular orbitals:                                                 6
+
+ Number of orbital functions:                                                 52
+ Number of independent orbital functions:                                     52
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.20E+00    0.1     1.46623649        -8.0118377672 -8.01E+00
+     2 Kerker/Diag.0.20E+00    0.2     0.10532117        -8.0183330051 -6.50E-03
+     3 Kerker/Diag.0.20E+00    0.2     1.42027902        -8.0236522910 -5.32E-03
+     4 Kerker/Diag.0.20E+00    0.2     1.45739189        -8.0267526065 -3.10E-03
+     5 Kerker/Diag.0.20E+00    0.2     1.46233994        -8.0279535933 -1.20E-03
+     6 Kerker/Diag.0.20E+00    0.2     1.44608294        -8.0284840477 -5.30E-04
+     7 Kerker/Diag.0.20E+00    0.2     1.45063339        -8.0281262252  3.58E-04
+     8 Kerker/Diag.0.20E+00    0.2     1.52895528        -8.0283286714 -2.02E-04
+     9 Kerker/Diag.0.20E+00    0.2     1.53699865        -8.0282949529  3.37E-05
+    10 Kerker/Diag.0.20E+00    0.2     1.37487601        -8.0281814257  1.14E-04
+    11 Kerker/Diag.0.20E+00    0.2     1.52336581        -8.0283112781 -1.30E-04
+    12 Kerker/Diag.0.20E+00    0.2     1.53103934        -8.0283330357 -2.18E-05
+    13 Kerker/Diag.0.20E+00    0.2     1.37200854        -8.0282048820  1.28E-04
+    14 Kerker/Diag.0.20E+00    0.2     1.52398704        -8.0283090360 -1.04E-04
+    15 Kerker/Diag.0.20E+00    0.2     1.53153384        -8.0283545525 -4.55E-05
+    16 Kerker/Diag.0.20E+00    0.2     1.37240114        -8.0282195573  1.35E-04
+    17 Kerker/Diag.0.20E+00    0.2     1.52418609        -8.0283112134 -9.17E-05
+    18 Kerker/Diag.0.20E+00    0.2     1.53168881        -8.0283659242 -5.47E-05
+    19 Kerker/Diag.0.20E+00    0.2     1.37251865        -8.0282274701  1.38E-04
+    20 Kerker/Diag.0.20E+00    0.2     1.52428632        -8.0283131843 -8.57E-05
+    21 Kerker/Diag.0.20E+00    0.2     1.53176850        -8.0283719759 -5.88E-05
+    22 Kerker/Diag.0.20E+00    0.2     1.37256363        -8.0282317600  1.40E-04
+    23 Kerker/Diag.0.20E+00    0.2     1.52433704        -8.0283144855 -8.27E-05
+    24 Kerker/Diag.0.20E+00    0.2     1.53180848        -8.0283752066 -6.07E-05
+    25 Kerker/Diag.0.20E+00    0.2     1.37257802        -8.0282340903  1.41E-04
+    26 Kerker/Diag.0.20E+00    0.2     1.52436312        -8.0283152689 -8.12E-05
+    27 Kerker/Diag.0.20E+00    0.2     1.53182869        -8.0283769359 -6.17E-05
+    28 Kerker/Diag.0.20E+00    0.2     1.37258093        -8.0282353577  1.42E-04
+    29 Kerker/Diag.0.20E+00    0.2     1.52437671        -8.0283157223 -8.04E-05
+    30 Kerker/Diag.0.20E+00    0.2     1.53183903        -8.0283778643 -6.21E-05
+    31 Kerker/Diag.0.20E+00    0.2     1.37258019        -8.0282360474  1.42E-04
+    32 Kerker/Diag.0.20E+00    0.2     1.52438381        -8.0283159794 -7.99E-05
+    33 Kerker/Diag.0.20E+00    0.2     1.53184431        -8.0283783630 -6.24E-05
+    34 Kerker/Diag.0.20E+00    0.2     1.37257863        -8.0282364226  1.42E-04
+    35 Kerker/Diag.0.20E+00    0.2     1.52438752        -8.0283161237 -7.97E-05
+    36 Kerker/Diag.0.20E+00    0.2     1.53184701        -8.0283786309 -6.25E-05
+    37 Kerker/Diag.0.20E+00    0.2     1.37257721        -8.0282366267  1.42E-04
+    38 Kerker/Diag.0.20E+00    0.2     1.52438948        -8.0283162042 -7.96E-05
+    39 Kerker/Diag.0.20E+00    0.2     1.53184840        -8.0283787751 -6.26E-05
+    40 Kerker/Diag.0.20E+00    0.2     1.37257616        -8.0282367378  1.42E-04
+    41 Kerker/Diag.0.20E+00    0.2     1.52439050        -8.0283162488 -7.95E-05
+    42 Kerker/Diag.0.20E+00    0.2     1.53184911        -8.0283788526 -6.26E-05
+    43 Kerker/Diag.0.20E+00    0.2     1.37257545        -8.0282367982  1.42E-04
+    44 Kerker/Diag.0.20E+00    0.2     1.52439104        -8.0283162735 -7.95E-05
+    45 Kerker/Diag.0.20E+00    0.2     1.53184948        -8.0283788943 -6.26E-05
+    46 Kerker/Diag.0.20E+00    0.2     1.37257499        -8.0282368310  1.42E-04
+    47 Kerker/Diag.0.20E+00    0.2     1.52439133        -8.0283162871 -7.95E-05
+    48 Kerker/Diag.0.20E+00    0.2     1.53184967        -8.0283789168 -6.26E-05
+    49 Kerker/Diag.0.20E+00    0.2     1.37257472        -8.0282368489  1.42E-04
+    50 Kerker/Diag.0.20E+00    0.2     1.52439148        -8.0283162947 -7.94E-05
+    51 Kerker/Diag.0.20E+00    0.2     1.53184977        -8.0283789289 -6.26E-05
+    52 Kerker/Diag.0.20E+00    0.2     1.37257455        -8.0282368586  1.42E-04
+    53 Kerker/Diag.0.20E+00    0.2     1.52439156        -8.0283162988 -7.94E-05
+    54 Kerker/Diag.0.20E+00    0.2     1.53184982        -8.0283789354 -6.26E-05
+    55 Kerker/Diag.0.20E+00    0.2     1.37257445        -8.0282368639  1.42E-04
+    56 Kerker/Diag.0.20E+00    0.2     1.52439160        -8.0283163011 -7.94E-05
+    57 Kerker/Diag.0.20E+00    0.2     1.53184985        -8.0283789389 -6.26E-05
+    58 Kerker/Diag.0.20E+00    0.2     1.37257439        -8.0282368667  1.42E-04
+    59 Kerker/Diag.0.20E+00    0.2     1.52439163        -8.0283163023 -7.94E-05
+    60 Kerker/Diag.0.20E+00    0.2     1.53184986        -8.0283789408 -6.26E-05
+    61 Kerker/Diag.0.20E+00    0.2     1.37257436        -8.0282368683  1.42E-04
+    62 Kerker/Diag.0.20E+00    0.2     1.52439164        -8.0283163030 -7.94E-05
+    63 Kerker/Diag.0.20E+00    0.2     1.53184987        -8.0283789418 -6.26E-05
+    64 Kerker/Diag.0.20E+00    0.2     1.37257434        -8.0282368691  1.42E-04
+    65 Kerker/Diag.0.20E+00    0.2     1.52439164        -8.0283163034 -7.94E-05
+    66 Kerker/Diag.0.20E+00    0.2     1.53184987        -8.0283789424 -6.26E-05
+    67 Kerker/Diag.0.20E+00    0.2     1.37257433        -8.0282368696  1.42E-04
+    68 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163036 -7.94E-05
+    69 Kerker/Diag.0.20E+00    0.2     1.53184987        -8.0283789427 -6.26E-05
+    70 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368698  1.42E-04
+    71 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163037 -7.94E-05
+    72 Kerker/Diag.0.20E+00    0.2     1.53184987        -8.0283789428 -6.26E-05
+    73 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368700  1.42E-04
+    74 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163037 -7.94E-05
+    75 Kerker/Diag.0.20E+00    0.2     1.53184987        -8.0283789429 -6.26E-05
+    76 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368700  1.42E-04
+    77 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+    78 Kerker/Diag.0.20E+00    0.2     1.53184987        -8.0283789430 -6.26E-05
+    79 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+    80 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+    81 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+    82 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+    83 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+    84 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+    85 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+    86 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+    87 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+    88 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+    89 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+    90 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+    91 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+    92 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+    93 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+    94 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+    95 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+    96 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+    97 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+    98 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+    99 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   100 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   101 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   102 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   103 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   104 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   105 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   106 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   107 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   108 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   109 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   110 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   111 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   112 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   113 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   114 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   115 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   116 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   117 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   118 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   119 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   120 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   121 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   122 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   123 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   124 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   125 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   126 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   127 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   128 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   129 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   130 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   131 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   132 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   133 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   134 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   135 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   136 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   137 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   138 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   139 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   140 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   141 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   142 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   143 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   144 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   145 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   146 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   147 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   148 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   149 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   150 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   151 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   152 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   153 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   154 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   155 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   156 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   157 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   158 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   159 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   160 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   161 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   162 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   163 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   164 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   165 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   166 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   167 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   168 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   169 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   170 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   171 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   172 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   173 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   174 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   175 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   176 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   177 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   178 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   179 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   180 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   181 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   182 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   183 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   184 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   185 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   186 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   187 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   188 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   189 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   190 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   191 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   192 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   193 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   194 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   195 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   196 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   197 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+   198 Kerker/Diag.0.20E+00    0.2     1.53184988        -8.0283789430 -6.26E-05
+   199 Kerker/Diag.0.20E+00    0.2     1.37257432        -8.0282368701  1.42E-04
+   200 Kerker/Diag.0.20E+00    0.2     1.52439165        -8.0283163038 -7.94E-05
+
+  Leaving inner SCF loop after reaching   200 steps.
+
+
+  Electronic density on regular grids:        -12.0000000000        0.0000000000
+  Core density on regular grids:               11.9999999969       -0.0000000031
+  Total charge density on r-space grids:       -0.0000000031
+  Total charge density g-space grids:          -0.0000000031
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:                -22.56758334191025
+  Core Hamiltonian energy:                                      5.03758926290151
+  Hartree energy:                                              12.71083172943733
+  Exchange-correlation energy:                                 -3.20915395423033
+
+  Total energy:                                                -8.02831630380173
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]                                                                     *
+ *  \___/     SCF run NOT converged. To continue the calculation regardless,   *
+ *    |             please set the keyword IGNORE_CONVERGENCE_FAILURE.         *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                                           qs_scf.F:1046 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+            3 scf_env_do_scf
+            2 qs_energies
+            1 CP2K

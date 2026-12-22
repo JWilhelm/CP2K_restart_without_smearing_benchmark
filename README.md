@@ -170,6 +170,32 @@ Electron number: in all restarts of the pull request that end with a total energ
 The table of all test cases with the total energies and the abort messages is in
 [`table_all_cases.md`](table_all_cases.md); it is written by `make_table.py` from the outputs in `cases/`.
 
+## Restart matrix with many SCF setups
+
+A second, broader set: 432 restarts from 103 first runs, fixed before the first run, no restart removed. It covers molecules
+and crystals (H<sub>2</sub>O, O<sub>2</sub>, NO, Si, MgO, Al, Cu, graphene; also all-electron GAPW, PBE0 with ADMM, GFN1-xTB, PM6, SCC-DFTB),
+six smearing methods, seven mixing methods, OT and diagonalisation, k-points, other basis sets, spin treatments and charges.
+"As expected" means that the restart gives the energy (within 1 meV) and the electron number of the same input from the
+atomic guess or, for the classes that must stop, that it stops with a message about the MOs.
+
+| | as expected | "Wrong ncol value" |
+|---|---|---|
+| current master | 141 of 432 | 168 of 432 |
+| pull request | 267 of 432 | 0 of 432 |
+
+The other 165 restarts with the pull request count as not reached: 55 could not be run because the first run wrote no converged file;
+the causes of the rest (mostly an SCF without smearing that does not converge from the atomic guess either, or a setting
+that does not exist for the method) are counted in `table_restart_matrix.md`, which lists every restart by name.
+
+Two restarts that converge with the current master stop with the pull request, on purpose: diagonalisation from a file with
+fewer MOs than the run occupies (H<sub>2</sub>O cation → neutral, Si<sub>8</sub> +2 → neutral).
+
+Not changed by the pull request: a spin-unrestricted restart with smearing from a file of another charge with the same number of MOs keeps the
+electron number of the file, without a message (4 of 4, for example 7 instead of 8 electrons for H<sub>2</sub>O from the file of the cation).
+
+Files: `cases_restart_matrix/`, `restart_matrix_plan.md`, `make_inputs_restart_matrix.py`, `run_restart_matrix.sh`,
+`make_table_restart_matrix.py`. Cluster paths, user and node names in all files of this repository are replaced by placeholders.
+
 ## Files
 
 - `make_inputs.py`: writes the inputs of all cases (`first.inp`, `restart_ot.inp`, `restart_diag.inp`, `projection.inp`,

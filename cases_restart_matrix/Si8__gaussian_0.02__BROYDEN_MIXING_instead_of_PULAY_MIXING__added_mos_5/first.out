@@ -1,0 +1,1193 @@
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]                                                                     *
+ *  \___/     SCF run NOT converged. To continue the calculation regardless,   *
+ *    |             please set the keyword IGNORE_CONVERGENCE_FAILURE.         *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                                           qs_scf.F:1046 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+            3 scf_env_do_scf
+            2 qs_energies
+            1 CP2K
+     F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 15:29:16.906
+ ***** ** ***  *** **   PROGRAM STARTED ON                              login_node
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1651886
+  **** **  *******  **  PROGRAM STARTED IN /path/to
+                                           /39_gw_p44/0102_common_runs_speed/res
+                                           tart_matrix/cases_restart_matrix/Si8_
+                                           _gaussian_0.02__BROYDEN_MIXING_instea
+                                           d_of_PULAY_MIXING__added_mos_5
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   b7eaf01ad5
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu elpa parallel scalapack mpi_f
+ CP2K|            08 libxs libxsmm spglib openblas libdftd4 s_dftd3 mctc-lib tbl
+ CP2K|            lite libvori libbqb greenx libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 00:03:50
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/build
+ CP2K| Program executable     /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master_install/bin/cp2k.
+ CP2K|                        psmp
+ CP2K| Data directory path    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/data
+ CP2K| Input file name                                                 first.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                      first
+ GLOBAL| Run type                                                         ENERGY
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                            ELPA
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Minimum matrix order for ELPA usage                                  64
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+ GLOBAL| CPUID                                                              1002
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            527666912     527666912     527666912     527666912
+ MEMORY| MemFree             350872640     350872640     350872640     350872640
+ MEMORY| Buffers               1046820       1046820       1046820       1046820
+ MEMORY| Cached               82775472      82775472      82775472      82775472
+ MEMORY| Slab                 46645864      46645864      46645864      46645864
+ MEMORY| SReclaimable         22773136      22773136      22773136      22773136
+ MEMORY| MemLikelyFree       449910312     449910312     449910312     449910312
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   1
+                             - Atoms:                                          8
+                             - Shell sets:                                     8
+                             - Shells:                                        40
+                             - Primitive Cartesian functions:                 32
+                             - Cartesian basis functions:                    112
+                             - Spherical basis functions:                    104
+
+  Maximum angular momentum of- Orbital basis functions:                        2
+                             - Local part of the GTH pseudopotential:          0
+                             - Non-local part of the GTH pseudopotential:      2
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             200
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-07
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        added MOs                                         5    0
+                        --------------------------------------------------------
+                        Mixing method:                            BROYDEN_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        Smear method:                                   GAUSSIAN
+                        Smearing width (sigma) [a.u.]:                  2.00E-02
+                        Accuracy threshold:                             1.00E-10
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                         32
+ Number of occupied orbitals:                                                 16
+ Number of molecular orbitals:                                                21
+
+ Number of orbital functions:                                                104
+ Number of independent orbital functions:                                    104
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     1 NoMix/Diag. 0.20E+00    0.3     1.20474951       -31.7492853101 -3.17E+01
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     2 Broy./Diag. 0.20E+00    0.3     0.01743459       -31.4195291547  3.30E-01
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     3 Broy./Diag. 0.20E+00    0.3     0.02577279       -31.1400658703  2.79E-01
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     4 Broy./Diag. 0.20E+00    0.4     0.00169008       -31.2533582520 -1.13E-01
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     5 Broy./Diag. 0.20E+00    0.3     0.02888712       -31.2080576269  4.53E-02
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     6 Broy./Diag. 0.20E+00    0.4     0.00121079       -31.1859059521  2.22E-02
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     7 Broy./Diag. 0.20E+00    0.3     0.02759676       -31.1507939351  3.51E-02
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     8 Broy./Diag. 0.20E+00    0.3     0.00070589       -31.1395158796  1.13E-02
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+     9 Broy./Diag. 0.20E+00    0.4     0.00009160       -31.1376191989  1.90E-03
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    10 Broy./Diag. 0.20E+00    0.3     0.00033921       -31.1376310318 -1.18E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    11 Broy./Diag. 0.20E+00    0.3     0.02709642       -31.1377544119 -1.23E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    12 Broy./Diag. 0.20E+00    0.4     0.00210362       -31.1377307558  2.37E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    13 Broy./Diag. 0.20E+00    0.4     0.00223841       -31.1375054786  2.25E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    14 Broy./Diag. 0.20E+00    0.3     0.02776520       -31.1370826550  4.23E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    15 Broy./Diag. 0.20E+00    0.4     0.06825915       -31.1378280958 -7.45E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    16 Broy./Diag. 0.20E+00    0.3     0.05834749       -31.1370663085  7.62E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    17 Broy./Diag. 0.20E+00    0.4     0.05841142       -31.1369876471  7.87E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    18 Broy./Diag. 0.20E+00    0.3     0.06397211       -31.1367083915  2.79E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    19 Broy./Diag. 0.20E+00    0.3     0.02505666       -31.1366264056  8.20E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    20 Broy./Diag. 0.20E+00    0.3     0.03701384       -31.1367340933 -1.08E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    21 Broy./Diag. 0.20E+00    0.3     0.04299771       -31.1368947159 -1.61E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    22 Broy./Diag. 0.20E+00    0.3     0.02651865       -31.1367620224  1.33E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    23 Broy./Diag. 0.20E+00    0.3     0.05570147       -31.1369885116 -2.26E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    24 Broy./Diag. 0.20E+00    0.3     0.06306265       -31.1368473827  1.41E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    25 Broy./Diag. 0.20E+00    0.3     0.06282922       -31.1369149476 -6.76E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    26 Broy./Diag. 0.20E+00    0.4     0.06128958       -31.1369272234 -1.23E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    27 Broy./Diag. 0.20E+00    0.3     0.05454972       -31.1369890116 -6.18E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    28 Broy./Diag. 0.20E+00    0.4     0.07433954       -31.1368943403  9.47E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    29 Broy./Diag. 0.20E+00    0.3     0.07276350       -31.1371446048 -2.50E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    30 Broy./Diag. 0.20E+00    0.3     0.05694110       -31.1373243666 -1.80E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    31 Broy./Diag. 0.20E+00    0.3     0.03137574       -31.1372239166  1.00E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    32 Broy./Diag. 0.20E+00    0.3     0.01704775       -31.1372877069 -6.38E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    33 Broy./Diag. 0.20E+00    0.3     0.05465736       -31.1373287207 -4.10E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    34 Broy./Diag. 0.20E+00    0.3     0.07596576       -31.1373989446 -7.02E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    35 Broy./Diag. 0.20E+00    0.3     0.07422560       -31.1376749678 -2.76E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    36 Broy./Diag. 0.20E+00    0.3     0.07092890       -31.1378181078 -1.43E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    37 Broy./Diag. 0.20E+00    0.3     0.02778459       -31.1378092061  8.90E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    38 Broy./Diag. 0.20E+00    0.3     0.06917418       -31.1378688467 -5.96E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    39 Broy./Diag. 0.20E+00    0.3     0.00343333       -31.1379312556 -6.24E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    40 Broy./Diag. 0.20E+00    0.3     0.06125496       -31.1376706715  2.61E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    41 Broy./Diag. 0.20E+00    0.3     0.00439845       -31.1376445284  2.61E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    42 Broy./Diag. 0.20E+00    0.3     0.06920491       -31.1375525014  9.20E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    43 Broy./Diag. 0.20E+00    0.3     0.02057268       -31.1375933891 -4.09E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    44 Broy./Diag. 0.20E+00    0.3     0.00823195       -31.1375723773  2.10E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    45 Broy./Diag. 0.20E+00    0.3     0.00580094       -31.1376079226 -3.55E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    46 Broy./Diag. 0.20E+00    0.3     0.01253617       -31.1375840569  2.39E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    47 Broy./Diag. 0.20E+00    0.3     0.00853391       -31.1375372154  4.68E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    48 Broy./Diag. 0.20E+00    0.3     0.00258551       -31.1376469405 -1.10E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    49 Broy./Diag. 0.20E+00    0.3     0.06332012       -31.1378569580 -2.10E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    50 Broy./Diag. 0.20E+00    0.3     0.03773723       -31.1378345951  2.24E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    51 Broy./Diag. 0.20E+00    0.3     0.06489705       -31.1380212987 -1.87E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    52 Broy./Diag. 0.20E+00    0.3     0.03737703       -31.1379289040  9.24E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    53 Broy./Diag. 0.20E+00    0.3     0.04269457       -31.1374825368  4.46E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    54 Broy./Diag. 0.20E+00    0.4     0.06733798       -31.1376779570 -1.95E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    55 Broy./Diag. 0.20E+00    0.3     0.03056234       -31.1376430037  3.50E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    56 Broy./Diag. 0.20E+00    0.3     0.05382348       -31.1375403163  1.03E-04
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    57 Broy./Diag. 0.20E+00    0.3     0.05187542       -31.1375930675 -5.28E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    58 Broy./Diag. 0.20E+00    0.3     0.05537322       -31.1376049563 -1.19E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    59 Broy./Diag. 0.20E+00    0.3     0.06432121       -31.1375350175  6.99E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    60 Broy./Diag. 0.20E+00    0.3     0.06522981       -31.1375866419 -5.16E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    61 Broy./Diag. 0.20E+00    0.4     0.06557812       -31.1376036569 -1.70E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    62 Broy./Diag. 0.20E+00    0.3     0.02663403       -31.1375668323  3.68E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    63 Broy./Diag. 0.20E+00    0.3     0.02048059       -31.1375566834  1.01E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    64 Broy./Diag. 0.20E+00    0.3     0.05040149       -31.1375537964  2.89E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    65 Broy./Diag. 0.20E+00    0.3     0.04931910       -31.1375536138  1.83E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    66 Broy./Diag. 0.20E+00    0.3     0.03535344       -31.1375570177 -3.40E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    67 Broy./Diag. 0.20E+00    0.3     0.07153753       -31.1375399893  1.70E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    68 Broy./Diag. 0.20E+00    0.3     0.02399767       -31.1375691620 -2.92E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    69 Broy./Diag. 0.20E+00    0.3     0.07546830       -31.1375739224 -4.76E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    70 Broy./Diag. 0.20E+00    0.3     0.07334025       -31.1375467549  2.72E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    71 Broy./Diag. 0.20E+00    0.3     0.00964496       -31.1375782734 -3.15E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    72 Broy./Diag. 0.20E+00    0.3     0.07246696       -31.1375786500 -3.77E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    73 Broy./Diag. 0.20E+00    0.3     0.06228298       -31.1375726091  6.04E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    74 Broy./Diag. 0.20E+00    0.3     0.04121085       -31.1375505044  2.21E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    75 Broy./Diag. 0.20E+00    0.4     0.00440273       -31.1375916661 -4.12E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    76 Broy./Diag. 0.20E+00    0.3     0.06417827       -31.1375886731  2.99E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    77 Broy./Diag. 0.20E+00    0.3     0.03819617       -31.1375902736 -1.60E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    78 Broy./Diag. 0.20E+00    0.3     0.06867586       -31.1375696348  2.06E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    79 Broy./Diag. 0.20E+00    0.3     0.01257875       -31.1375623848  7.25E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    80 Broy./Diag. 0.20E+00    0.3     0.06131691       -31.1376461855 -8.38E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    81 Broy./Diag. 0.20E+00    0.3     0.02396162       -31.1376414659  4.72E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    82 Broy./Diag. 0.20E+00    0.3     0.01853738       -31.1376177137  2.38E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    83 Broy./Diag. 0.20E+00    0.3     0.03177114       -31.1376088961  8.82E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    84 Broy./Diag. 0.20E+00    0.3     0.03486625       -31.1375998956  9.00E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    85 Broy./Diag. 0.20E+00    0.4     0.04009499       -31.1376038950 -4.00E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    86 Broy./Diag. 0.20E+00    0.3     0.05457138       -31.1375918628  1.20E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    87 Broy./Diag. 0.20E+00    0.3     0.05077442       -31.1375741888  1.77E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    88 Broy./Diag. 0.20E+00    0.3     0.06917352       -31.1375868095 -1.26E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    89 Broy./Diag. 0.20E+00    0.3     0.07393567       -31.1375889559 -2.15E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    90 Broy./Diag. 0.20E+00    0.3     0.05787284       -31.1375863829  2.57E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    91 Broy./Diag. 0.20E+00    0.3     0.02736094       -31.1375842585  2.12E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    92 Broy./Diag. 0.20E+00    0.3     0.03098496       -31.1375820399  2.22E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    93 Broy./Diag. 0.20E+00    0.3     0.05874455       -31.1375784328  3.61E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    94 Broy./Diag. 0.20E+00    0.3     0.06537457       -31.1375807316 -2.30E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    95 Broy./Diag. 0.20E+00    0.3     0.03248663       -31.1375874246 -6.69E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    96 Broy./Diag. 0.20E+00    0.3     0.07390373       -31.1375701102  1.73E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    97 Broy./Diag. 0.20E+00    0.3     0.01466836       -31.1375872440 -1.71E-05
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    98 Broy./Diag. 0.20E+00    0.3     0.06559649       -31.1375858877  1.36E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+    99 Broy./Diag. 0.20E+00    0.3     0.06684813       -31.1375817721  4.12E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   100 Broy./Diag. 0.20E+00    0.3     0.05912092       -31.1375877414 -5.97E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   101 Broy./Diag. 0.20E+00    0.3     0.03486880       -31.1375830039  4.74E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   102 Broy./Diag. 0.20E+00    0.3     0.05089277       -31.1375811741  1.83E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   103 Broy./Diag. 0.20E+00    0.3     0.05909772       -31.1375815881 -4.14E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   104 Broy./Diag. 0.20E+00    0.3     0.06320003       -31.1375852822 -3.69E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   105 Broy./Diag. 0.20E+00    0.3     0.06691232       -31.1375828903  2.39E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   106 Broy./Diag. 0.20E+00    0.3     0.06178824       -31.1375823221  5.68E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   107 Broy./Diag. 0.20E+00    0.3     0.06378713       -31.1375892015 -6.88E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   108 Broy./Diag. 0.20E+00    0.3     0.05620900       -31.1375849713  4.23E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   109 Broy./Diag. 0.20E+00    0.3     0.06135512       -31.1375849464  2.48E-08
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   110 Broy./Diag. 0.20E+00    0.3     0.07169045       -31.1375852930 -3.47E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   111 Broy./Diag. 0.20E+00    0.3     0.06808232       -31.1375866696 -1.38E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   112 Broy./Diag. 0.20E+00    0.3     0.05658211       -31.1375869309 -2.61E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   113 Broy./Diag. 0.20E+00    0.3     0.05916102       -31.1375880374 -1.11E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   114 Broy./Diag. 0.20E+00    0.3     0.07379088       -31.1375868349  1.20E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   115 Broy./Diag. 0.20E+00    0.3     0.06045343       -31.1375875401 -7.05E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   116 Broy./Diag. 0.20E+00    0.3     0.05233265       -31.1375873318  2.08E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   117 Broy./Diag. 0.20E+00    0.3     0.06988842       -31.1375871437  1.88E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   118 Broy./Diag. 0.20E+00    0.3     0.07199186       -31.1375877173 -5.74E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   119 Broy./Diag. 0.20E+00    0.3     0.06068386       -31.1375878718 -1.54E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   120 Broy./Diag. 0.20E+00    0.3     0.06992934       -31.1375871546  7.17E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   121 Broy./Diag. 0.20E+00    0.3     0.07043319       -31.1375895226 -2.37E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   122 Broy./Diag. 0.20E+00    0.3     0.04420282       -31.1375907210 -1.20E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   123 Broy./Diag. 0.20E+00    0.3     0.05867272       -31.1375865997  4.12E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   124 Broy./Diag. 0.20E+00    0.3     0.06777066       -31.1375876574 -1.06E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   125 Broy./Diag. 0.20E+00    0.3     0.06895011       -31.1375876638 -6.45E-09
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   126 Broy./Diag. 0.20E+00    0.3     0.06968548       -31.1375885425 -8.79E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   127 Broy./Diag. 0.20E+00    0.3     0.06986403       -31.1375884721  7.04E-08
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   128 Broy./Diag. 0.20E+00    0.3     0.06645730       -31.1375878181  6.54E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   129 Broy./Diag. 0.20E+00    0.3     0.05287879       -31.1375882544 -4.36E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   130 Broy./Diag. 0.20E+00    0.3     0.07020164       -31.1375886081 -3.54E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   131 Broy./Diag. 0.20E+00    0.3     0.05529206       -31.1375887125 -1.04E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   132 Broy./Diag. 0.20E+00    0.3     0.07208272       -31.1375878514  8.61E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   133 Broy./Diag. 0.20E+00    0.3     0.05639651       -31.1375881359 -2.85E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   134 Broy./Diag. 0.20E+00    0.3     0.05711444       -31.1375908825 -2.75E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   135 Broy./Diag. 0.20E+00    0.3     0.06103409       -31.1375880469  2.84E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   136 Broy./Diag. 0.20E+00    0.3     0.07294466       -31.1375882919 -2.45E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   137 Broy./Diag. 0.20E+00    0.3     0.07482067       -31.1375885208 -2.29E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   138 Broy./Diag. 0.20E+00    0.3     0.06989466       -31.1375907514 -2.23E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   139 Broy./Diag. 0.20E+00    0.3     0.06780901       -31.1375888971  1.85E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   140 Broy./Diag. 0.20E+00    0.3     0.06959963       -31.1375882338  6.63E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   141 Broy./Diag. 0.20E+00    0.3     0.06887365       -31.1375885274 -2.94E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   142 Broy./Diag. 0.20E+00    0.3     0.05120849       -31.1375886146 -8.72E-08
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   143 Broy./Diag. 0.20E+00    0.3     0.06978043       -31.1375880184  5.96E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   144 Broy./Diag. 0.20E+00    0.3     0.06733470       -31.1375894627 -1.44E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   145 Broy./Diag. 0.20E+00    0.3     0.05217139       -31.1375900510 -5.88E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   146 Broy./Diag. 0.20E+00    0.3     0.06535715       -31.1375895868  4.64E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   147 Broy./Diag. 0.20E+00    0.3     0.06962165       -31.1375880685  1.52E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   148 Broy./Diag. 0.20E+00    0.3     0.06778618       -31.1375878353  2.33E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   149 Broy./Diag. 0.20E+00    0.3     0.07106609       -31.1375884962 -6.61E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   150 Broy./Diag. 0.20E+00    0.3     0.07529744       -31.1375879488  5.47E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   151 Broy./Diag. 0.20E+00    0.3     0.07459878       -31.1375877746  1.74E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   152 Broy./Diag. 0.20E+00    0.3     0.06764602       -31.1375898529 -2.08E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   153 Broy./Diag. 0.20E+00    0.3     0.05933256       -31.1375883976  1.46E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   154 Broy./Diag. 0.20E+00    0.3     0.06812290       -31.1375878434  5.54E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   155 Broy./Diag. 0.20E+00    0.3     0.06702259       -31.1375888591 -1.02E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   156 Broy./Diag. 0.20E+00    0.3     0.06698320       -31.1375880552  8.04E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   157 Broy./Diag. 0.20E+00    0.3     0.07345418       -31.1375876856  3.70E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   158 Broy./Diag. 0.20E+00    0.3     0.07327162       -31.1375898781 -2.19E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   159 Broy./Diag. 0.20E+00    0.3     0.07407496       -31.1375875363  2.34E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   160 Broy./Diag. 0.20E+00    0.3     0.07464786       -31.1375884947 -9.58E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   161 Broy./Diag. 0.20E+00    0.3     0.05228008       -31.1375890367 -5.42E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   162 Broy./Diag. 0.20E+00    0.3     0.07300137       -31.1375878734  1.16E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   163 Broy./Diag. 0.20E+00    0.3     0.06225019       -31.1375897804 -1.91E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   164 Broy./Diag. 0.20E+00    0.3     0.05800491       -31.1375888762  9.04E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   165 Broy./Diag. 0.20E+00    0.3     0.06705422       -31.1375891980 -3.22E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   166 Broy./Diag. 0.20E+00    0.3     0.06246747       -31.1375881330  1.06E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   167 Broy./Diag. 0.20E+00    0.3     0.06091557       -31.1375880047  1.28E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   168 Broy./Diag. 0.20E+00    0.3     0.05376354       -31.1375881075 -1.03E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   169 Broy./Diag. 0.20E+00    0.3     0.06315816       -31.1375881006  6.86E-09
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   170 Broy./Diag. 0.20E+00    0.3     0.06357877       -31.1375886614 -5.61E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   171 Broy./Diag. 0.20E+00    0.3     0.06720742       -31.1375879426  7.19E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   172 Broy./Diag. 0.20E+00    0.3     0.07189718       -31.1375885075 -5.65E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   173 Broy./Diag. 0.20E+00    0.3     0.04948579       -31.1375886856 -1.78E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   174 Broy./Diag. 0.20E+00    0.3     0.05963408       -31.1375885734  1.12E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   175 Broy./Diag. 0.20E+00    0.3     0.06165665       -31.1375885916 -1.82E-08
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   176 Broy./Diag. 0.20E+00    0.3     0.05637022       -31.1375882600  3.32E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   177 Broy./Diag. 0.20E+00    0.3     0.02334607       -31.1375917190 -3.46E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   178 Broy./Diag. 0.20E+00    0.3     0.07195412       -31.1375879438  3.78E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   179 Broy./Diag. 0.20E+00    0.3     0.07430043       -31.1375883476 -4.04E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   180 Broy./Diag. 0.20E+00    0.3     0.06770933       -31.1375908534 -2.51E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   181 Broy./Diag. 0.20E+00    0.3     0.06740781       -31.1375879837  2.87E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   182 Broy./Diag. 0.20E+00    0.3     0.06776608       -31.1375888825 -8.99E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   183 Broy./Diag. 0.20E+00    0.3     0.06532711       -31.1375897345 -8.52E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   184 Broy./Diag. 0.20E+00    0.3     0.05169212       -31.1375879343  1.80E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   185 Broy./Diag. 0.20E+00    0.3     0.06706948       -31.1375899612 -2.03E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   186 Broy./Diag. 0.20E+00    0.3     0.03896445       -31.1375889403  1.02E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   187 Broy./Diag. 0.20E+00    0.3     0.07305422       -31.1375873310  1.61E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   188 Broy./Diag. 0.20E+00    0.3     0.07087159       -31.1375891741 -1.84E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   189 Broy./Diag. 0.20E+00    0.3     0.07013320       -31.1375884272  7.47E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   190 Broy./Diag. 0.20E+00    0.3     0.06942224       -31.1375888466 -4.19E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   191 Broy./Diag. 0.20E+00    0.3     0.06899551       -31.1375877598  1.09E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   192 Broy./Diag. 0.20E+00    0.3     0.07103187       -31.1375885191 -7.59E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   193 Broy./Diag. 0.20E+00    0.3     0.05757506       -31.1375878842  6.35E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   194 Broy./Diag. 0.20E+00    0.3     0.06755428       -31.1375928429 -4.96E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   195 Broy./Diag. 0.20E+00    0.3     0.05879170       -31.1375876497  5.19E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   196 Broy./Diag. 0.20E+00    0.3     0.07026239       -31.1375888417 -1.19E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   197 Broy./Diag. 0.20E+00    0.3     0.07265252       -31.1375881773  6.64E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   198 Broy./Diag. 0.20E+00    0.3     0.07161121       -31.1375883304 -1.53E-07
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   199 Broy./Diag. 0.20E+00    0.3     0.06957942       -31.1375893456 -1.02E-06
+
+ *** WARNING in qs_mo_occupation.F:844 :: Gaussian smearing includes the ***
+ *** last MO => Add more MOs for proper smearing.                        ***
+
+   200 Broy./Diag. 0.20E+00    0.3     0.06585505       -31.1375895745 -2.29E-07
+
+  Leaving inner SCF loop after reaching   200 steps.
+
+
+  Electronic density on regular grids:        -32.0000000000       -0.0000000000
+  Core density on regular grids:               31.9999999949       -0.0000000051
+  Total charge density on r-space grids:       -0.0000000051
+  Total charge density g-space grids:          -0.0000000051
+
+  Overlap energy of the core charge distribution:               0.00000000005304
+  Self energy of the core charge distribution:                -82.06393942512820
+  Core Hamiltonian energy:                                     17.85466473553110
+  Hartree energy:                                              42.83248423785878
+  Exchange-correlation energy:                                 -9.70534073462306
+  Smearing free energy correction:                             -0.05545816271912
+  Fermi energy:                                                 0.20776078481512
+
+  Total energy:                                               -31.13758957454059
+  Total energy (extrapolated to sigma->0):                    -31.10986049318103

@@ -1,0 +1,430 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 15:57:36.602
+ ***** ** ***  *** **   PROGRAM STARTED ON                              compute_node
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3311395
+  **** **  *******  **  PROGRAM STARTED IN /path/to
+                                           /39_gw_p44/0102_common_runs_speed/res
+                                           tart_matrix/cases_restart_matrix/NO_d
+                                           oublet__fermi_dirac_300K__DIRECT_P_MI
+                                           XING__added_mos_5/pull_request_final
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                    28f6aee48
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu elpa parallel scalapack mpi_f
+ CP2K|            08 libxs libxsmm spglib openblas libdftd4 s_dftd3 mctc-lib tbl
+ CP2K|            lite libvori libbqb greenx libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 15:09:02
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_pr_6535/build
+ CP2K| Program executable     /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/restart_matrix/pull_request_f
+ CP2K|                        inal/bin/cp2k.psmp
+ CP2K| Data directory path    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/data
+ CP2K| Input file name                                      ot_diis_full_all.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                           ot_diis_full_all
+ GLOBAL| Run type                                                         ENERGY
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                            ELPA
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Minimum matrix order for ELPA usage                                  64
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+ GLOBAL| CPUID                                                              1002
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            263881344     263881344     263881344     263881344
+ MEMORY| MemFree             207516116     207516116     207595888     207556002
+ MEMORY| Buffers                  1056          1056          1056          1056
+ MEMORY| Cached               11108264      11100200      11108264      11104232
+ MEMORY| Slab                  1571312       1571312       1571312       1571312
+ MEMORY| SReclaimable           377420        377420        377420        377420
+ MEMORY| MemLikelyFree       213742404     213742404     213818080     213780242
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   2
+                             - Atoms:                                          2
+                             - Shell sets:                                     2
+                             - Shells:                                        10
+                             - Primitive Cartesian functions:                 10
+                             - Cartesian basis functions:                     28
+                             - Spherical basis functions:                     26
+
+  Maximum angular momentum of- Orbital basis functions:                        2
+                             - Local part of the GTH pseudopotential:          2
+                             - Non-local part of the GTH pseudopotential:      0
+
+
+ SCF PARAMETERS         Density guess:                                   RESTART
+                        --------------------------------------------------------
+                        max_scf:                                             200
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-08
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       0.00E+00
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ *** WARNING in qs_mo_io.F:850 :: The number of MOs on the restart unit is ***
+ *** greater than the number of the allocated MOs. The read MO set will be ***
+ *** truncated!                                                            ***
+
+
+ *** WARNING in qs_mo_io.F:870 :: The number of occupied MOs on the      ***
+ *** restart unit is larger than the allocated MOs. The read MO set will ***
+ *** be truncated and the occupation numbers recalculated!               ***
+
+
+ *** WARNING in qs_mo_io.F:850 :: The number of MOs on the restart unit is ***
+ *** greater than the number of the allocated MOs. The read MO set will be ***
+ *** truncated!                                                            ***
+
+
+ Spin 1
+
+ Number of electrons:                                                          6
+ Number of occupied orbitals:                                                  6
+ Number of molecular orbitals:                                                 6
+
+ Spin 2
+
+ Number of electrons:                                                          5
+ Number of occupied orbitals:                                                  5
+ Number of molecular orbitals:                                                 5
+
+ Number of orbital functions:                                                 26
+ Number of independent orbital functions:                                     26
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    2.3     0.00353436       -25.8775594360 -2.59E+01
+     2 OT DIIS     0.15E+00    2.7     0.00255319       -25.8780201897 -4.61E-04
+     3 OT DIIS     0.15E+00    2.8     0.00043173       -25.8785266447 -5.06E-04
+     4 OT DIIS     0.15E+00    2.8     0.00029319       -25.8785334353 -6.79E-06
+     5 OT DIIS     0.15E+00    2.7     0.00009428       -25.8785426160 -9.18E-06
+     6 OT DIIS     0.15E+00    2.9     0.00004517       -25.8785435777 -9.62E-07
+     7 OT DIIS     0.15E+00    2.8     0.00002485       -25.8785437044 -1.27E-07
+     8 OT DIIS     0.15E+00    2.6     0.00000495       -25.8785437174 -1.30E-08
+     9 OT DIIS     0.15E+00    2.6     0.00000085       -25.8785437195 -2.13E-09
+    10 OT DIIS     0.15E+00    2.5     0.00000076       -25.8785437196 -3.52E-11
+    11 OT DIIS     0.15E+00    2.0     0.00000072       -25.8785437196 -5.53E-11
+    12 OT DIIS     0.15E+00    2.0     0.00000072       -25.8785437197 -3.05E-11
+    13 OT DIIS     0.15E+00    1.9     0.00000071       -25.8785437197 -6.77E-11
+    14 OT SD       0.15E+00    1.6     0.00000071       -25.8785437197 -8.98E-12
+    15 OT SD       0.15E+00    1.5     0.00000071       -25.8785437198 -2.18E-11
+    16 OT SD       0.15E+00    1.5     0.00000071       -25.8785437198 -2.19E-11
+    17 OT SD       0.15E+00    1.3     0.00000071       -25.8785437198 -2.19E-11
+    18 OT SD       0.15E+00    1.2     0.00000071       -25.8785437198 -2.19E-11
+    19 OT SD       0.15E+00    1.2     0.00000072       -25.8785437198 -2.19E-11
+    20 OT SD       0.15E+00    1.2     0.00000072       -25.8785437199 -2.20E-11
+    21 OT SD       0.15E+00    1.1     0.00000072       -25.8785437199 -2.20E-11
+    22 OT SD       0.15E+00    1.2     0.00000072       -25.8785437199 -2.20E-11
+    23 OT SD       0.15E+00    1.1     0.00000072       -25.8785437199 -2.20E-11
+    24 OT SD       0.15E+00    0.9     0.00000072       -25.8785437200 -2.21E-11
+    25 OT SD       0.15E+00    0.9     0.00000072       -25.8785437200 -2.21E-11
+    26 OT SD       0.15E+00    0.9     0.00000072       -25.8785437200 -2.21E-11
+    27 OT SD       0.15E+00    0.9     0.00000072       -25.8785437200 -2.21E-11
+    28 OT SD       0.15E+00    0.9     0.00000072       -25.8785437200 -2.22E-11
+    29 OT SD       0.15E+00    0.9     0.00000072       -25.8785437201 -2.22E-11
+    30 OT SD       0.15E+00    0.9     0.00000072       -25.8785437201 -2.22E-11
+    31 OT SD       0.15E+00    0.9     0.00000072       -25.8785437201 -2.22E-11
+    32 OT SD       0.15E+00    0.9     0.00000072       -25.8785437201 -2.23E-11
+    33 OT SD       0.15E+00    0.9     0.00000072       -25.8785437202 -2.23E-11
+    34 OT SD       0.15E+00    0.9     0.00000072       -25.8785437202 -2.23E-11
+    35 OT SD       0.15E+00    0.9     0.00000072       -25.8785437202 -2.23E-11
+    36 OT SD       0.15E+00    0.9     0.00000072       -25.8785437202 -2.24E-11
+    37 OT SD       0.15E+00    0.9     0.00000072       -25.8785437202 -2.24E-11
+    38 OT SD       0.15E+00    0.9     0.00000072       -25.8785437203 -2.24E-11
+    39 OT SD       0.15E+00    0.9     0.00000072       -25.8785437203 -2.24E-11
+    40 OT SD       0.15E+00    0.9     0.00000072       -25.8785437203 -2.25E-11
+    41 OT SD       0.15E+00    0.9     0.00000072       -25.8785437203 -2.25E-11
+    42 OT SD       0.15E+00    0.9     0.00000072       -25.8785437204 -2.25E-11
+    43 OT SD       0.15E+00    0.9     0.00000072       -25.8785437204 -2.25E-11
+    44 OT SD       0.15E+00    0.9     0.00000073       -25.8785437204 -2.25E-11
+    45 OT SD       0.15E+00    0.9     0.00000073       -25.8785437204 -2.26E-11
+    46 OT SD       0.15E+00    0.9     0.00000073       -25.8785437204 -2.26E-11
+    47 OT SD       0.15E+00    0.9     0.00000073       -25.8785437205 -2.26E-11
+    48 OT SD       0.15E+00    0.9     0.00000073       -25.8785437205 -2.26E-11
+    49 OT SD       0.15E+00    0.9     0.00000073       -25.8785437205 -2.27E-11
+    50 OT SD       0.15E+00    0.9     0.00000073       -25.8785437205 -2.27E-11
+    51 OT SD       0.15E+00    0.9     0.00000073       -25.8785437206 -2.27E-11
+    52 OT SD       0.15E+00    0.9     0.00000073       -25.8785437206 -2.27E-11
+    53 OT SD       0.15E+00    0.9     0.00000073       -25.8785437206 -2.28E-11
+    54 OT SD       0.15E+00    0.9     0.00000073       -25.8785437206 -2.28E-11
+    55 OT SD       0.15E+00    0.9     0.00000073       -25.8785437207 -2.28E-11
+    56 OT SD       0.15E+00    0.9     0.00000073       -25.8785437207 -2.29E-11
+    57 OT SD       0.15E+00    0.9     0.00000073       -25.8785437207 -2.29E-11
+    58 OT SD       0.15E+00    0.9     0.00000073       -25.8785437207 -2.29E-11
+    59 OT SD       0.15E+00    0.9     0.00000073       -25.8785437207 -2.29E-11
+    60 OT SD       0.15E+00    0.9     0.00000073       -25.8785437208 -2.30E-11
+    61 OT SD       0.15E+00    0.9     0.00000073       -25.8785437208 -2.30E-11
+    62 OT SD       0.15E+00    0.9     0.00000073       -25.8785437208 -2.30E-11
+    63 OT SD       0.15E+00    0.9     0.00000073       -25.8785437208 -2.30E-11
+    64 OT SD       0.15E+00    0.9     0.00000073       -25.8785437209 -2.31E-11
+    65 OT SD       0.15E+00    0.9     0.00000073       -25.8785437209 -2.31E-11
+    66 OT SD       0.15E+00    0.9     0.00000073       -25.8785437209 -2.31E-11
+    67 OT SD       0.15E+00    0.9     0.00000073       -25.8785437209 -2.31E-11
+    68 OT SD       0.15E+00    0.9     0.00000074       -25.8785437210 -2.32E-11
+    69 OT SD       0.15E+00    0.9     0.00000074       -25.8785437210 -2.32E-11
+    70 OT SD       0.15E+00    1.0     0.00000074       -25.8785437210 -2.32E-11
+    71 OT SD       0.15E+00    0.9     0.00000074       -25.8785437210 -2.32E-11
+ Singular DIIS matrix
+    72 OT SD       0.15E+00    0.9     0.00000074       -25.8785437210 -2.33E-11
+    73 OT SD       0.15E+00    0.9     0.00000074       -25.8785437211 -2.33E-11
+    74 OT SD       0.15E+00    0.9     0.00000074       -25.8785437211 -2.33E-11
+    75 OT SD       0.15E+00    0.9     0.00000074       -25.8785437211 -2.33E-11
+    76 OT SD       0.15E+00    0.9     0.00000074       -25.8785437211 -2.34E-11
+    77 OT SD       0.15E+00    0.9     0.00000074       -25.8785437212 -2.34E-11
+    78 OT SD       0.15E+00    0.9     0.00000074       -25.8785437212 -2.34E-11
+    79 OT SD       0.15E+00    0.9     0.00000074       -25.8785437212 -2.34E-11
+    80 OT SD       0.15E+00    0.9     0.00000074       -25.8785437212 -2.35E-11
+    81 OT SD       0.15E+00    0.9     0.00000074       -25.8785437213 -2.35E-11
+    82 OT SD       0.15E+00    0.9     0.00000074       -25.8785437213 -2.35E-11
+    83 OT SD       0.15E+00    0.9     0.00000074       -25.8785437213 -2.35E-11
+    84 OT SD       0.15E+00    0.9     0.00000074       -25.8785437213 -2.36E-11
+    85 OT SD       0.15E+00    0.9     0.00000074       -25.8785437214 -2.36E-11
+    86 OT SD       0.15E+00    0.9     0.00000074       -25.8785437214 -2.36E-11
+    87 OT SD       0.15E+00    0.9     0.00000074       -25.8785437214 -2.37E-11
+    88 OT SD       0.15E+00    0.9     0.00000074       -25.8785437214 -2.37E-11
+    89 OT SD       0.15E+00    0.9     0.00000074       -25.8785437214 -2.37E-11
+    90 OT SD       0.15E+00    0.9     0.00000074       -25.8785437215 -2.37E-11
+    91 OT SD       0.15E+00    0.9     0.00000074       -25.8785437215 -2.38E-11
+    92 OT SD       0.15E+00    0.9     0.00000074       -25.8785437215 -2.38E-11
+    93 OT SD       0.15E+00    0.9     0.00000075       -25.8785437215 -2.38E-11
+    94 OT SD       0.15E+00    0.9     0.00000075       -25.8785437216 -2.38E-11
+    95 OT SD       0.15E+00    0.9     0.00000075       -25.8785437216 -2.39E-11
+    96 OT SD       0.15E+00    0.9     0.00000075       -25.8785437216 -2.39E-11
+    97 OT SD       0.15E+00    0.9     0.00000075       -25.8785437216 -2.39E-11
+    98 OT SD       0.15E+00    0.9     0.00000075       -25.8785437217 -2.39E-11
+    99 OT SD       0.15E+00    0.9     0.00000075       -25.8785437217 -2.40E-11
+   100 OT SD       0.15E+00    0.9     0.00000075       -25.8785437217 -2.40E-11
+   101 OT SD       0.15E+00    0.9     0.00000075       -25.8785437217 -2.40E-11
+   102 OT SD       0.15E+00    0.9     0.00000075       -25.8785437218 -2.41E-11
+   103 OT SD       0.15E+00    0.9     0.00000075       -25.8785437218 -2.41E-11
+   104 OT SD       0.15E+00    0.9     0.00000075       -25.8785437218 -2.41E-11
+   105 OT SD       0.15E+00    0.9     0.00000075       -25.8785437218 -2.41E-11
+   106 OT SD       0.15E+00    0.9     0.00000075       -25.8785437219 -2.42E-11
+   107 OT SD       0.15E+00    0.9     0.00000075       -25.8785437219 -2.42E-11
+   108 OT SD       0.15E+00    0.9     0.00000075       -25.8785437219 -2.42E-11
+   109 OT SD       0.15E+00    0.9     0.00000075       -25.8785437219 -2.42E-11
+   110 OT SD       0.15E+00    0.9     0.00000075       -25.8785437219 -2.43E-11
+   111 OT SD       0.15E+00    0.9     0.00000075       -25.8785437220 -2.43E-11
+   112 OT SD       0.15E+00    0.9     0.00000075       -25.8785437220 -2.43E-11
+   113 OT SD       0.15E+00    0.9     0.00000075       -25.8785437220 -2.44E-11
+   114 OT SD       0.15E+00    0.9     0.00000075       -25.8785437220 -2.44E-11
+   115 OT SD       0.15E+00    0.9     0.00000075       -25.8785437221 -2.44E-11
+   116 OT SD       0.15E+00    0.9     0.00000075       -25.8785437221 -2.44E-11
+   117 OT SD       0.15E+00    0.9     0.00000076       -25.8785437221 -2.45E-11
+   118 OT SD       0.15E+00    0.9     0.00000076       -25.8785437221 -2.45E-11
+   119 OT SD       0.15E+00    0.9     0.00000076       -25.8785437222 -2.45E-11
+   120 OT SD       0.15E+00    0.9     0.00000076       -25.8785437222 -2.45E-11
+   121 OT SD       0.15E+00    0.9     0.00000076       -25.8785437222 -2.46E-11
+   122 OT SD       0.15E+00    0.9     0.00000076       -25.8785437222 -2.46E-11
+   123 OT SD       0.15E+00    0.9     0.00000076       -25.8785437223 -2.46E-11
+   124 OT SD       0.15E+00    0.9     0.00000076       -25.8785437223 -2.46E-11
+ Singular DIIS matrix
+   125 OT SD       0.15E+00    0.9     0.00000076       -25.8785437223 -2.47E-11
+   126 OT SD       0.15E+00    0.9     0.00000076       -25.8785437223 -2.47E-11
+   127 OT SD       0.15E+00    0.9     0.00000076       -25.8785437224 -2.47E-11
+   128 OT SD       0.15E+00    0.9     0.00000076       -25.8785437224 -2.48E-11
+   129 OT SD       0.15E+00    0.9     0.00000076       -25.8785437224 -2.48E-11
+   130 OT SD       0.15E+00    0.9     0.00000076       -25.8785437224 -2.48E-11
+   131 OT SD       0.15E+00    0.9     0.00000076       -25.8785437225 -2.48E-11
+   132 OT SD       0.15E+00    0.9     0.00000076       -25.8785437225 -2.49E-11
+   133 OT SD       0.15E+00    0.9     0.00000076       -25.8785437225 -2.49E-11
+   134 OT SD       0.15E+00    0.9     0.00000076       -25.8785437225 -2.49E-11
+   135 OT SD       0.15E+00    0.9     0.00000076       -25.8785437226 -2.49E-11
+   136 OT SD       0.15E+00    0.9     0.00000076       -25.8785437226 -2.50E-11
+   137 OT SD       0.15E+00    0.9     0.00000076       -25.8785437226 -2.50E-11
+   138 OT SD       0.15E+00    0.9     0.00000076       -25.8785437226 -2.50E-11
+   139 OT SD       0.15E+00    0.9     0.00000076       -25.8785437227 -2.51E-11
+   140 OT SD       0.15E+00    0.9     0.00000077       -25.8785437227 -2.51E-11
+   141 OT SD       0.15E+00    0.9     0.00000077       -25.8785437227 -2.51E-11
+   142 OT SD       0.15E+00    0.9     0.00000077       -25.8785437227 -2.51E-11
+   143 OT SD       0.15E+00    0.9     0.00000077       -25.8785437228 -2.52E-11
+   144 OT SD       0.15E+00    0.9     0.00000077       -25.8785437228 -2.52E-11
+   145 OT SD       0.15E+00    0.9     0.00000077       -25.8785437228 -2.52E-11
+   146 OT SD       0.15E+00    0.9     0.00000077       -25.8785437228 -2.52E-11
+   147 OT SD       0.15E+00    0.9     0.00000077       -25.8785437229 -2.53E-11
+   148 OT SD       0.15E+00    0.9     0.00000077       -25.8785437229 -2.53E-11
+   149 OT SD       0.15E+00    0.9     0.00000077       -25.8785437229 -2.53E-11
+   150 OT SD       0.15E+00    0.9     0.00000077       -25.8785437229 -2.54E-11
+   151 OT SD       0.15E+00    0.9     0.00000077       -25.8785437230 -2.54E-11
+   152 OT SD       0.15E+00    0.9     0.00000077       -25.8785437230 -2.54E-11
+ Singular DIIS matrix
+   153 OT SD       0.15E+00    0.9     0.00000077       -25.8785437230 -2.55E-11
+   154 OT SD       0.15E+00    0.9     0.00000077       -25.8785437230 -2.55E-11
+   155 OT SD       0.15E+00    0.9     0.00000077       -25.8785437231 -2.55E-11
+   156 OT SD       0.15E+00    0.9     0.00000077       -25.8785437231 -2.55E-11
+   157 OT SD       0.15E+00    0.9     0.00000077       -25.8785437231 -2.56E-11
+   158 OT SD       0.15E+00    0.9     0.00000077       -25.8785437231 -2.56E-11
+   159 OT SD       0.15E+00    0.9     0.00000077       -25.8785437232 -2.56E-11
+   160 OT SD       0.15E+00    0.9     0.00000077       -25.8785437232 -2.57E-11
+   161 OT SD       0.15E+00    0.9     0.00000077       -25.8785437232 -2.57E-11
+   162 OT SD       0.15E+00    0.9     0.00000077       -25.8785437232 -2.57E-11
+   163 OT SD       0.15E+00    0.9     0.00000077       -25.8785437233 -2.57E-11
+   164 OT SD       0.15E+00    0.9     0.00000078       -25.8785437233 -2.58E-11
+   165 OT SD       0.15E+00    0.9     0.00000078       -25.8785437233 -2.58E-11
+   166 OT SD       0.15E+00    0.9     0.00000078       -25.8785437234 -2.58E-11
+   167 OT SD       0.15E+00    0.9     0.00000078       -25.8785437234 -2.58E-11
+   168 OT SD       0.15E+00    0.9     0.00000078       -25.8785437234 -2.59E-11
+   169 OT SD       0.15E+00    0.9     0.00000078       -25.8785437234 -2.59E-11
+   170 OT SD       0.15E+00    0.9     0.00000078       -25.8785437235 -2.59E-11
+   171 OT SD       0.15E+00    0.9     0.00000078       -25.8785437235 -2.60E-11
+   172 OT SD       0.15E+00    0.9     0.00000078       -25.8785437235 -2.60E-11
+   173 OT SD       0.15E+00    0.9     0.00000078       -25.8785437235 -2.60E-11
+   174 OT SD       0.15E+00    0.9     0.00000078       -25.8785437236 -2.61E-11
+   175 OT SD       0.15E+00    0.9     0.00000078       -25.8785437236 -2.61E-11
+   176 OT SD       0.15E+00    0.9     0.00000078       -25.8785437236 -2.61E-11
+   177 OT SD       0.15E+00    0.9     0.00000078       -25.8785437236 -2.62E-11
+   178 OT SD       0.15E+00    0.9     0.00000078       -25.8785437237 -2.62E-11
+   179 OT SD       0.15E+00    0.9     0.00000078       -25.8785437237 -2.62E-11
+   180 OT SD       0.15E+00    0.9     0.00000078       -25.8785437237 -2.62E-11
+   181 OT SD       0.15E+00    0.9     0.00000078       -25.8785437237 -2.63E-11
+   182 OT SD       0.15E+00    0.9     0.00000078       -25.8785437238 -2.63E-11
+   183 OT SD       0.15E+00    0.9     0.00000078       -25.8785437238 -2.63E-11
+   184 OT SD       0.15E+00    0.9     0.00000078       -25.8785437238 -2.64E-11
+   185 OT SD       0.15E+00    0.9     0.00000078       -25.8785437238 -2.64E-11
+   186 OT SD       0.15E+00    0.9     0.00000078       -25.8785437239 -2.64E-11
+   187 OT SD       0.15E+00    0.9     0.00000079       -25.8785437239 -2.64E-11
+   188 OT SD       0.15E+00    0.9     0.00000079       -25.8785437239 -2.65E-11
+   189 OT SD       0.15E+00    0.9     0.00000079       -25.8785437240 -2.65E-11
+   190 OT SD       0.15E+00    0.9     0.00000079       -25.8785437240 -2.65E-11
+   191 OT SD       0.15E+00    0.9     0.00000079       -25.8785437240 -2.65E-11
+   192 OT SD       0.15E+00    0.9     0.00000079       -25.8785437240 -2.66E-11
+   193 OT SD       0.15E+00    0.9     0.00000079       -25.8785437241 -2.66E-11
+ Singular DIIS matrix
+   194 OT SD       0.15E+00    0.9     0.00000079       -25.8785437241 -2.66E-11
+   195 OT SD       0.15E+00    0.9     0.00000079       -25.8785437241 -2.67E-11
+   196 OT SD       0.15E+00    0.9     0.00000079       -25.8785437241 -2.67E-11
+   197 OT SD       0.15E+00    0.9     0.00000079       -25.8785437242 -2.67E-11
+   198 OT SD       0.15E+00    0.9     0.00000079       -25.8785437242 -2.68E-11
+   199 OT SD       0.15E+00    0.9     0.00000079       -25.8785437242 -2.68E-11
+   200 OT SD       0.15E+00    0.9     0.00000079       -25.8785437242 -2.68E-11
+
+  Leaving inner SCF loop after reaching   200 steps.
+
+
+  Electronic density on regular grids:        -10.9999999996        0.0000000004
+  Core density on regular grids:               10.9999999997       -0.0000000003
+  Total charge density on r-space grids:        0.0000000001
+  Total charge density g-space grids:           0.0000000001
+
+  Overlap energy of the core charge distribution:               0.00000008824613
+  Self energy of the core charge distribution:                -66.37682591874427
+  Core Hamiltonian energy:                                     18.79713342890969
+  Hartree energy:                                              27.58170527198448
+  Exchange-correlation energy:                                 -5.88055659464363
+
+  Total energy:                                               -25.87854372424761
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]                                                                     *
+ *  \___/     SCF run NOT converged. To continue the calculation regardless,   *
+ *    |             please set the keyword IGNORE_CONVERGENCE_FAILURE.         *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                                           qs_scf.F:1046 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+            3 scf_env_do_scf
+            2 qs_energies
+            1 CP2K

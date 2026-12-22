@@ -1,0 +1,42 @@
+cpu-bind=MASK - compute_node, task  0  0 [2489527]: mask |--------|--------||--------|--------||--------|--------||--------|B-------||||--------|--------||--------|--------||--------|--------||--------|--------| set
+cpu-bind=MASK - compute_node, task  1  1 [2489530]: mask |--------|--------||--------|--------||--------|--------||--------|--------||||--------|--------||--------|--------||--------|--------||--------|B-------| set
+At line 729 of file /path/to/cp2k_master/src/qs_mo_io.F (unit = 1, file = 'first-RESTART.kp')
+Fortran runtime error: I/O past end of record on unformatted file
+
+Error termination. Backtrace:
+#0  0x149f40122bce in read_block_direct
+	at ../../../libgfortran/io/transfer.c:775
+#1  0x149f40122bce in unformatted_read
+	at ../../../libgfortran/io/transfer.c:1143
+#2  0x149f42c15dd3 in __qs_mo_io_MOD_read_mos_restart_low
+	at /path/to/cp2k_master/src/qs_mo_io.F:729
+#3  0x149f42c1a55f in __qs_mo_io_MOD_read_mo_set_from_restart
+	at /path/to/cp2k_master/src/qs_mo_io.F:574
+#4  0x149f4292fc0a in __qs_initial_guess_MOD_calculate_first_density_matrix
+	at /path/to/cp2k_master/src/qs_initial_guess.F:401
+#5  0x149f42e65374 in scf_env_initial_rho_setup
+	at /path/to/cp2k_master/src/qs_scf_initialization.F:1455
+#6  0x149f42e67568 in init_scf_run
+	at /path/to/cp2k_master/src/qs_scf_initialization.F:1299
+#7  0x149f42e6a92d in __qs_scf_initialization_MOD_qs_scf_env_initialize
+	at /path/to/cp2k_master/src/qs_scf_initialization.F:232
+#8  0x149f42e60454 in __qs_scf_MOD_scf
+	at /path/to/cp2k_master/src/qs_scf.F:328
+#9  0x149f42811549 in __qs_energy_MOD_qs_energies
+	at /path/to/cp2k_master/src/qs_energy.F:149
+#10  0x149f419bbc4e in __force_env_methods_MOD_force_env_calc_energy_force
+	at /path/to/cp2k_master/src/force_env_methods.F:288
+#11  0x149f44a98379 in cp2k_run
+	at /path/to/cp2k_master/src/start/cp2k_runs.F:346
+#12  0x149f44a99efb in __cp2k_runs_MOD_run_input
+	at /path/to/cp2k_master/src/start/cp2k_runs.F:969
+#13  0x404382 in cp2k
+	at /path/to/cp2k_master/src/start/cp2k.F:408
+#14  0x40230e in main
+	at /path/to/cp2k_master/src/start/cp2k.F:44
+srun: error: compute_node: task 0: Exited with exit code 2
+srun: Terminating StepId=35764443.129
+[2026-12-22T15:10:44.577] error: *** STEP 35764443.129 ON compute_node CANCELLED AT 2026-12-22T15:10:44 DUE TO TASK FAILURE ***
+srun: error: compute_node: task 1: Terminated
+srun: Force Terminated StepId=35764443.129
+exit code 143

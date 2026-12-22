@@ -1,0 +1,405 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 15:44:02.274
+ ***** ** ***  *** **   PROGRAM STARTED ON                              login_node
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1677334
+  **** **  *******  **  PROGRAM STARTED IN /path/to
+                                           /39_gw_p44/0102_common_runs_speed/res
+                                           tart_matrix/cases_restart_matrix/Al4_
+                                           _fermi_dirac_3000K__BROYDEN_MIXING__a
+                                           dded_mos_20/pull_request_final
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                    28f6aee48
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu elpa parallel scalapack mpi_f
+ CP2K|            08 libxs libxsmm spglib openblas libdftd4 s_dftd3 mctc-lib tbl
+ CP2K|            lite libvori libbqb greenx libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 15:09:02
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_pr_6535/build
+ CP2K| Program executable     /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/restart_matrix/pull_request_f
+ CP2K|                        inal/bin/cp2k.psmp
+ CP2K| Data directory path    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/data
+ CP2K| Input file name                                            diag_pulay.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                 diag_pulay
+ GLOBAL| Run type                                                         ENERGY
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                            ELPA
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Minimum matrix order for ELPA usage                                  64
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+ GLOBAL| CPUID                                                              1002
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            527465920     527465920     527465920     527465920
+ MEMORY| MemFree             247826552     247826552     247827056     247826804
+ MEMORY| Buffers                382724        382724        382724        382724
+ MEMORY| Cached               21621236      21621236      21621236      21621236
+ MEMORY| Slab                197980480     197980480     197980480     197980480
+ MEMORY| SReclaimable        121325884     121325884     121325884     121325884
+ MEMORY| MemLikelyFree       385535684     385535684     385536188     385535936
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   1
+                             - Atoms:                                          4
+                             - Shell sets:                                     4
+                             - Shells:                                        20
+                             - Primitive Cartesian functions:                 16
+                             - Cartesian basis functions:                     56
+                             - Spherical basis functions:                     52
+
+  Maximum angular momentum of- Orbital basis functions:                        2
+                             - Local part of the GTH pseudopotential:          0
+                             - Non-local part of the GTH pseudopotential:      2
+
+
+ SCF PARAMETERS         Density guess:                                   RESTART
+                        --------------------------------------------------------
+                        max_scf:                                             200
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-08
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        --------------------------------------------------------
+                        Mixing method:                              PULAY_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ *** WARNING in qs_mo_io.F:850 :: The number of MOs on the restart unit is ***
+ *** greater than the number of the allocated MOs. The read MO set will be ***
+ *** truncated!                                                            ***
+
+
+ *** WARNING in qs_mo_io.F:870 :: The number of occupied MOs on the      ***
+ *** restart unit is larger than the allocated MOs. The read MO set will ***
+ *** be truncated and the occupation numbers recalculated!               ***
+
+
+ Number of electrons:                                                         12
+ Number of occupied orbitals:                                                  6
+ Number of molecular orbitals:                                                 6
+
+ Number of orbital functions:                                                 52
+ Number of independent orbital functions:                                     52
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.20E+00    0.1     1.46623649        -8.0118377672 -8.01E+00
+     2 Pulay/Diag. 0.20E+00    0.2     0.10532117        -8.0183330051 -6.50E-03
+     3 Pulay/Diag. 0.20E+00    0.2     1.52850265        -8.0163875145  1.95E-03
+     4 Pulay/Diag. 0.20E+00    0.2     1.49131033        -8.0234416392 -7.05E-03
+     5 Pulay/Diag. 0.20E+00    0.2     0.00287697        -8.0243800393 -9.38E-04
+     6 Pulay/Diag. 0.20E+00    0.2     1.52985127        -8.0273940164 -3.01E-03
+     7 Pulay/Diag. 0.20E+00    0.2     0.09076890        -8.0280273167 -6.33E-04
+     8 Pulay/Diag. 0.20E+00    0.2     1.54605498        -8.0277877257  2.40E-04
+     9 Pulay/Diag. 0.20E+00    0.2     1.53615530        -8.0249000869  2.89E-03
+    10 Pulay/Diag. 0.20E+00    0.2     0.02253213        -8.0261569578 -1.26E-03
+    11 Pulay/Diag. 0.20E+00    0.2     1.53481830        -8.0281382738 -1.98E-03
+    12 Pulay/Diag. 0.20E+00    0.2     1.55166404        -8.0221610915  5.98E-03
+    13 Pulay/Diag. 0.20E+00    0.2     0.07287731        -8.0255054351 -3.34E-03
+    14 Pulay/Diag. 0.20E+00    0.2     1.57806786        -8.0204609224  5.04E-03
+    15 Pulay/Diag. 0.20E+00    0.2     0.02828467        -8.0205460708 -8.51E-05
+    16 Pulay/Diag. 0.20E+00    0.2     0.35045391        -7.9774779611  4.31E-02
+    17 Pulay/Diag. 0.20E+00    0.2     0.00837501        -7.9657064603  1.18E-02
+    18 Pulay/Diag. 0.20E+00    0.2     0.07751477        -7.9544734222  1.12E-02
+    19 Pulay/Diag. 0.20E+00    0.2     0.07058346        -7.9387603264  1.57E-02
+    20 Pulay/Diag. 0.20E+00    0.2     0.00220904        -7.9374744494  1.29E-03
+    21 Pulay/Diag. 0.20E+00    0.2     0.35586820        -7.8768457626  6.06E-02
+    22 Pulay/Diag. 0.20E+00    0.2     1.40249675        -8.0142931239 -1.37E-01
+    23 Pulay/Diag. 0.20E+00    0.2     0.17707075        -8.0181966819 -3.90E-03
+    24 Pulay/Diag. 0.20E+00    0.2     0.16495825        -8.0193817734 -1.19E-03
+    25 Pulay/Diag. 0.20E+00    0.2     1.38301640        -8.0152843994  4.10E-03
+    26 Pulay/Diag. 0.20E+00    0.2     0.07932007        -8.0129770650  2.31E-03
+    27 Pulay/Diag. 0.20E+00    0.2     1.53097432        -8.0129859618 -8.90E-06
+    28 Pulay/Diag. 0.20E+00    0.2     0.34188747        -8.0141119005 -1.13E-03
+    29 Pulay/Diag. 0.20E+00    0.2     1.44713208        -7.9998162857  1.43E-02
+    30 Pulay/Diag. 0.20E+00    0.2     0.15717999        -8.0168789934 -1.71E-02
+    31 Pulay/Diag. 0.20E+00    0.2     0.17944646        -8.0262605383 -9.38E-03
+    32 Pulay/Diag. 0.20E+00    0.2     1.11569645        -8.0260461933  2.14E-04
+    33 Pulay/Diag. 0.20E+00    0.2     0.03145086        -8.0287654448 -2.72E-03
+    34 Pulay/Diag. 0.20E+00    0.2     0.53658204        -8.0293231712 -5.58E-04
+    35 Pulay/Diag. 0.20E+00    0.2     1.17861470        -8.0278185782  1.50E-03
+    36 Pulay/Diag. 0.20E+00    0.2     0.01149166        -8.0274220083  3.97E-04
+    37 Pulay/Diag. 0.20E+00    0.2     1.56511592        -8.0211660336  6.26E-03
+    38 Pulay/Diag. 0.20E+00    0.2     0.07044653        -8.0240678973 -2.90E-03
+    39 Pulay/Diag. 0.20E+00    0.2     0.03689755        -8.0262531915 -2.19E-03
+    40 Pulay/Diag. 0.20E+00    0.2     0.08778443        -8.0283903566 -2.14E-03
+    41 Pulay/Diag. 0.20E+00    0.2     1.44579581        -8.0280698703  3.20E-04
+    42 Pulay/Diag. 0.20E+00    0.2     1.47556851        -8.0243829819  3.69E-03
+    43 Pulay/Diag. 0.20E+00    0.2     0.03116529        -8.0252257534 -8.43E-04
+    44 Pulay/Diag. 0.20E+00    0.2     1.45726457        -8.0267498520 -1.52E-03
+    45 Pulay/Diag. 0.20E+00    0.2     1.03263061        -8.0251590983  1.59E-03
+    46 Pulay/Diag. 0.20E+00    0.2     1.17078240        -8.0173747250  7.78E-03
+    47 Pulay/Diag. 0.20E+00    0.2     0.01825251        -8.0165264965  8.48E-04
+    48 Pulay/Diag. 0.20E+00    0.2     0.02178693        -8.0158056969  7.21E-04
+    49 Pulay/Diag. 0.20E+00    0.2     0.17544878        -8.0197119919 -3.91E-03
+    50 Pulay/Diag. 0.20E+00    0.2     1.33397305        -8.0209221361 -1.21E-03
+    51 Pulay/Diag. 0.20E+00    0.2     0.38412852        -8.0257217017 -4.80E-03
+    52 Pulay/Diag. 0.20E+00    0.2     0.05217888        -8.0272880245 -1.57E-03
+    53 Pulay/Diag. 0.20E+00    0.2     1.36317727        -8.0256789827  1.61E-03
+    54 Pulay/Diag. 0.20E+00    0.2     1.53352947        -8.0285292049 -2.85E-03
+    55 Pulay/Diag. 0.20E+00    0.2     0.01100589        -8.0282137245  3.15E-04
+    56 Pulay/Diag. 0.20E+00    0.2     0.11251999        -8.0280009054  2.13E-04
+    57 Pulay/Diag. 0.20E+00    0.2     0.15764611        -8.0281520069 -1.51E-04
+    58 Pulay/Diag. 0.20E+00    0.2     1.43707124        -8.0251993258  2.95E-03
+    59 Pulay/Diag. 0.20E+00    0.2     1.39273759        -8.0276532398 -2.45E-03
+    60 Pulay/Diag. 0.20E+00    0.2     1.29906910        -8.0281084810 -4.55E-04
+    61 Pulay/Diag. 0.20E+00    0.2     0.06454084        -8.0280417031  6.68E-05
+    62 Pulay/Diag. 0.20E+00    0.2     1.54980957        -8.0244012718  3.64E-03
+    63 Pulay/Diag. 0.20E+00    0.2     1.52047059        -8.0274308980 -3.03E-03
+    64 Pulay/Diag. 0.20E+00    0.2     1.42642214        -8.0280061099 -5.75E-04
+    65 Pulay/Diag. 0.20E+00    0.2     1.42901209        -8.0284072170 -4.01E-04
+    66 Pulay/Diag. 0.20E+00    0.2     0.01349835        -8.0282922084  1.15E-04
+    67 Pulay/Diag. 0.20E+00    0.2     0.00864636        -8.0282823034  9.90E-06
+    68 Pulay/Diag. 0.20E+00    0.2     0.03471004        -8.0282964819 -1.42E-05
+    69 Pulay/Diag. 0.20E+00    0.2     0.22665582        -8.0266684783  1.63E-03
+    70 Pulay/Diag. 0.20E+00    0.2     0.83602459        -8.0269579985 -2.90E-04
+    71 Pulay/Diag. 0.20E+00    0.2     1.15536750        -8.0282539536 -1.30E-03
+    72 Pulay/Diag. 0.20E+00    0.2     0.04564234        -8.0283799805 -1.26E-04
+    73 Pulay/Diag. 0.20E+00    0.2     1.35048558        -8.0148641187  1.35E-02
+    74 Pulay/Diag. 0.20E+00    0.2     0.36708525        -8.0193755444 -4.51E-03
+    75 Pulay/Diag. 0.20E+00    0.2     0.77464055        -8.0288746594 -9.50E-03
+    76 Pulay/Diag. 0.20E+00    0.2     0.49324487        -8.0303542036 -1.48E-03
+    77 Pulay/Diag. 0.20E+00    0.2     0.12190041        -8.0267974399  3.56E-03
+    78 Pulay/Diag. 0.20E+00    0.2     0.30544184        -8.0286179296 -1.82E-03
+    79 Pulay/Diag. 0.20E+00    0.2     0.30592398        -8.0192806327  9.34E-03
+    80 Pulay/Diag. 0.20E+00    0.2     0.19894112        -8.0254252015 -6.14E-03
+    81 Pulay/Diag. 0.20E+00    0.2     1.48494359        -8.0215969699  3.83E-03
+    82 Pulay/Diag. 0.20E+00    0.2     1.53336113        -7.9892018305  3.24E-02
+    83 Pulay/Diag. 0.20E+00    0.2     1.64205555        -7.9954635496 -6.26E-03
+    84 Pulay/Diag. 0.20E+00    0.2     1.13621062        -8.0179622446 -2.25E-02
+    85 Pulay/Diag. 0.20E+00    0.2     0.94579247        -8.0251802836 -7.22E-03
+    86 Pulay/Diag. 0.20E+00    0.2     0.25459701        -8.0228270626  2.35E-03
+    87 Pulay/Diag. 0.20E+00    0.2     0.62621005        -8.0244254198 -1.60E-03
+    88 Pulay/Diag. 0.20E+00    0.2     0.12135936        -8.0235216993  9.04E-04
+    89 Pulay/Diag. 0.20E+00    0.2     1.09704736        -8.0269518514 -3.43E-03
+    90 Pulay/Diag. 0.20E+00    0.2     1.48090776        -8.0256711373  1.28E-03
+    91 Pulay/Diag. 0.20E+00    0.2     1.41391764        -8.0284241946 -2.75E-03
+    92 Pulay/Diag. 0.20E+00    0.2     0.33317588        -8.0285546457 -1.30E-04
+    93 Pulay/Diag. 0.20E+00    0.2     0.53609049        -8.0285735594 -1.89E-05
+    94 Pulay/Diag. 0.20E+00    0.2     0.11069326        -8.0283045802  2.69E-04
+    95 Pulay/Diag. 0.20E+00    0.2     0.07004835        -8.0282909936  1.36E-05
+    96 Pulay/Diag. 0.20E+00    0.2     1.21365051        -8.0285584737 -2.67E-04
+    97 Pulay/Diag. 0.20E+00    0.2     0.41261634        -8.0281572286  4.01E-04
+    98 Pulay/Diag. 0.20E+00    0.2     0.06611646        -8.0282356465 -7.84E-05
+    99 Pulay/Diag. 0.20E+00    0.2     0.62309906        -8.0274096019  8.26E-04
+   100 Pulay/Diag. 0.20E+00    0.2     0.21086584        -8.0273906074  1.90E-05
+   101 Pulay/Diag. 0.20E+00    0.2     0.50884208        -8.0281191428 -7.29E-04
+   102 Pulay/Diag. 0.20E+00    0.2     1.46948796        -8.0286525505 -5.33E-04
+   103 Pulay/Diag. 0.20E+00    0.2     1.48800058        -8.0280133164  6.39E-04
+   104 Pulay/Diag. 0.20E+00    0.2     1.46324933        -8.0272310647  7.82E-04
+   105 Pulay/Diag. 0.20E+00    0.2     0.12073103        -8.0282391535 -1.01E-03
+   106 Pulay/Diag. 0.20E+00    0.2     0.20430757        -8.0286816777 -4.43E-04
+   107 Pulay/Diag. 0.20E+00    0.2     0.24535607        -8.0285136876  1.68E-04
+   108 Pulay/Diag. 0.20E+00    0.2     0.29634544        -8.0285534372 -3.97E-05
+   109 Pulay/Diag. 0.20E+00    0.2     1.19373059        -8.0285120926  4.13E-05
+   110 Pulay/Diag. 0.20E+00    0.2     1.19519880        -8.0284650973  4.70E-05
+   111 Pulay/Diag. 0.20E+00    0.2     1.50023729        -8.0279180842  5.47E-04
+   112 Pulay/Diag. 0.20E+00    0.2     0.12642938        -8.0281239987 -2.06E-04
+   113 Pulay/Diag. 0.20E+00    0.2     0.33440945        -8.0282744848 -1.50E-04
+   114 Pulay/Diag. 0.20E+00    0.2     0.09782412        -8.0279508000  3.24E-04
+   115 Pulay/Diag. 0.20E+00    0.2     1.39455754        -8.0267820153  1.17E-03
+   116 Pulay/Diag. 0.20E+00    0.2     1.45244414        -8.0286535791 -1.87E-03
+   117 Pulay/Diag. 0.20E+00    0.2     0.43436776        -8.0285337719  1.20E-04
+   118 Pulay/Diag. 0.20E+00    0.2     0.59637064        -8.0278187537  7.15E-04
+   119 Pulay/Diag. 0.20E+00    0.2     0.94293348        -8.0250840671  2.73E-03
+   120 Pulay/Diag. 0.20E+00    0.2     0.07721765        -8.0259198564 -8.36E-04
+   121 Pulay/Diag. 0.20E+00    0.2     1.31782325        -8.0267277657 -8.08E-04
+   122 Pulay/Diag. 0.20E+00    0.2     0.43635515        -8.0280325089 -1.30E-03
+   123 Pulay/Diag. 0.20E+00    0.2     0.12174148        -8.0283293079 -2.97E-04
+   124 Pulay/Diag. 0.20E+00    0.2     1.53071576        -8.0037408486  2.46E-02
+   125 Pulay/Diag. 0.20E+00    0.2     0.20796481        -7.9805238572  2.32E-02
+   126 Pulay/Diag. 0.20E+00    0.2     0.23335880        -8.0180059503 -3.75E-02
+   127 Pulay/Diag. 0.20E+00    0.2     0.65650361        -8.0274012244 -9.40E-03
+   128 Pulay/Diag. 0.20E+00    0.2     0.89247941        -8.0285196578 -1.12E-03
+   129 Pulay/Diag. 0.20E+00    0.2     1.35031818        -8.0274004571  1.12E-03
+   130 Pulay/Diag. 0.20E+00    0.2     0.02662646        -8.0275062860 -1.06E-04
+   131 Pulay/Diag. 0.20E+00    0.2     1.36322445        -8.0263014711  1.20E-03
+   132 Pulay/Diag. 0.20E+00    0.2     1.40984054        -8.0256921859  6.09E-04
+   133 Pulay/Diag. 0.20E+00    0.2     1.35252893        -8.0261393803 -4.47E-04
+   134 Pulay/Diag. 0.20E+00    0.2     1.42640097        -8.0274471913 -1.31E-03
+   135 Pulay/Diag. 0.20E+00    0.2     1.31818493        -8.0277235169 -2.76E-04
+   136 Pulay/Diag. 0.20E+00    0.2     1.39504426        -8.0272034205  5.20E-04
+   137 Pulay/Diag. 0.20E+00    0.2     1.25637627        -8.0281039625 -9.01E-04
+   138 Pulay/Diag. 0.20E+00    0.2     1.37815611        -8.0282846663 -1.81E-04
+   139 Pulay/Diag. 0.20E+00    0.2     0.86585255        -8.0283251328 -4.05E-05
+   140 Pulay/Diag. 0.20E+00    0.2     1.27589057        -8.0286188989 -2.94E-04
+   141 Pulay/Diag. 0.20E+00    0.2     0.86786084        -8.0285174552  1.01E-04
+   142 Pulay/Diag. 0.20E+00    0.2     0.26260145        -8.0285265090 -9.05E-06
+   143 Pulay/Diag. 0.20E+00    0.2     0.10766702        -8.0284875647  3.89E-05
+   144 Pulay/Diag. 0.20E+00    0.2     0.66376128        -8.0285288100 -4.12E-05
+   145 Pulay/Diag. 0.20E+00    0.2     0.53879017        -8.0284862669  4.25E-05
+   146 Pulay/Diag. 0.20E+00    0.2     1.31010915        -8.0278359961  6.50E-04
+   147 Pulay/Diag. 0.20E+00    0.2     1.24746957        -8.0286176551 -7.82E-04
+   148 Pulay/Diag. 0.20E+00    0.2     0.63679439        -8.0283308089  2.87E-04
+   149 Pulay/Diag. 0.20E+00    0.2     0.29957350        -8.0285451111 -2.14E-04
+   150 Pulay/Diag. 0.20E+00    0.2     0.32570686        -8.0283264144  2.19E-04
+   151 Pulay/Diag. 0.20E+00    0.2     0.61703158        -8.0283380316 -1.16E-05
+   152 Pulay/Diag. 0.20E+00    0.2     0.17762962        -8.0283633927 -2.54E-05
+   153 Pulay/Diag. 0.20E+00    0.2     1.23679339        -8.0262835972  2.08E-03
+   154 Pulay/Diag. 0.20E+00    0.2     1.19716534        -8.0287249035 -2.44E-03
+   155 Pulay/Diag. 0.20E+00    0.2     1.43454360        -8.0277630953  9.62E-04
+   156 Pulay/Diag. 0.20E+00    0.2     0.00410678        -8.0276958560  6.72E-05
+   157 Pulay/Diag. 0.20E+00    0.2     0.09287096        -8.0240575113  3.64E-03
+   158 Pulay/Diag. 0.20E+00    0.2     0.99799876        -8.0289321503 -4.87E-03
+   159 Pulay/Diag. 0.20E+00    0.2     0.91054751        -8.0278843915  1.05E-03
+   160 Pulay/Diag. 0.20E+00    0.2     1.48695014        -8.0278388568  4.55E-05
+   161 Pulay/Diag. 0.20E+00    0.2     1.02385097        -8.0285688592 -7.30E-04
+   162 Pulay/Diag. 0.20E+00    0.2     0.37968120        -8.0283372580  2.32E-04
+   163 Pulay/Diag. 0.20E+00    0.2     0.29299428        -8.0280070819  3.30E-04
+   164 Pulay/Diag. 0.20E+00    0.2     0.13647224        -8.0280403227 -3.32E-05
+   165 Pulay/Diag. 0.20E+00    0.2     0.72404183        -8.0275761390  4.64E-04
+   166 Pulay/Diag. 0.20E+00    0.2     0.03861691        -8.0256141720  1.96E-03
+   167 Pulay/Diag. 0.20E+00    0.2     0.15497876        -8.0136765372  1.19E-02
+   168 Pulay/Diag. 0.20E+00    0.2     0.10595967        -8.0105515221  3.13E-03
+   169 Pulay/Diag. 0.20E+00    0.2     0.07834867        -8.0214104267 -1.09E-02
+   170 Pulay/Diag. 0.20E+00    0.2     1.60682315        -8.0159022183  5.51E-03
+   171 Pulay/Diag. 0.20E+00    0.2     0.35620540        -8.0250894139 -9.19E-03
+   172 Pulay/Diag. 0.20E+00    0.2     0.22593624        -8.0131077642  1.20E-02
+   173 Pulay/Diag. 0.20E+00    0.2     0.22458636        -8.0156219011 -2.51E-03
+   174 Pulay/Diag. 0.20E+00    0.2     0.51146953        -8.0188280827 -3.21E-03
+   175 Pulay/Diag. 0.20E+00    0.2     0.69719835        -8.0279624661 -9.13E-03
+   176 Pulay/Diag. 0.20E+00    0.2     0.19893101        -8.0307523620 -2.79E-03
+   177 Pulay/Diag. 0.20E+00    0.2     0.34151027        -8.0294824699  1.27E-03
+   178 Pulay/Diag. 0.20E+00    0.2     1.54967645        -8.0208141302  8.67E-03
+   179 Pulay/Diag. 0.20E+00    0.2     1.50174578        -8.0263665664 -5.55E-03
+   180 Pulay/Diag. 0.20E+00    0.2     1.47780232        -8.0247885002  1.58E-03
+   181 Pulay/Diag. 0.20E+00    0.2     1.51519266        -8.0279483121 -3.16E-03
+   182 Pulay/Diag. 0.20E+00    0.2     0.01568891        -8.0274694451  4.79E-04
+   183 Pulay/Diag. 0.20E+00    0.2     0.05477030        -8.0283079346 -8.38E-04
+   184 Pulay/Diag. 0.20E+00    0.2     0.04827555        -8.0281681081  1.40E-04
+   185 Pulay/Diag. 0.20E+00    0.2     0.04603277        -8.0282617510 -9.36E-05
+   186 Pulay/Diag. 0.20E+00    0.2     1.23203475        -8.0090633130  1.92E-02
+   187 Pulay/Diag. 0.20E+00    0.2     0.49634161        -8.0232438279 -1.42E-02
+   188 Pulay/Diag. 0.20E+00    0.2     0.39388289        -8.0273396026 -4.10E-03
+   189 Pulay/Diag. 0.20E+00    0.2     0.06075777        -8.0256115311  1.73E-03
+   190 Pulay/Diag. 0.20E+00    0.2     0.73516252        -8.0280656462 -2.45E-03
+   191 Pulay/Diag. 0.20E+00    0.2     1.20499501        -8.0278228322  2.43E-04
+   192 Pulay/Diag. 0.20E+00    0.2     0.22897136        -8.0277195749  1.03E-04
+   193 Pulay/Diag. 0.20E+00    0.2     0.13259512        -8.0283421795 -6.23E-04
+   194 Pulay/Diag. 0.20E+00    0.2     0.82225801        -8.0221274278  6.21E-03
+   195 Pulay/Diag. 0.20E+00    0.2     0.15665611        -8.0268912173 -4.76E-03
+   196 Pulay/Diag. 0.20E+00    0.2     0.16257997        -8.0283052125 -1.41E-03
+   197 Pulay/Diag. 0.20E+00    0.2     1.48057988        -8.0279658166  3.39E-04
+   198 Pulay/Diag. 0.20E+00    0.2     0.59574558        -8.0285423716 -5.77E-04
+   199 Pulay/Diag. 0.20E+00    0.2     0.47288448        -8.0284961979  4.62E-05
+   200 Pulay/Diag. 0.20E+00    0.2     0.46159641        -8.0270190325  1.48E-03
+
+  Leaving inner SCF loop after reaching   200 steps.
+
+
+  Electronic density on regular grids:        -12.0000000000        0.0000000000
+  Core density on regular grids:               11.9999999969       -0.0000000031
+  Total charge density on r-space grids:       -0.0000000031
+  Total charge density g-space grids:          -0.0000000031
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:                -22.56758334191025
+  Core Hamiltonian energy:                                      5.03763359537755
+  Hartree energy:                                              12.71665067328546
+  Exchange-correlation energy:                                 -3.21371995922481
+
+  Total energy:                                                -8.02701903247206
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]                                                                     *
+ *  \___/     SCF run NOT converged. To continue the calculation regardless,   *
+ *    |             please set the keyword IGNORE_CONVERGENCE_FAILURE.         *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                                           qs_scf.F:1046 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+            3 scf_env_do_scf
+            2 qs_energies
+            1 CP2K

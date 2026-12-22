@@ -1,0 +1,890 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 15:06:45.747
+ ***** ** ***  *** **   PROGRAM STARTED ON                              compute_node
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2482955
+  **** **  *******  **  PROGRAM STARTED IN /path/to
+                                           /39_gw_p44/0102_common_runs_speed/res
+                                           tart_matrix/cases_restart_matrix/Si8_
+                                           _methfessel_paxton_0.005__MULTISECANT
+                                           _MIXING__added_mos_20
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   b7eaf01ad5
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu elpa parallel scalapack mpi_f
+ CP2K|            08 libxs libxsmm spglib openblas libdftd4 s_dftd3 mctc-lib tbl
+ CP2K|            lite libvori libbqb greenx libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 00:03:50
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/build
+ CP2K| Program executable     /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master_install/bin/cp2k.
+ CP2K|                        psmp
+ CP2K| Data directory path    /path/to/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/data
+ CP2K| Input file name                                                 first.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                      first
+ GLOBAL| Run type                                                         ENERGY
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                            ELPA
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Minimum matrix order for ELPA usage                                  64
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+ GLOBAL| CPUID                                                              1002
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            263881356     263881356     263881356     263881356
+ MEMORY| MemFree             171646068     171643820     171646068     171644944
+ MEMORY| Buffers                  2116          2116          2116          2116
+ MEMORY| Cached                8184468       8184468       8184468       8184468
+ MEMORY| Slab                  1628012       1628012       1628012       1628012
+ MEMORY| SReclaimable           396512        396512        396512        396512
+ MEMORY| MemLikelyFree       174804144     174801896     174804144     174803020
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   1
+                             - Atoms:                                          8
+                             - Shell sets:                                     8
+                             - Shells:                                        40
+                             - Primitive Cartesian functions:                 32
+                             - Cartesian basis functions:                    112
+                             - Spherical basis functions:                    104
+
+  Maximum angular momentum of- Orbital basis functions:                        2
+                             - Local part of the GTH pseudopotential:          0
+                             - Non-local part of the GTH pseudopotential:      2
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             200
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-07
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        added MOs                                        20    0
+                        --------------------------------------------------------
+                        Mixing method:                        MULTISECANT_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        Smear method:                          METHFESSEL_PAXTON
+                        Smearing width (sigma) [a.u.]:                  5.00E-03
+                        Accuracy threshold:                             1.00E-10
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                         32
+ Number of occupied orbitals:                                                 16
+ Number of molecular orbitals:                                                36
+
+ Number of orbital functions:                                                104
+ Number of independent orbital functions:                                    104
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.20E+00    0.2     1.24703952       -31.7492853101 -3.17E+01
+     2 MSec./Diag. 0.20E+00    0.4     0.00802917       -31.1706208284  5.79E-01
+     3 MSec./Diag. 0.20E+00    0.4     0.07643168       -31.4092211731 -2.39E-01
+     4 MSec./Diag. 0.20E+00    0.4     0.03596996       -31.6704242801 -2.61E-01
+     5 MSec./Diag. 0.20E+00    0.5     0.00152134       -31.4721025302  1.98E-01
+     6 MSec./Diag. 0.20E+00    0.5     0.00156162       -31.3898107128  8.23E-02
+     7 MSec./Diag. 0.20E+00    0.5     0.04476443       -29.9468793265  1.44E+00
+     8 MSec./Diag. 0.20E+00    0.6     0.01252638       -29.9763689854 -2.95E-02
+     9 MSec./Diag. 0.20E+00    0.8     0.02926369       -31.0655672989 -1.09E+00
+    10 MSec./Diag. 0.20E+00    0.8     0.02753018       -30.3032071151  7.62E-01
+    11 MSec./Diag. 0.20E+00    0.8     0.00264832       -30.1847019186  1.19E-01
+    12 MSec./Diag. 0.20E+00    0.7     0.00005089       -30.1968323984 -1.21E-02
+    13 MSec./Diag. 0.20E+00    0.8     0.00017289       -30.1894814495  7.35E-03
+    14 MSec./Diag. 0.20E+00    0.7     0.00092991       -30.1567512888  3.27E-02
+    15 MSec./Diag. 0.20E+00    0.8     0.00064256       -30.1328591144  2.39E-02
+    16 MSec./Diag. 0.20E+00    0.7     0.00094268       -30.0979584657  3.49E-02
+    17 MSec./Diag. 0.20E+00    0.8     0.00077791       -30.0730720831  2.49E-02
+    18 MSec./Diag. 0.20E+00    0.8     0.00188760       -30.0118153092  6.13E-02
+    19 MSec./Diag. 0.20E+00    0.8     0.00024762       -29.9719759281  3.98E-02
+    20 MSec./Diag. 0.20E+00    0.7     0.00052417       -29.9771458785 -5.17E-03
+    21 MSec./Diag. 0.20E+00    0.8     0.00083400       -29.9289335238  4.82E-02
+    22 MSec./Diag. 0.20E+00    0.8     0.00121540       -29.9835369252 -5.46E-02
+    23 MSec./Diag. 0.20E+00    0.8     0.00505384       -29.8380397923  1.45E-01
+    24 MSec./Diag. 0.20E+00    0.7     0.03491899       -29.1255480378  7.12E-01
+    25 MSec./Diag. 0.20E+00    0.8     0.07033073       -30.1646282063 -1.04E+00
+    26 MSec./Diag. 0.20E+00    0.8     0.06240691       -28.5343187401  1.63E+00
+    27 MSec./Diag. 0.20E+00    0.7     0.08332475       -24.6825005874  3.85E+00
+    28 MSec./Diag. 0.20E+00    0.6     0.79833804         9.7603117192  3.44E+01
+    29 MSec./Diag. 0.20E+00    0.8     0.20001396        -2.2258970655 -1.20E+01
+    30 MSec./Diag. 0.20E+00    0.8     0.74796795       -51.5457008174 -4.93E+01
+    31 MSec./Diag. 0.20E+00    0.7     2.56598916       610.8442525736  6.62E+02
+    32 MSec./Diag. 0.20E+00    0.8     3.05934333      1285.1648184064  6.74E+02
+    33 MSec./Diag. 0.20E+00    0.8     9.70717618    222481.9482346652  2.21E+05
+    34 MSec./Diag. 0.20E+00    0.8     6.80354696    108871.3338566258 -1.14E+05
+    35 MSec./Diag. 0.20E+00    0.6     5.94992179     35985.9172963183 -7.29E+04
+    36 MSec./Diag. 0.20E+00    0.7     4.67191650     29682.8170637256 -6.30E+03
+    37 MSec./Diag. 0.20E+00    0.7     4.31460158     39721.4969372362  1.00E+04
+    38 MSec./Diag. 0.20E+00    0.8     2.20312284 259407656.1589824259  2.59E+08
+    39 MSec./Diag. 0.20E+00    0.8     1.25980363 166560547.1373819113 -9.28E+07
+    40 MSec./Diag. 0.20E+00    0.8    12.03592142  66769372.4457872361 -9.98E+07
+    41 MSec./Diag. 0.20E+00    0.7     8.67964688 170544308.4274015725  1.04E+08
+    42 MSec./Diag. 0.20E+00    0.7     0.49304582 ********************  1.53E+09
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+    43 MSec./Diag. 0.20E+00    0.8     5.45695778 ********************  4.08E+10
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+    44 MSec./Diag. 0.20E+00    0.7     0.05389049 ********************  1.85E+10
+    45 MSec./Diag. 0.20E+00    0.5     2.23626843 ********************  1.05E+10
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+    46 MSec./Diag. 0.20E+00    0.6     2.23607803 ******************** -4.62E+10
+    47 MSec./Diag. 0.20E+00    0.6     5.44209221 ******************** -2.31E+10
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+    48 MSec./Diag. 0.20E+00    0.5     5.41252084 ********************  2.56E+10
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+    49 MSec./Diag. 0.20E+00    0.6     0.42286658 ******************** -2.51E+10
+    50 MSec./Diag. 0.20E+00    0.5     5.38596345 ********************  4.01E+10
+    51 MSec./Diag. 0.20E+00    0.6     6.04187375 ******************** -2.32E+10
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+    52 MSec./Diag. 0.20E+00    0.6     6.09700182 ********************  3.08E+10
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+    53 MSec./Diag. 0.20E+00    0.7     5.43372535 ********************  3.32E+11
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+    54 MSec./Diag. 0.20E+00    0.5     0.43454351 ******************** -2.03E+11
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+    55 MSec./Diag. 0.20E+00    0.6     0.70311988 ********************  1.63E+11
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+    56 MSec./Diag. 0.20E+00    0.7     1.38569711 ********************  1.23E+13
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+    57 MSec./Diag. 0.20E+00    0.5     0.73274056 ********************  1.27E+15
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+    58 MSec./Diag. 0.20E+00    0.6     3.08152143 ********************  3.21E+14
+    59 MSec./Diag. 0.20E+00    0.5     1.69654812 ******************** -3.62E+14
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+    60 MSec./Diag. 0.20E+00    0.6     5.90504789 ******************** -7.17E+14
+    61 MSec./Diag. 0.20E+00    0.6     5.83956143 ********************  6.97E+14
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+    62 MSec./Diag. 0.20E+00    0.6    28.12201173 ******************** -4.87E+14
+    63 MSec./Diag. 0.20E+00    0.5    28.11742489 ******************** -2.47E+14
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+    64 MSec./Diag. 0.20E+00    0.6     8.03132353 ******************** -2.04E+14
+    65 MSec./Diag. 0.20E+00    0.6     8.04132279 ********************  1.29E+18
+    66 MSec./Diag. 0.20E+00    0.5     7.05428354 ******************** -6.91E+17
+    67 MSec./Diag. 0.20E+00    0.6     6.62070744 ********************  3.69E+17
+    68 MSec./Diag. 0.20E+00    0.5    31.32502966 ********************  3.53E+19
+    69 MSec./Diag. 0.20E+00    0.6    30.92350809 ********************  9.23E+19
+    70 MSec./Diag. 0.20E+00    0.6    14.75225452 ********************  9.87E+20
+    71 MSec./Diag. 0.20E+00    0.5    16.40855255 ******************** -7.37E+20
+    72 MSec./Diag. 0.20E+00    0.6    30.58768092 ******************** -1.97E+20
+    73 MSec./Diag. 0.20E+00    0.5    30.64794116 ********************  1.73E+21
+    74 MSec./Diag. 0.20E+00    0.6    30.94014578 ******************** -1.73E+21
+    75 MSec./Diag. 0.20E+00    0.6    31.66274978 ********************  4.44E+19
+    76 MSec./Diag. 0.20E+00    0.6    31.15839248 ********************  3.21E+21
+    77 MSec./Diag. 0.20E+00    0.5    30.43002586 ********************  5.96E+22
+    78 MSec./Diag. 0.20E+00    0.5    18.15104968 ******************** -1.55E+22
+    79 MSec./Diag. 0.20E+00    0.6     4.04679567 ********************  1.30E+23
+    80 MSec./Diag. 0.20E+00    0.5     7.03010320 ********************  3.14E+24
+    81 MSec./Diag. 0.20E+00    0.5     8.16738983 ********************  2.15E+26
+    82 MSec./Diag. 0.20E+00    0.5     0.65882316 ******************** -6.91E+25
+    83 MSec./Diag. 0.20E+00    0.5     3.62568577 ******************** -3.02E+25
+    84 MSec./Diag. 0.20E+00    0.5     3.63233213 ********************  1.39E+27
+    85 MSec./Diag. 0.20E+00    0.5     4.44862298 ******************** -1.27E+27
+    86 MSec./Diag. 0.20E+00    0.5    22.56600405 ********************  2.54E+27
+    87 MSec./Diag. 0.20E+00    0.5    30.06197575 ******************** -1.62E+27
+    88 MSec./Diag. 0.20E+00    0.5    30.35968070 ********************  1.13E+28
+    89 MSec./Diag. 0.20E+00    0.5     9.70922396 ********************  8.71E+28
+    90 MSec./Diag. 0.20E+00    0.5    30.28273203 ********************  6.49E+27
+    91 MSec./Diag. 0.20E+00    0.5    30.28929826 ********************  5.62E+28
+    92 MSec./Diag. 0.20E+00    0.5     2.29935393 ********************  4.66E+28
+    93 MSec./Diag. 0.20E+00    0.5     1.11041308 ******************** -2.41E+28
+    94 MSec./Diag. 0.20E+00    0.5     0.61777505 ******************** -1.14E+29
+    95 MSec./Diag. 0.20E+00    0.5    10.25357101 ********************  7.56E+28
+    96 MSec./Diag. 0.20E+00    0.5     6.68868386 ******************** -5.14E+28
+    97 MSec./Diag. 0.20E+00    0.5    28.30495447 ********************  2.23E+29
+    98 MSec./Diag. 0.20E+00    0.5    18.46140777 ******************** -3.00E+29
+    99 MSec./Diag. 0.20E+00    0.5    30.07155549 ********************  6.60E+30
+   100 MSec./Diag. 0.20E+00    0.5     1.16610445 ******************** -2.91E+30
+   101 MSec./Diag. 0.20E+00    0.5    30.15943569 ******************** -1.63E+30
+   102 MSec./Diag. 0.20E+00    0.5     9.60027278 ********************  7.90E+31
+   103 MSec./Diag. 0.20E+00    0.4     3.53345870 ********************  3.52E+31
+   104 MSec./Diag. 0.20E+00    0.5    27.15632903 ********************  5.53E+32
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   105 MSec./Diag. 0.20E+00    0.5    26.84891801 ********************  2.45E+33
+   106 MSec./Diag. 0.20E+00    0.5    31.51966015 ********************  2.46E+36
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   107 MSec./Diag. 0.20E+00    0.4    31.25609277 ******************** -9.60E+33
+   108 MSec./Diag. 0.20E+00    0.5    30.83437549 ******************** -2.01E+35
+   109 MSec./Diag. 0.20E+00    0.5    29.89291097 ********************  7.05E+37
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   110 MSec./Diag. 0.20E+00    0.5    29.72086357 ******************** -4.77E+37
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   111 MSec./Diag. 0.20E+00    0.4    33.69959075 ********************  1.30E+39
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   112 MSec./Diag. 0.20E+00    0.5    16.85651497 ********************  2.93E+41
+   113 MSec./Diag. 0.20E+00    0.5    30.59695605 ******************** -2.74E+41
+   114 MSec./Diag. 0.20E+00    0.5    22.45441621 ********************  2.37E+40
+   115 MSec./Diag. 0.20E+00    0.4    23.48027370 ******************** -2.82E+40
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   116 MSec./Diag. 0.20E+00    0.4    31.28484811 ********************  1.56E+39
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   117 MSec./Diag. 0.20E+00    0.4    31.09465233 ******************** -2.33E+38
+   118 MSec./Diag. 0.20E+00    0.4    31.06274048 ********************  2.46E+40
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   119 MSec./Diag. 0.20E+00    0.4    31.79869354 ******************** -9.29E+39
+   120 MSec./Diag. 0.20E+00    0.4    31.79379302 ********************  2.47E+41
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   121 MSec./Diag. 0.20E+00    0.4    11.55893709 ********************  5.67E+40
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   122 MSec./Diag. 0.20E+00    0.4    12.70413909 ******************** -4.54E+40
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   123 MSec./Diag. 0.20E+00    0.4    17.23297869 ******************** -7.86E+40
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   124 MSec./Diag. 0.20E+00    0.4    30.52284765 ********************  1.74E+40
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   125 MSec./Diag. 0.20E+00    0.4     5.20062590 ******************** -2.02E+41
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   126 MSec./Diag. 0.20E+00    0.4     6.23085586 ********************  1.33E+41
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   127 MSec./Diag. 0.20E+00    0.4     4.56234054 ********************  6.17E+41
+   128 MSec./Diag. 0.20E+00    0.4    10.46796310 ******************** -5.85E+41
+   129 MSec./Diag. 0.20E+00    0.4    10.33285170 ********************  1.00E+43
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   130 MSec./Diag. 0.20E+00    0.4     3.39836559 ********************  1.13E+43
+   131 MSec./Diag. 0.20E+00    0.4     8.53644388 ******************** -4.92E+41
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   132 MSec./Diag. 0.20E+00    0.4     8.74108912 ******************** -8.58E+42
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   133 MSec./Diag. 0.20E+00    0.4    30.05316681 ********************  1.42E+44
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   134 MSec./Diag. 0.20E+00    0.4    30.03353189 ********************  8.79E+44
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   135 MSec./Diag. 0.20E+00    0.5    13.05344709 ********************  8.33E+44
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   136 MSec./Diag. 0.20E+00    0.4     2.39650085 ********************  1.22E+47
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   137 MSec./Diag. 0.20E+00    0.4     0.52862809 ******************** -4.92E+46
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   138 MSec./Diag. 0.20E+00    0.4    30.42911373 ******************** -8.28E+45
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   139 MSec./Diag. 0.20E+00    0.4    30.15650623 ********************  6.71E+46
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   140 MSec./Diag. 0.20E+00    0.4    17.20405948 ********************  9.44E+47
+   141 MSec./Diag. 0.20E+00    0.4     7.99008330 ********************  3.22E+50
+   142 MSec./Diag. 0.20E+00    0.4     7.55096382 ******************** -2.47E+50
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   143 MSec./Diag. 0.20E+00    0.4     4.56215606 ******************** -4.01E+49
+   144 MSec./Diag. 0.20E+00    0.4    12.01045246 ********************  1.63E+52
+   145 MSec./Diag. 0.20E+00    0.4    10.39745194 ********************  2.27E+53
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   146 MSec./Diag. 0.20E+00    0.4    14.36580002 ********************  4.33E+53
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   147 MSec./Diag. 0.20E+00    0.4     6.65211661 ********************  2.38E+54
+   148 MSec./Diag. 0.20E+00    0.4    11.97270440 ******************** -1.33E+54
+   149 MSec./Diag. 0.20E+00    0.4    10.00821324 ********************  9.92E+54
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   150 MSec./Diag. 0.20E+00    0.4    11.16634003 ******************** -5.08E+53
+   151 MSec./Diag. 0.20E+00    0.4    10.23418788 ********************  5.93E+57
+   152 MSec./Diag. 0.20E+00    0.4     5.66704305 ******************** -5.32E+57
+   153 MSec./Diag. 0.20E+00    0.4     5.62378989 ********************  2.43E+57
+   154 MSec./Diag. 0.20E+00    0.4    30.61353746 ********************  7.26E+57
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   155 MSec./Diag. 0.20E+00    0.4    29.74491742 ********************  2.83E+56
+   156 MSec./Diag. 0.20E+00    0.4    29.25979813 ********************  5.67E+58
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   157 MSec./Diag. 0.20E+00    0.4    29.44787002 ********************  4.86E+58
+   158 MSec./Diag. 0.20E+00    0.4     6.53617404 ********************  2.23E+59
+   159 MSec./Diag. 0.20E+00    0.4     6.30839508 ******************** -2.32E+59
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   160 MSec./Diag. 0.20E+00    0.4     5.26641231 ********************  1.05E+60
+   161 MSec./Diag. 0.20E+00    0.4     5.06402795 ********************  3.29E+59
+   162 MSec./Diag. 0.20E+00    0.4    14.82865527 ********************  3.05E+60
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   163 MSec./Diag. 0.20E+00    0.4    30.07479517 ********************  1.57E+62
+   164 MSec./Diag. 0.20E+00    0.4    30.16456050 ******************** -1.23E+62
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   165 MSec./Diag. 0.20E+00    0.4    25.05297700 ********************  6.81E+62
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   166 MSec./Diag. 0.20E+00    0.4    27.60562500 ******************** -3.07E+62
+   167 MSec./Diag. 0.20E+00    0.4    30.39490468 ********************  4.50E+65
+   168 MSec./Diag. 0.20E+00    0.4     0.43942097 ********************  6.06E+63
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   169 MSec./Diag. 0.20E+00    0.4     1.77008410 ********************  5.30E+64
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   170 MSec./Diag. 0.20E+00    0.4    30.48618196 ********************  1.59E+68
+   171 MSec./Diag. 0.20E+00    0.4    11.77036640 ********************  1.17E+66
+   172 MSec./Diag. 0.20E+00    0.4    27.20393753 ******************** -7.67E+67
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   173 MSec./Diag. 0.20E+00    0.4    25.82354459 ********************  6.23E+70
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   174 MSec./Diag. 0.20E+00    0.4     8.48680341 ********************  1.01E+70
+   175 MSec./Diag. 0.20E+00    0.4    11.08616465 ********************  1.05E+70
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   176 MSec./Diag. 0.20E+00    0.4    29.40186973 ******************** -1.40E+70
+   177 MSec./Diag. 0.20E+00    0.4    29.58602163 ********************  4.80E+69
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   178 MSec./Diag. 0.20E+00    0.4    29.08390267 ******************** -1.95E+70
+   179 MSec./Diag. 0.20E+00    0.4    10.58036556 ******************** -1.69E+70
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   180 MSec./Diag. 0.20E+00    0.4    31.00375912 ********************  1.98E+70
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   181 MSec./Diag. 0.20E+00    0.4    30.63990323 ******************** -1.85E+70
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   182 MSec./Diag. 0.20E+00    0.4     2.25913610 ********************  4.93E+70
+   183 MSec./Diag. 0.20E+00    0.4     8.53979855 ******************** -3.34E+69
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   184 MSec./Diag. 0.20E+00    0.4     8.68796538 ********************  3.31E+74
+   185 MSec./Diag. 0.20E+00    0.4     2.61144599 ******************** -1.99E+74
+   186 MSec./Diag. 0.20E+00    0.4     3.17799269 ********************  1.68E+74
+   187 MSec./Diag. 0.20E+00    0.4    25.82119172 ********************  5.45E+76
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   188 MSec./Diag. 0.20E+00    0.4     2.31150265 ********************  1.29E+76
+   189 MSec./Diag. 0.20E+00    0.4     2.06280498 ********************  1.75E+76
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   190 MSec./Diag. 0.20E+00    0.4    25.64597744 ******************** -3.10E+75
+   191 MSec./Diag. 0.20E+00    0.4    28.38335016 ******************** -2.60E+76
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   192 MSec./Diag. 0.20E+00    0.4    28.77274337 ********************  4.74E+77
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   193 MSec./Diag. 0.20E+00    0.4    28.76839505 ********************  5.40E+77
+   194 MSec./Diag. 0.20E+00    0.4    26.59141169 ******************** -1.64E+77
+   195 MSec./Diag. 0.20E+00    0.4     2.96448398 ********************  1.10E+78
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   196 MSec./Diag. 0.20E+00    0.4    12.74620541 ********************  2.45E+78
+   197 MSec./Diag. 0.20E+00    0.4    30.17808755 ********************  6.73E+79
+   198 MSec./Diag. 0.20E+00    0.4    30.16324373 ******************** -3.45E+79
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   199 MSec./Diag. 0.20E+00    0.4    30.21993821 ********************  5.14E+80
+
+ *** WARNING in smearing_utils.F:431 :: SmearFixed: MP/MV smearing did not ***
+ *** reach the requested electron count                                    ***
+
+
+ *** WARNING in qs_mo_occupation.F:851 :: Total number of electrons is not ***
+ *** accurate                                                              ***
+
+   200 MSec./Diag. 0.20E+00    0.4    30.18991576 ******************** -4.42E+80
+
+  Leaving inner SCF loop after reaching   200 steps.
+
+
+  Electronic density on regular grids:  ****************************************
+  Core density on regular grids:               31.9999999949       -0.0000000051
+  Total charge density on r-space grids:********************
+  Total charge density g-space grids:   ********************
+
+  Overlap energy of the core charge distribution:               0.00000000005304
+  Self energy of the core charge distribution:                -82.06393942512820
+  Core Hamiltonian energy:                                     25.77874479923659
+  Hartree energy:                                      *************************
+  Exchange-correlation energy:                         *************************
+  Smearing free energy correction:                             -0.00141047395887
+  Fermi energy:                                        *************************
+
+  Total energy:                                        *************************
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]                                                                     *
+ *  \___/     SCF run NOT converged. To continue the calculation regardless,   *
+ *    |             please set the keyword IGNORE_CONVERGENCE_FAILURE.         *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                                           qs_scf.F:1046 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+            3 scf_env_do_scf
+            2 qs_energies
+            1 CP2K
