@@ -1,6 +1,6 @@
 #!/bin/bash
 # Issue 6535 test set on the login node: for every case folder the first run (once, with the CP2K tree SMEAR_TREE),
-# then both restarts without smearing with the CP2K tree <T>, outputs in <case>/<TAG>/.
+# then the restarts (restart_ot, restart_diag) or the single run (projection, check) with the CP2K tree <T>, outputs in <case>/<TAG>/.
 # Usage: T=<source tree> TAG=<name> NPAR=4 nohup ./run_cases.sh &   (each run: 2 MPI ranks x 1 thread)
 set -o pipefail
 module --force purge; module load DefaultModules toolchain/foss/2025b
@@ -15,14 +15,14 @@ one_case() {
     ( source ${SMEAR_TREE}_install/cp2k_env; CP2K_DATA_DIR=$SMEAR_TREE/data nice -n 10 mpirun --bind-to none -n 2 ${SMEAR_TREE}_install/bin/cp2k.psmp -i first.inp -o first.out > first.stdout 2>&1 )
   fi
   mkdir -p $TAG; cd $TAG
-  for m in restart_ot restart_diag projection; do
+  for m in restart_ot restart_diag projection check; do
     [ -f ../$m.inp ] || continue
     [ -f $m.out ] && continue
-    cp ../$m.inp ../first-RESTART.wfn .
+    cp ../$m.inp ../first-RESTART.wfn .; [ -f ../first-RESTART.rtpwfn ] && cp ../first-RESTART.rtpwfn .
     ( source $I/cp2k_env; CP2K_DATA_DIR=$T/data nice -n 10 mpirun --bind-to none -n 2 $I/bin/cp2k.psmp -i $m.inp -o $m.out > $m.stdout 2>&1 )
-    rm -f first-RESTART.wfn *-RESTART.wfn* *.rtpwfn*
+    rm -f first-RESTART.* *-RESTART.wfn* *.rtpwfn*
   done
 }
 export -f one_case; export H SMEAR_TREE T TAG GMP I
-ls $H/issue6535_restart_without_smearing/cases | xargs -P ${NPAR:-4} -I{} bash -c "one_case {}"
+ls $H/issue6535_restart_without_smearing/cases | grep "${ONLY:-.}" | xargs -P ${NPAR:-4} -I{} bash -c "one_case {}"
 echo CLAUDE_CASES_DONE $TAG

@@ -12,6 +12,14 @@ spin-restricted and a spin-unrestricted run with its own message, so only NO_dou
 issue 6535.
 Group 3, <system>_uks_<state of the first run>_to_<state of the restart>: as group 2 with both runs spin-unrestricted.
 Group 4, N2_uks_cation_to_neutral: the file has fewer MOs than the restart needs (nothing is truncated).
+Group 5: three further cases that reach other lines of the restart reader (see below).
+Group 6, <system>_uks_anion_to_neutral_smearing: spin-unrestricted restart WITH smearing from the file of the anion with
+three more unpaired electrons; only the first spin of the file has more occupied MOs than the restart has MOs.
+reference_atomic_guess.inp is the restart input with an atomic guess.
+Group 7, <system>_T3000_<rks or uks>_smearing_fewer_added_mos: restart WITH smearing (3000 K, ADDED_MOS 2) from a file
+written with smearing (3000 K, ADDED_MOS 20), same charge and multiplicity; rks = spin-restricted, uks = spin-unrestricted,
+rks_to_uks = spin-restricted file for a spin-unrestricted restart.
+Group 8, check_<name>: single runs (check.inp) of other code that reads a wavefunction file with the same routine.
 The first runs of groups 2 to 4 only write a start guess and stop at EPS_SCF 1.0E-6; everything else uses 1.0E-8.
 The set of cases is fixed here, before any run.
 """
@@ -237,5 +245,123 @@ write_inputs("H2O_uks_projection_of_cation_on_neutral",
               "projection": cp2k_input("first", BOX, H2O, (2, 1), None).replace("PROJECT first", "PROJECT projection").replace(
                   "RUN_TYPE ENERGY", "RUN_TYPE RT_PROPAGATION").replace("    &MGRID", PROJECTION).replace("&FORCE_EVAL", MD, 1)})
 
+# Group 6: neutral spin-unrestricted run with smearing (300 K, one added MO per spin) from the file of the anion whose first
+# spin has two more electrons and whose second spin has one electron less than the neutral system (two added MOs per spin)
+SMEARING_300_K = """      &END MIXING
+      &SMEAR ON
+        METHOD FERMI_DIRAC
+        ELECTRONIC_TEMPERATURE [K] 300
+      &END SMEAR"""
+ANION_TO_NEUTRAL_SMEARING = ["H2O", "N2", "O2_triplet", "NO_doublet", "CH3_doublet", "Si_diamond"]
+for name in ANION_TO_NEUTRAL_SMEARING:
+    a, atoms, multiplicity = SYSTEMS[name]
+    diagonalisation = cp2k_input("restart_diag", a, atoms, (multiplicity, 0), None, always_uks=True)
+    restart = diagonalisation.replace("SCF_GUESS RESTART", "SCF_GUESS RESTART\n      ADDED_MOS 1").replace(
+        "      &END MIXING", SMEARING_300_K)
+    anion = cp2k_input("restart_diag", a, atoms, (multiplicity + 3, -1), None, always_uks=True)
+    without_file = "    WFN_RESTART_FILE_NAME first-RESTART.wfn\n"
+    write_inputs(f"{name.split('_')[0]}_uks_anion_to_neutral_smearing",
+                 {"first": anion.replace("PROJECT restart_diag", "PROJECT first").replace(without_file, "").replace(
+                     "SCF_GUESS RESTART", "SCF_GUESS ATOMIC\n      ADDED_MOS 2"),
+                  "restart_diag": restart,
+                  "reference_atomic_guess": restart.replace("PROJECT restart_diag", "PROJECT reference_atomic_guess").replace(
+                      without_file, "").replace("SCF_GUESS RESTART", "SCF_GUESS ATOMIC")})
+
+# Group 7: restart with smearing at 3000 K and 2 added MOs from a file written with smearing at 3000 K and 20 added MOs
+SMEARING_3000_K_2_ADDED_MOS = SMEARING_300_K.replace("[K] 300", "[K] 3000")
+# (system, first run spin-unrestricted, restart spin-unrestricted)
+SMEARING_FEWER_ADDED_MOS = [("O2_triplet", True, True), ("NO_doublet", True, True), ("Si_diamond", True, True),
+                            ("Al_fcc", True, True), ("H2O", False, False), ("Si_diamond", False, False),
+                            ("H2O", False, True)]
+for name, first_uks, restart_uks in SMEARING_FEWER_ADDED_MOS:
+    a, atoms, multiplicity = SYSTEMS[name]
+    restart = cp2k_input("restart_diag", a, atoms, (multiplicity, 0), None, always_uks=restart_uks).replace(
+        "SCF_GUESS RESTART", "SCF_GUESS RESTART\n      ADDED_MOS 2").replace("      &END MIXING", SMEARING_3000_K_2_ADDED_MOS)
+    spin = "uks" if first_uks else "rks_to_uks" if restart_uks else "rks"
+    system = name.replace("_triplet", "").replace("_doublet", "")
+    write_inputs(f"{system}_T3000_{spin}_smearing_fewer_added_mos",
+                 {"first": cp2k_input("first", a, atoms, (multiplicity, 0), 3000, always_uks=first_uks),
+                  "restart_diag": restart,
+                  "reference_atomic_guess": restart.replace("PROJECT restart_diag", "PROJECT reference_atomic_guess").replace(
+                      "    WFN_RESTART_FILE_NAME first-RESTART.wfn\n", "").replace("SCF_GUESS RESTART", "SCF_GUESS ATOMIC")})
+
+# Group 8: single runs of other code that reads a wavefunction file with the same routine
+PROPAGATION_FROM_FILE = """    &REAL_TIME_PROPAGATION
+      EPS_ITER 1.0E-9
+      INITIAL_WFN RESTART_WFN
+      MAT_EXP TAYLOR
+      MAX_ITER 20
+    &END REAL_TIME_PROPAGATION
+    &MGRID"""
+
+
+def propagation(text, block):
+    return text.replace("RUN_TYPE ENERGY", "RUN_TYPE RT_PROPAGATION").replace("    &MGRID", block).replace("&FORCE_EVAL", MD, 1)
+
+
+def check(text):
+    return text.replace("PROJECT restart_ot", "PROJECT check").replace("PROJECT restart_diag", "PROJECT check").replace(
+        "PROJECT first", "PROJECT check").replace("PROJECT projection", "PROJECT check")
+
+
+# real-time propagation that starts from the MOs of a file written with smearing at 3000 K (no SCF before the propagation)
+write_inputs("check_H2O_T3000_propagation_from_file",
+             {"first": cp2k_input("first", BOX, H2O, (1, 0), 3000),
+              "check": check(propagation(cp2k_input("restart_ot", BOX, H2O, (1, 0), None), PROPAGATION_FROM_FILE))})
+# the same for a triplet from the file of the singlet: the file has one occupied MO of the second spin too many and one
+# of the first spin too few
+write_inputs("check_CH2_uks_singlet_to_triplet_propagation_from_file",
+             {"first": cp2k_input("first", BOX, CH2, (1, 0), None, always_uks=True),
+              "check": check(propagation(cp2k_input("restart_ot", BOX, CH2, (3, 0), None), PROPAGATION_FROM_FILE))})
+# restart of a real-time propagation from its own restart file, which has more occupied MOs than the new run has MOs
+WRITE_PROPAGATION_RESTART = PROPAGATION_FROM_FILE.replace("RESTART_WFN", "SCF_WFN").replace(
+    "    &END REAL_TIME_PROPAGATION", """      &PRINT
+        &RESTART
+          &EACH
+            MD 1
+          &END EACH
+        &END RESTART
+      &END PRINT
+    &END REAL_TIME_PROPAGATION""")
+write_inputs("check_H2O_T3000_propagation_restart",
+             {"first": propagation(cp2k_input("first", BOX, H2O, (1, 0), 3000), WRITE_PROPAGATION_RESTART),
+              "check": check(propagation(cp2k_input("restart_ot", BOX, H2O, (1, 0), None).replace(
+                  "first-RESTART.wfn", "first-RESTART.rtpwfn"), PROPAGATION_FROM_FILE.replace("RESTART_WFN", "RT_RESTART")))})
+# MO projection as in group 5 with a negative number of additional reference MOs
+write_inputs("check_H2O_uks_projection_negative_ref_add_lumo",
+             {"first": cp2k_input("first", BOX, H2O, (1, 0), None, always_uks=True),
+              "check": check(cp2k_input("first", BOX, H2O, (2, 1), None).replace("RUN_TYPE ENERGY", "RUN_TYPE RT_PROPAGATION").replace(
+                  "    &MGRID", PROJECTION.replace("REF_MO_FILE_NAME", "REF_ADD_LUMO -1\n          REF_MO_FILE_NAME")).replace(
+                  "&FORCE_EVAL", MD, 1))})
+# spin-unrestricted restart with smearing and a fixed magnetic moment from a file with more added MOs
+a, atoms, multiplicity = SYSTEMS["O2_triplet"]
+write_inputs("check_O2_T3000_uks_smearing_fixed_magnetic_moment",
+             {"first": cp2k_input("first", a, atoms, (multiplicity, 0), 3000),
+              "check": check(cp2k_input("restart_diag", a, atoms, (multiplicity, 0), None).replace(
+                  "SCF_GUESS RESTART", "SCF_GUESS RESTART\n      ADDED_MOS 2").replace(
+                  "      &END MIXING", SMEARING_3000_K_2_ADDED_MOS.replace(
+                      "        METHOD FERMI_DIRAC", "        METHOD FERMI_DIRAC\n        FIXED_MAGNETIC_MOMENT 2")))})
+# GFN1-xTB (the overlap matrix of the MOs is not used for their orthonormalisation): smearing at 3000 K, then OT without smearing
+a, atoms, _ = SYSTEMS["Si_diamond"]
+
+
+def xtb(text):
+    kinds = text[text.index("    &KIND"):text.index("  &END SUBSYS")]
+    return text.replace(kinds, "").replace("      EPS_DEFAULT 1.0E-10\n", """      EPS_DEFAULT 1.0E-10
+      METHOD XTB
+      &XTB
+        DO_EWALD T
+        GFN_TYPE 1
+      &END XTB
+""")
+
+
+write_inputs("check_Si_diamond_T3000_xtb",
+             {"first": xtb(cp2k_input("first", a, atoms, (1, 0), 3000)),
+              "check": check(xtb(cp2k_input("restart_ot", a, atoms, (1, 0), None)))})
+NUMBER_OF_CHECKS = 6
+
 print(len(SYSTEMS) * len(TEMPERATURES), "cases with smearing,", len(STATE_CHANGES), "cases with a change of state,",
-      len(STATE_CHANGES) - 1, "of them repeated spin-unrestricted,", len(FEWER_MOS_ON_FILE), "with fewer MOs on the file,", 5, "further cases")
+      len(STATE_CHANGES) - 1, "of them repeated spin-unrestricted,", len(FEWER_MOS_ON_FILE), "with fewer MOs on the file,", 5, "further cases,", len(ANION_TO_NEUTRAL_SMEARING),
+      "spin-unrestricted restarts with smearing from an anion file,", len(SMEARING_FEWER_ADDED_MOS),
+      "restarts with smearing and fewer added MOs,", NUMBER_OF_CHECKS, "single checks")

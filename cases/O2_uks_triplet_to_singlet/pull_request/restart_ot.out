@@ -18,23 +18,23 @@
  DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
 
 
-  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 02:25:42.358
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 15:26:35.396
  ***** ** ***  *** **   PROGRAM STARTED ON                              login_node
  **    ****   ******    PROGRAM STARTED BY                              user
- ***** **    ** ** **   PROGRAM PROCESS ID                                623976
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1630787
   **** **  *******  **  PROGRAM STARTED IN /path/to
                                            /39_gw_p44/0102_common_runs_speed/iss
                                            ue6535_restart_without_smearing/cases
                                            /O2_uks_triplet_to_singlet/pull_reque
-                                           st
+                                           st_v12
 
  CP2K| version string:                 CP2K version 2026.2 (Development Version)
- CP2K| source code revision number:                                    5295e4b7a
+ CP2K| source code revision number:                                    28f6aee48
  CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu elpa parallel scalapack mpi_f
  CP2K|            08 libxs libxsmm spglib openblas libdftd4 s_dftd3 mctc-lib tbl
  CP2K|            lite libvori libbqb greenx libwignernj
  CP2K| is freely available from                            https://www.cp2k.org/
- CP2K| Program compiled at                                   2026-12-22 02:11:13
+ CP2K| Program compiled at                                   2026-12-22 15:09:02
  CP2K| Program compiled on                                                      
  CP2K| Program compiled with                                  GCC version 14.3.0
  CP2K| Program compiled for                                               x86_64
@@ -76,13 +76,13 @@
 
  MEMORY| system memory details [Kb]
  MEMORY|                        rank 0           min           max       average
- MEMORY| MemTotal            527465920     527465920     527465920     527465920
- MEMORY| MemFree             240552340     240552340     240553348     240552844
- MEMORY| Buffers                158348        158348        158348        158348
- MEMORY| Cached               12244976      12244976      12244976      12244976
- MEMORY| Slab                159931760     159931760     159931760     159931760
- MEMORY| SReclaimable        102637356     102637356     102637356     102637356
- MEMORY| MemLikelyFree       349783204     349783204     349784212     349783708
+ MEMORY| MemTotal            527666912     527666912     527666912     527666912
+ MEMORY| MemFree             345218516     345218516     345218516     345218516
+ MEMORY| Buffers               1046580       1046580       1046580       1046580
+ MEMORY| Cached               83322092      83322092      83322092      83322092
+ MEMORY| Slab                 46691748      46691748      46691748      46691748
+ MEMORY| SReclaimable         22773880      22773880      22773880      22773880
+ MEMORY| MemLikelyFree       444855656     444855656     444855656     444855656
 
  GLOBAL| FFT backend in use                                                 FFTW
  GLOBAL| FFTW guru interface                                                   T
@@ -143,70 +143,33 @@
 
  Extrapolation method: initial_guess
 
- *** WARNING in qs_mo_io.F:821 :: The number of MOs on the restart unit is ***
+ *** WARNING in qs_mo_io.F:850 :: The number of MOs on the restart unit is ***
  *** greater than the number of the allocated MOs. The read MO set will be ***
  *** truncated!                                                            ***
 
 
- *** WARNING in qs_mo_io.F:838 :: The number of occupied MOs on the      ***
+ *** WARNING in qs_mo_io.F:870 :: The number of occupied MOs on the      ***
  *** restart unit is larger than the allocated MOs. The read MO set will ***
  *** be truncated and the occupation numbers recalculated!               ***
 
-
- Spin 1
-
- Number of electrons:                                                          6
- Number of occupied orbitals:                                                  6
- Number of molecular orbitals:                                                 6
-
- Spin 2
-
- Number of electrons:                                                          6
- Number of occupied orbitals:                                                  6
- Number of molecular orbitals:                                                 6
-
- Number of orbital functions:                                                 26
- Number of independent orbital functions:                                     26
-
-
- SCF WAVEFUNCTION OPTIMIZATION
-
-  ----------------------------------- OT ---------------------------------------
-  Minimizer      : DIIS                : direct inversion
-                                         in the iterative subspace
-                                         using   7 DIIS vectors
-                                         safer DIIS on
-  Preconditioner : FULL_ALL            : diagonalization, state selective
-  Lattice FFT   : OFF
-  Precond_solver : DEFAULT
-  stepsize       :    0.15000000                  energy_gap     :    0.08000000
-  eps_taylor     :   0.10000E-15                  max_taylor     :             4
-  ----------------------------------- OT ---------------------------------------
-
-  Step     Update method      Time    Convergence         Total energy    Change
-  ------------------------------------------------------------------------------
 
  *******************************************************************************
  *   ___                                                                       *
  *  /   \                                                                      *
  * [ABORT]                                                                     *
- *  \___/         Cholesky decomposition failed. Matrix ill-conditioned?       *
- *    |                                                                        *
+ *  \___/     The restart file has 5 MOs for spin 2, but this run occupies 6.  *
+ *    |    Write the file with more MOs (ADDED_MOS) or do not restart from it. *
  *  O/|                                                                        *
  * /| |                                                                        *
- * / \                                            fm/cp_fm_basic_linalg.F:2515 *
+ * / \                                                          qs_mo_io.F:835 *
  *******************************************************************************
 
 
  ===== Routine Calling Stack ===== 
 
-           10 cp_dbcsr_cholesky_decompose
-            9 qs_ot_get_derivative
-            8 ot_mini
-            7 ot_scf_mini
-            6 qs_scf_loop_do_ot
-            5 qs_scf_new_mos
-            4 scf_env_do_scf_inner_loop
-            3 scf_env_do_scf
+            6 read_mo_set_from_restart
+            5 calculate_first_density_matrix
+            4 scf_env_initial_rho_setup
+            3 init_scf_run
             2 qs_energies
             1 CP2K

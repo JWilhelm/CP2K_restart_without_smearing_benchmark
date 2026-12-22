@@ -18,23 +18,23 @@
  DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
 
 
-  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 02:23:29.724
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 15:22:48.462
  ***** ** ***  *** **   PROGRAM STARTED ON                              login_node
  **    ****   ******    PROGRAM STARTED BY                              user
- ***** **    ** ** **   PROGRAM PROCESS ID                                606990
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1407462
   **** **  *******  **  PROGRAM STARTED IN /path/to
                                            /39_gw_p44/0102_common_runs_speed/iss
                                            ue6535_restart_without_smearing/cases
                                            /N2_uks_cation_to_neutral/pull_reques
-                                           t
+                                           t_v12
 
  CP2K| version string:                 CP2K version 2026.2 (Development Version)
- CP2K| source code revision number:                                    5295e4b7a
+ CP2K| source code revision number:                                    28f6aee48
  CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu elpa parallel scalapack mpi_f
  CP2K|            08 libxs libxsmm spglib openblas libdftd4 s_dftd3 mctc-lib tbl
  CP2K|            lite libvori libbqb greenx libwignernj
  CP2K| is freely available from                            https://www.cp2k.org/
- CP2K| Program compiled at                                   2026-12-22 02:11:13
+ CP2K| Program compiled at                                   2026-12-22 15:09:02
  CP2K| Program compiled on                                                      
  CP2K| Program compiled with                                  GCC version 14.3.0
  CP2K| Program compiled for                                               x86_64
@@ -76,13 +76,13 @@
 
  MEMORY| system memory details [Kb]
  MEMORY|                        rank 0           min           max       average
- MEMORY| MemTotal            527465920     527465920     527465920     527465920
- MEMORY| MemFree             249558552     249558552     249559560     249559056
- MEMORY| Buffers                157860        157860        157860        157860
- MEMORY| Cached               13268336      13268336      13268336      13268336
- MEMORY| Slab                159981232     159981232     159981232     159981232
- MEMORY| SReclaimable        102636464     102636464     102636464     102636464
- MEMORY| MemLikelyFree       359830112     359830112     359831120     359830616
+ MEMORY| MemTotal            527666912     527666912     527666912     527666912
+ MEMORY| MemFree             349070820     349056204     349070820     349063512
+ MEMORY| Buffers               1046324       1046324       1046324       1046324
+ MEMORY| Cached               83587176      83587176      83587176      83587176
+ MEMORY| Slab                 46667196      46667196      46667196      46667196
+ MEMORY| SReclaimable         22762088      22762088      22762088      22762088
+ MEMORY| MemLikelyFree       448974564     448959444     448974564     448967004
 
  GLOBAL| FFT backend in use                                                 FFTW
  GLOBAL| FFTW guru interface                                                   T
@@ -143,60 +143,23 @@
 
  Extrapolation method: initial_guess
 
- Spin 1
-
- Number of electrons:                                                          5
- Number of occupied orbitals:                                                  5
- Number of molecular orbitals:                                                 5
-
- Spin 2
-
- Number of electrons:                                                          5
- Number of occupied orbitals:                                                  5
- Number of molecular orbitals:                                                 5
-
- Number of orbital functions:                                                 26
- Number of independent orbital functions:                                     26
-
-
- SCF WAVEFUNCTION OPTIMIZATION
-
-  ----------------------------------- OT ---------------------------------------
-  Minimizer      : DIIS                : direct inversion
-                                         in the iterative subspace
-                                         using   7 DIIS vectors
-                                         safer DIIS on
-  Preconditioner : FULL_ALL            : diagonalization, state selective
-  Lattice FFT   : OFF
-  Precond_solver : DEFAULT
-  stepsize       :    0.15000000                  energy_gap     :    0.08000000
-  eps_taylor     :   0.10000E-15                  max_taylor     :             4
-  ----------------------------------- OT ---------------------------------------
-
-  Step     Update method      Time    Convergence         Total energy    Change
-  ------------------------------------------------------------------------------
-
  *******************************************************************************
  *   ___                                                                       *
  *  /   \                                                                      *
  * [ABORT]                                                                     *
- *  \___/         Cholesky decomposition failed. Matrix ill-conditioned?       *
- *    |                                                                        *
+ *  \___/     The restart file has 4 MOs for spin 2, but this run occupies 5.  *
+ *    |    Write the file with more MOs (ADDED_MOS) or do not restart from it. *
  *  O/|                                                                        *
  * /| |                                                                        *
- * / \                                            fm/cp_fm_basic_linalg.F:2515 *
+ * / \                                                          qs_mo_io.F:835 *
  *******************************************************************************
 
 
  ===== Routine Calling Stack ===== 
 
-           10 cp_dbcsr_cholesky_decompose
-            9 qs_ot_get_derivative
-            8 ot_mini
-            7 ot_scf_mini
-            6 qs_scf_loop_do_ot
-            5 qs_scf_new_mos
-            4 scf_env_do_scf_inner_loop
-            3 scf_env_do_scf
+            6 read_mo_set_from_restart
+            5 calculate_first_density_matrix
+            4 scf_env_initial_rho_setup
+            3 init_scf_run
             2 qs_energies
             1 CP2K
