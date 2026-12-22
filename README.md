@@ -76,7 +76,7 @@ The first run with smearing gives −846.7135 eV, and so does the same run witho
 | 2 | 14 | 0 | 0 | 0 (refused by CP2K, see above) |
 | 3 | 16 | 16 | 0 | 11 |
 | 4 | 2 | 0 | 0 | 1 |
-| 5 | 8 restarts + 1 real-time propagation | 7 | 0 | 8 |
+| 5 | 8 restarts + 1 real-time propagation | 7 | 0 | 8 of 8 restarts, and the real-time propagation runs |
 
 Group 1 with the current master: all 44 restarts of the 3000 K files abort, and 18 of the 44 restarts of the 300 K
 files (Si, Ge, α-Sn, SiC, GaAs, InSb, Al, Cu, NO; in the other 13 systems no MO above the highest occupied one of the
